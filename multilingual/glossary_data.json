@@ -1,0 +1,114 @@
+
+{
+  "glossary_title": "Nigerian Multilingual Legal Glossary",
+  "version": "1.0",
+  "disclaimer": "This glossary provides general legal information and is not a substitute for advice from a qualified legal practitioner.",
+  "languages": {
+    "en": "English",
+    "yo": "Yoruba",
+    "ha": "Hausa",
+    "ig": "Igbo",
+    "pcm": "Nigerian Pidgin"
+  },
+  "entries": [
+    {
+      "term": "bail",
+      "meaning": "Bail is the conditional release of an accused person from custody while their case continues.",
+      "example": "A suspect may be released on bail while waiting for trial.",
+      "legal_context": "Criminal law and criminal procedure",
+      "aliases": ["bail bond"],
+      "translations": {
+        "yo": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "ha": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "ig": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "pcm": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        }
+      },
+      "source": {
+        "document": "",
+        "section": ""
+      }
+    },
+    {
+      "term": "personal liberty",
+      "meaning": "Personal liberty refers to a person's right to freedom from unlawful arrest or detention.",
+      "example": "A person whose liberty is unlawfully restricted may seek legal protection.",
+      "legal_context": "Constitutional law and fundamental human rights",
+      "aliases": ["right to personal liberty"],
+      "translations": {
+        "yo": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "ha": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "ig": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "pcm": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        }
+      },
+      "source": {
+        "document": "Constitution of the Federal Republic of Nigeria 1999",
+        "section": "Section 35"
+      }
+    },
+    {
+      "term": "affidavit",
+      "meaning": "An affidavit is a written statement of facts that a person formally swears or affirms to be true.",
+      "example": "A person submits an affidavit to support an application before a court.",
+      "legal_context": "Civil procedure and evidence",
+      "aliases": ["affidavits"],
+      "translations": {
+        "yo": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "ha": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "ig": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        },
+        "pcm": {
+          "equivalent": "",
+          "explanation": "",
+          "validation_status": "pending"
+        }
+      },
+      "source": {
+        "document": "",
+        "section": ""
+      }
+    }
+  ]
+}
