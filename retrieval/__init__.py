@@ -31,9 +31,12 @@ def add_chunks(chunks: list[dict]) -> None:
         metadatas=[c["metadata"] for c, _ in keep],
     )
 
-def search(question, case_area=None, jurisdiction=None, k=4, max_distance=None):
+def search(question, case_area=None, jurisdiction=None, k=4, max_distance=None,
+           query_embedding=None):
     """case_area can be one area name or a list of them. Returns hits shaped
-    {"text", "metadata", "distance"} (lower distance = more similar)."""
+    {"text", "metadata", "distance"} (lower distance = more similar).
+    Pass query_embedding to reuse a vector already computed for `question`
+    (avoids re-embedding the same query once per area)."""
     if collection.count() == 0:
         return []
     filters = []
@@ -46,8 +49,9 @@ def search(question, case_area=None, jurisdiction=None, k=4, max_distance=None):
         filters.append({"jurisdiction": jurisdiction})
     where = filters[0] if len(filters) == 1 else ({"$and": filters} if filters else None)
 
+    qv = query_embedding if query_embedding is not None else embed_query(question)
     result = collection.query(
-        query_embeddings=[embed_query(question)],
+        query_embeddings=[qv],
         n_results=k,
         where=where,
     )

@@ -283,13 +283,16 @@ def _expand_query(question):
 def _search_areas(question, problem_areas, top_k):
     """Search each area separately so the Constitution gets its own slot; total hits = top_k."""
     from retrieval import search
+    from retrieval.embeddings import embed_query
     areas = problem_areas or [None]
     floor = ALL_AREAS_MIN_SIMILARITY if "arrest" in areas else OTHER_AREAS_MIN_SIMILARITY
     base, extra = divmod(top_k, len(areas))
+    expanded = _expand_query(question)
+    qv = embed_query(expanded)                # embed the query once, reuse for every area
     hits, seen = [], set()
     for i, area in enumerate(areas):
         k = max(1, base + (1 if i < extra else 0))
-        for h in search(_expand_query(question), case_area=area, k=k):
+        for h in search(expanded, case_area=area, k=k, query_embedding=qv):
             if area == "all_areas" and (1 - h["distance"]) < floor:
                 continue
             key = (h["metadata"]["doc_id"], h["text"][:80])
