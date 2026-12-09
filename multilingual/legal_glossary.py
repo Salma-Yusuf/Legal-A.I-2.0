@@ -1,188 +1,250 @@
-import json
+
 import re
-import unicodedata
+import json
 from pathlib import Path
 
-# Locate the glossary JSON file.
-GLOSSARY_FILE = Path(__file__).parent / "glossary_data.json"
 
 
-def load_glossary():
-    """Load multilingual legal glossary data."""
-    with open(GLOSSARY_FILE, "r", encoding="utf-8") as file:
-        return json.load(file)
+# LOCATING LEGAL DOCUMENTS
 
 
-GLOSSARY = load_glossary()
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+LEGAL_DOCS_FOLDER = PROJECT_ROOT / "02_Cleaned_Text"
+GLOSSARY_FILE = Path(__file__).resolve().parent / "glossary_data.json"
 
-DISCLAIMER = GLOSSARY["disclaimer"]
-GLOSSARY_TITLE = GLOSSARY["glossary_title"]
-ENTRIES = GLOSSARY["entries"]
-LANGUAGES = GLOSSARY.get("languages", {})
-
-
-def normalize_text(text):
-    """Normalise text while preserving Unicode characters."""
-    text = unicodedata.normalize("NFC", text)
-    text = text.lower().replace("\u2019", "'")
-    text = re.sub(r"[^\w'\- ]", " ", text, flags=re.UNICODE)
-    return re.sub(r"\s+", " ", text).strip()
+print("Legal documents folder:", LEGAL_DOCS_FOLDER)
+print("Folder exists:", LEGAL_DOCS_FOLDER.exists())
+print("Number of text documents:", len(list(LEGAL_DOCS_FOLDER.glob("*.txt"))))
 
 
-def build_index(entries):
-    """Index English terms, aliases and available translations."""
-    index = {}
 
-    for entry in entries:
-        index[normalize_text(entry["term"])] = entry
-
-        for alias in entry.get("aliases", []):
-            index[normalize_text(alias)] = entry
-
-        for language, translation in entry.get("translations", {}).items():
-            equivalent = translation.get("equivalent", "")
-            if equivalent:
-                index[normalize_text(equivalent)] = entry
-
-    return index
+# LEGAL DOCUMENT SCANNER
 
 
-INDEX = build_index(ENTRIES)
+DEFINITION_PATTERN = re.compile(
+    r'["“]([^"”]{2,100})["”]\s+'
+    r'(?:means|shall mean|refers to|includes)\s+'
+    r'(.{5,2000}?)'
+    r'(?=\s*["“][^"”]{2,100}["”]\s+'
+    r'(?:means|shall mean|includes|refers to)\b|$)',
+    re.IGNORECASE | re.DOTALL
+)
+
+EXCLUDED_TERMS = {
+    "court",
+    "future enactment",
+    "medical officer",
+    "probation order"
+}
 
 
-def lookup_term(question):
-    """Find a glossary term in a user's question."""
-    question = normalize_text(question)
 
-    prefixes = [
-        "what is the meaning of ",
-        "what is the definition of ",
-        "meaning of ",
-        "definition of ",
-        "what does ",
-        "what is ",
-        "define ",
-        "explain "
+# CLEANING DEFINITIONS
+
+
+def remove_heading_artifacts(text):
+
+    headings = [
+        r'\s*Interpretation under this Part\.\s*',
+        r'\s*Meaning of probation order\.\s*'
     ]
 
-    for prefix in prefixes:
-        if question.startswith(prefix):
-            question = question[len(prefix):]
-            break
+    for heading in headings:
+        text = re.sub(heading, ' ', text, flags=re.IGNORECASE)
 
-    question = re.sub(r"\s+(mean|means)$", "", question)
-    question = question.strip()
-
-    # Try exact matching first.
-    if question in INDEX:
-        return INDEX[question]
-
-    # Then search for a known term within a longer question.
-    for term in sorted(INDEX, key=len, reverse=True):
-        if re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", question):
-            return INDEX[term]
-
-    return None
+    return text
 
 
-def format_answer(entry):
-    """Format a direct glossary definition answer."""
-    parts = [
-        f"**{entry['term'].title()}**",
-        entry["meaning"]
-    ]
+def clean_definition_text(text):
 
-    if entry.get("legal_context"):
-        parts.append(f"Legal context: {entry['legal_context']}")
+    text = re.sub(r'\s+', ' ', text)
 
-    if entry.get("example"):
-        parts.append(f"*Example:* {entry['example']}")
-
-    parts.append(DISCLAIMER)
-
-    return "\n\n".join(parts)
+    return text.strip(" \t\n\r;:,")
 
 
-def get_glossary_answer(question):
-    """Return a direct answer for definition-based questions."""
-    entry = lookup_term(question)
 
-    if entry is None:
-        return None
-
-    return format_answer(entry)
+# EXTRACTING DEFINITIONS
 
 
-def get_glossary_context(question, language=None):
-    """
-    Retrieve relevant glossary information for N-ATLaS.
+def extract_definition_candidates():
 
-    This function does not generate an answer.
-    It returns terminology context for the model.
-    """
-    entry = lookup_term(question)
+    candidates = []
 
-    if entry is None:
-        return ""
+    if not LEGAL_DOCS_FOLDER.exists():
+        print("Legal documents folder not found.")
+        return candidates
 
-    context = [
-        f"Legal term: {entry['term']}",
-        f"Definition: {entry['meaning']}",
-        f"Legal context: {entry.get('legal_context', 'Not specified')}"
-    ]
+    for document in LEGAL_DOCS_FOLDER.glob("*.txt"):
 
-    if entry.get("example"):
-        context.append(f"Example: {entry['example']}")
+        try:
+            content = document.read_text(
+                encoding="utf-8",
+                errors="ignore"
+            )
+        except OSError:
+            continue
 
-    if language:
-        translation = entry.get("translations", {}).get(language, {})
-        equivalent = translation.get("equivalent", "")
-        explanation = translation.get("explanation", "")
-        status = translation.get("validation_status", "pending")
+        for match in DEFINITION_PATTERN.finditer(content):
 
-        if equivalent:
-            context.append(
-                f"{LANGUAGES.get(language, language)} equivalent: {equivalent}"
+            term = clean_definition_text(match.group(1))
+
+            meaning = clean_definition_text(
+                remove_heading_artifacts(match.group(2))
             )
 
-        if explanation:
-            context.append(f"Translation explanation: {explanation}")
+            if not term or len(term) > 100 or not meaning:
+                continue
 
-        context.append(f"Translation validation status: {status}")
+            if term.lower() in EXCLUDED_TERMS:
+                continue
 
-    source = entry.get("source", {})
-    if source.get("document"):
-        context.append(f"Legal source: {source['document']}")
+            # Correct known extraction issue.
+            if term.lower() == "law officer":
+                meaning = meaning.split('; "legal guardian"', 1)[0]
+                meaning = clean_definition_text(meaning)
 
-    if source.get("section"):
-        context.append(f"Legal section: {source['section']}")
+            candidates.append({
+                "term": term,
+                "candidate_definition": meaning,
+                "source_document": document.name,
+                "context": content[
+                    max(0, match.start() - 150):
+                    min(len(content), match.end() + 150)
+                ]
+            })
 
-    return "\n".join(context)
+    # Removing duplicate candidates.
+    unique_candidates = []
+    seen = set()
+
+    for item in candidates:
+
+        key = (
+            item["term"].lower(),
+            item["source_document"],
+            item["candidate_definition"].lower()
+        )
+
+        if key not in seen:
+            seen.add(key)
+            unique_candidates.append(item)
+
+    return unique_candidates
 
 
-def format_glossary_prompt(question, language=None):
-    """Prepare glossary context for an N-ATLaS prompt."""
-    context = get_glossary_context(question, language)
 
-    if not context:
-        return ""
+# INSPECTING INDIVIDUAL DEFINITIONS
 
-    return f"""
-Use the following legal glossary as terminology guidance.
+def inspect_term(term, document_name):
 
-Do not treat it as a substitute for the retrieved legal documents.
-Preserve the meaning of legal terms.
-Do not invent translations where an equivalent is unavailable.
-Treat unvalidated translations as provisional.
+    document = LEGAL_DOCS_FOLDER / document_name
 
-GLOSSARY CONTEXT:
-{context}
+    content = document.read_text(
+        encoding="utf-8",
+        errors="ignore"
+    )
 
-USER QUESTION:
-{question}
-"""
+    pattern = re.compile(
+        r'["“]' + re.escape(term) +
+        r'["”]\s+(?:means|shall mean|refers to|includes)\s*'
+        r'(.+?)(?=;?\s*["“][^"”]+["”]\s+'
+        r'(?:means|shall mean|refers to|includes)\b)',
+        re.IGNORECASE | re.DOTALL
+    )
+
+    match = pattern.search(content)
+
+    if not match:
+        print("Definition not found.")
+        return
+
+    meaning = clean_definition_text(
+        remove_heading_artifacts(match.group(1))
+    )
+
+    meaning = re.sub(r'\s*\(2\).*', '', meaning, flags=re.IGNORECASE)
+
+    if term.lower() == "law officer":
+        meaning = meaning.split('; "legal guardian"', 1)[0]
+
+    print("\nDEFINITION:")
+    print(meaning)
+
+    print("\nSOURCE DOCUMENT:")
+    print(document.name)
 
 
-def get_all_terms():
-    """Return all available English legal terms."""
-    return [entry["term"] for entry in ENTRIES]
+
+# DISPLAYING EXTRACTED DEFINITIONS
+
+
+def show_definition_candidates(limit=30):
+
+    candidates = extract_definition_candidates()
+
+    print(f"\nFound {len(candidates)} possible definitions.\n")
+
+    for number, item in enumerate(candidates[:limit], start=1):
+
+        print(f"{number}. TERM: {item['term']}")
+        print(f"   DOCUMENT: {item['source_document']}")
+        print(f"   POSSIBLE DEFINITION: {item['candidate_definition']}")
+        print(f"   CONTEXT: {item['context']}")
+
+
+
+# GENERATING THE SIMPLE LEGAL GLOSSARY
+
+def generate_glossary():
+
+    candidates = extract_definition_candidates()
+
+    with open(GLOSSARY_FILE, "r", encoding="utf-8") as file:
+        glossary = json.load(file)
+
+    existing_terms = {
+        entry["term"].strip().lower()
+        for entry in glossary["entries"]
+    }
+
+    for item in candidates:
+
+        term = item["term"].strip()
+
+        if term.lower() in existing_terms:
+            continue
+
+        glossary["entries"].append({
+            "term": term,
+            "meaning": clean_definition_text(
+                item["candidate_definition"]
+            ),
+            "document": item["source_document"]
+        })
+
+        existing_terms.add(term.lower())
+
+    # Adding the legal guardian separately.
+    if "legal guardian" not in existing_terms:
+
+        glossary["entries"].append({
+            "term": "legal guardian",
+            "meaning": (
+                "A person appointed, according to law, to be his guardian "
+                "by deed or will, or by order of a court of competent jurisdiction."
+            ),
+            "document": "acja_2015.txt"
+        })
+
+    with open(GLOSSARY_FILE, "w", encoding="utf-8") as file:
+        json.dump(glossary, file, ensure_ascii=False, indent=2)
+
+    print("\nGlossary generation complete.")
+    print("Total glossary entries:", len(glossary["entries"]))
+
+
+
+# RUN
+
+if __name__ == "__main__":
+    generate_glossary()
