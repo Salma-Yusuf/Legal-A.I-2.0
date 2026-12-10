@@ -68,27 +68,10 @@ def translate_to_english(
     source_language,
     tokenizer,
     model,
-    search_glossary
+    search_glossary,
+    return_glossary=False
 ):
-
-    glossary_matches = search_glossary(
-        text,
-        max_results=8
-    )
-
-    glossary_context = "\n".join(
-        [
-            f"- {item['term']}: {item['meaning']} "
-            f"(Source: {item['document']})"
-            for item in glossary_matches
-        ]
-    )
-
-    if not glossary_context:
-        glossary_context = (
-            "No directly relevant glossary definitions found."
-        )
-
+    # STEP 1: Translate the original local-language input into English.
     messages = [
         {
             "role": "system",
@@ -97,11 +80,7 @@ You are a professional Nigerian legal translator.
 
 Translate the user's {source_language} text into English.
 
-Use the glossary definitions below when relevant:
-
-{glossary_context}
-
-Translation rules:
+Rules:
 1. Preserve the original legal meaning.
 2. Do not summarise or omit information.
 3. Preserve legal terminology accurately.
@@ -115,12 +94,25 @@ Translation rules:
         }
     ]
 
-    return generate_text(
+    english_translation = generate_text(
         messages,
         tokenizer,
         model,
         max_new_tokens=700
     )
+
+    # STEP 2: Search the glossary using the English translation.
+    glossary_matches = search_glossary(
+        english_translation,
+        max_results=8
+    )
+
+    # Return both when the legal QA stage needs the definitions.
+    if return_glossary:
+        return english_translation, glossary_matches
+
+    return english_translation
+
 
 # TRANSLATING FROM ENGLISH
 
