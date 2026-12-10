@@ -39,6 +39,8 @@ TOPICS = {
     "Legal aid": "legal_assistance",
     "Marriage & family": "marriage",
     "Employment": "employment",
+    "Data protection & privacy": "data_protection",
+    "Insurance": "insurance",
 }
 # Example questions shown as buttons on the start screen
 SAMPLE_QUESTIONS = [

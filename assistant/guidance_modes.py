@@ -94,6 +94,10 @@ TOPIC_KEYWORDS = {
                    "redundan*", "overtime", "pension", "severance", "labour", "workplace",
                    "worker", "annual leave", "unpaid", "gratuity", "boss"],
     "legal_aid": ["legal aid", "free lawyer", "pro bono", "afford a lawyer", "legal assistance"],
+    "data_protection": ["data protection", "personal data", "privacy", "ndpa", "data breach",
+                        "data controller", "data subject", "consent to process", "ndpc"],
+    "insurance": ["insurance", "insurer", "insured", "policyholder", "premium", "underwrit*",
+                  "claim payout", "naicom", "niira"],
 }
 
 # topic -> values of the `problem_area` column in data/source_register.csv
@@ -106,6 +110,8 @@ PROBLEM_AREAS = {
     "marriage": ["marriage", "all_areas"],
     "employment": ["employment", "all_areas"],
     "legal_aid": ["legal_assistance", "all_areas"],
+    "data_protection": ["data_protection", "all_areas"],
+    "insurance": ["insurance", "all_areas"],
 }
 
 GENERAL_LEGAL_WORDS = ["law", "legal", "court", "lawyer", "judge", "sue", "right", "rights",

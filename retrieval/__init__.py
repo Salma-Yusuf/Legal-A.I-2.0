@@ -6,7 +6,8 @@ from .embeddings import embed_documents, embed_query
 
 # Must match the problem_area column in data/source_register.csv
 CASE_AREAS = ["arrest", "tenant", "land", "consumer",
-              "legal_assistance", "marriage", "employment", "all_areas"]
+              "legal_assistance", "marriage", "employment",
+              "data_protection", "insurance", "all_areas"]
 
 _client = chromadb.PersistentClient(path=str(config.INDEX_DIR / "chroma"))
 collection = _client.get_or_create_collection(
