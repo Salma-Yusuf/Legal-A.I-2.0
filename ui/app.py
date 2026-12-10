@@ -137,6 +137,16 @@ def show_answer(m: dict, stream: bool = False) -> None:
     for warning in m.get("warnings", []):
         show_notice(warning, "warn")
 
+    conf = m.get("confidence")
+    if conf is not None:
+        level, kind = ("Strong", "info") if conf >= 0.75 else (("Moderate", "info") if conf >= 0.62 else ("Weak", "warn"))
+        st.markdown(
+            f"<div class='callout {kind}'><strong>Source match: {level}</strong> ({int(round(conf * 100))}%)"
+            " — how closely the cited law matches your question. Reflects retrieval similarity,"
+            " not a guarantee the law is applied correctly.</div>",
+            unsafe_allow_html=True,
+        )
+
     if m.get("citations"):
         st.markdown(
             f"<div class='src-label'>Sources<span class='count'>{len(m['citations'])}</span></div>",
@@ -196,6 +206,7 @@ def answer_question(question: str) -> None:
             "grounded": result["grounded"],
             "warnings": result["warnings"],
             "urgent": result.get("urgent", False),
+            "confidence": result.get("confidence"),
         }
         show_answer(answer, stream=True)
     messages.append(answer)

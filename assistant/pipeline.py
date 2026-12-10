@@ -27,6 +27,7 @@ class Answer:
     warnings: list = field(default_factory=list)
     disclaimer: str = config.DISCLAIMER
     urgent: bool = False  # extra flag: emergency guidance shown first
+    confidence: float | None = None  # source-match strength (cosine similarity of best cited passage, 0-1)
 
 
 # ----------------------------------------------------------------------------
@@ -466,9 +467,17 @@ def ask(question: str, history: list | None = None, filters: dict | None = None)
             grounded=False))
 
     spent = {"retrieval": 0.0}
+    scores = {"top": None}
+
+    def _note_scores(chunks):
+        # cosine similarity = 1 - distance; record the strongest supporting passage
+        sims = [1.0 - h["distance"] for h in chunks if h.get("distance") is not None]
+        if sims:
+            scores["top"] = max(sims)
 
     def retrieve(q, areas, top_k):
         if direct:                            # exact section text, no similarity search
+            _note_scores(direct)
             return direct
         if topic and areas:                   # areas == [] is the "try everything" fallback
             areas = [topic, "all_areas"]
@@ -479,7 +488,9 @@ def ask(question: str, history: list | None = None, filters: dict | None = None)
             if pinned:
                 found = [h for h in found if not any(p["text"] in h["text"] for p in pinned)]
                 found = found[: max(top_k - len(pinned), 1)]
-            return pinned + found
+            result = pinned + found
+            _note_scores(result)
+            return result
         finally:
             spent["retrieval"] += time.perf_counter() - t0
 
@@ -515,6 +526,7 @@ def ask(question: str, history: list | None = None, filters: dict | None = None)
         grounded=(status == "ok"),
         warnings=r["warnings"],
         urgent=any("emergency services" in w.lower() for w in r["warnings"]),
+        confidence=round(scores["top"], 3) if (status == "ok" and scores["top"] is not None) else None,
     )
     _log(topic=topic or "all", retrieval_ms=retrieval_ms,
          generation_ms=max(total_ms - retrieval_ms, 0),

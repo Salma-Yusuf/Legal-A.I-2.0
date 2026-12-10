@@ -21,3 +21,5 @@
 {"topic": "all", "retrieval_ms": 1892, "generation_ms": 80531, "grounded": true, "refused": false, "ts": "2026-12-10T18:00:58+00:00"}
 {"topic": "all", "retrieval_ms": 10538, "generation_ms": 47704, "grounded": true, "refused": false, "ts": "2026-12-10T18:03:02+00:00"}
 {"topic": "all", "retrieval_ms": 3021, "generation_ms": 33679, "grounded": true, "refused": false, "ts": "2026-12-10T18:06:50+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 92349, "grounded": true, "refused": false, "ts": "2026-12-10T19:03:38+00:00"}
+{"topic": "all", "retrieval_ms": 49234, "generation_ms": 50636, "grounded": true, "refused": false, "ts": "2026-12-10T19:05:18+00:00"}
