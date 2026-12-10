@@ -8,7 +8,41 @@ retrieval optimisation.
 > Scope: this is the engine that turns a question into a grounded, cited answer —
 > document chunking, embeddings, ChromaDB retrieval, LLM integration, citation
 > validation, and anti-hallucination safeguards. The multilingual layer
-> (`feature/multilingual`) sits *in front* of this and calls `ask()`.
+> (`feature/multilingual`) sits *in front* of this and calls into retrieval.
+
+---
+
+## 0. What we've done so far (Team 4 — RAG & model integration)
+
+Progress log for our workstream:
+
+- **Got the baseline engine running end-to-end** on Apple Silicon / macOS 26. This
+  was non-trivial: Python 3.12 venv, a macOS-26 `pyexpat`/`DYLD_LIBRARY_PATH` fix,
+  installing deps past a broken venv pip, Ollama + both models, and rebuilding the
+  ChromaDB index (the committed one was an empty orphan). See §2.
+- **Rebuilt the index**: 20 documents → **4,191 chunk-vectors** in ChromaDB.
+- **Verified the full pipeline**: retrieval → LLM → citation validation produces a
+  grounded, correctly-cited answer (e.g. arrest rights → ACJA s.6).
+- **Optimised retrieval** — the query was being embedded once *per legal area*
+  searched; now it is embedded **once** and the vector reused. On low-RAM machines
+  each extra embed reloads the embedding model, so this cut retrieval ~5× in our
+  measurements. Captured on the `demo-slow` / `demo-fast` branches with a
+  reproducible benchmark (`scripts/demo_timing.py`). Same answers, fewer embeds.
+- **Measured the speed ceiling**: on the dev machine (M1 / 8 GB) generation is
+  ~8 tok/s and the embed model + LLM evict each other from memory — i.e. speed here
+  is hardware-bound, not code-bound. Real speed levers: more RAM/GPU or a smaller
+  model (`llama3.2:1b`), to be benchmarked on the eval set.
+- **Fixed a real bug**: `scripts/ask_cli.py` accessed the result as an object, but
+  `ask()` returns a dict — it crashed for everyone. Now fixed.
+- **Built an integration test UI** (`scripts/test_ui_server.py`) to exercise Team 4
+  and the Team 3 multilingual contract together. See §7.
+- **Documented the Team 3 ↔ Team 4 seam** (see §7): Team 3's `process_question()`
+  takes `legal_passages` as input and generates the answer itself with N-ATLaS — so
+  in the multilingual path *our team is the retriever* and N-ATLaS is the generator.
+
+Still open (tracked): hybrid semantic **+ keyword** retrieval; ingesting the new
+document areas; reconciling the Team 3 seam; model/quant selection for edge; and
+running the formal evaluation report.
 
 ---
 
@@ -184,3 +218,47 @@ Group the metrics by what part of the engine they test.
 - **Coverage = indexed documents only.** Adding areas (small claims, data protection, cybercrime, road
   traffic, etc.) means: drop the PDF in `data/raw/`, add a row to `data/source_register.csv`, run
   `ingest/extract.py` then `ingest/build_index.py`, and wire the topic in `assistant/guidance_modes.py`.
+
+---
+
+## 7. Integration test UI — Team 3 (multilingual) & Team 4 (RAG)
+
+A self-contained web UI (Python stdlib only — no Streamlit) to exercise both teams:
+
+```bash
+.venv/bin/python scripts/test_ui_server.py        # open http://localhost:8000
+```
+
+- **Team 4 panel** — enters an English question, calls `ask()`, shows the grounded
+  answer, citations, and the retrieval/generation timing split. Fully live.
+- **Team 3 panel** — pick a language + question. It retrieves passages via Team 4,
+  runs Team 3's **real glossary** (361 entries, pure-Python), then produces the
+  answer + translation.
+
+**The Team 3 ↔ Team 4 seam (important).** Team 3's `MultilingualLegalPipeline.process_question(question, language, legal_passages=...)`
+does **not** call our `ask()`. It expects the caller to pass in `legal_passages` (a
+list of passage strings) and then it *both* generates the answer *and* translates it
+using N-ATLaS. So in the multilingual flow:
+
+```
+user Q (Yo/Ha/Ig) --N-ATLaS--> English Q
+        --> [Team 4 retrieval: legal_passages]  <-- our contract surface
+        --> N-ATLaS generates English answer from passages
+        --> N-ATLaS translates answer back to the user's language
+```
+
+Our team owns the **retrieval contract**: produce well-labelled passages
+(`[Source, section N]\n<text>`) that N-ATLaS can ground on, and ensure the cited
+section survives translation. Note this differs from "translate our full `ask()`
+answer" — a seam decision the teams should confirm.
+
+**Real vs mock.** Team 3's real pipeline needs `torch` + `transformers` +
+`bitsandbytes` (CUDA 4-bit), `fasttext`, and the gated `NCAIR1/N-ATLaS` 8B model
+with an `HF_TOKEN` — **not runnable on the M1 / 8 GB dev box**. The UI auto-detects
+this and falls back to a **clearly-labelled MOCK**: it still runs real Team 4
+retrieval, the real glossary, and a real grounded English answer, but marks the
+translation as mock. On a GPU box with the deps + token, set `USE_REAL_NATLAS=1` to
+use the real N-ATLaS path. The UI's status pill shows which mode is active.
+
+Known gap spotted: Team 3's `language_validator` supports English/Yoruba/Hausa/Igbo
+but **not Nigerian Pidgin**, which the brief requires — flag to Team 3.
