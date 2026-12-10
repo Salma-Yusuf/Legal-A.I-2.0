@@ -15,3 +15,9 @@
 {"topic": "all", "retrieval_ms": 3914, "generation_ms": 117333, "grounded": true, "refused": false, "ts": "2026-11-03T04:07:27+00:00"}
 {"topic": "all", "retrieval_ms": 3167, "generation_ms": 74360, "grounded": false, "refused": false, "ts": "2026-11-03T08:39:48+00:00"}
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": false, "refused": true, "ts": "2026-11-03T08:40:32+00:00"}
+{"topic": "all", "retrieval_ms": 2532, "generation_ms": 53977, "grounded": true, "refused": false, "ts": "2026-12-10T17:45:13+00:00"}
+{"topic": "all", "retrieval_ms": 4990, "generation_ms": 44326, "grounded": true, "refused": false, "ts": "2026-12-10T17:47:35+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": false, "refused": false, "ts": "2026-12-10T17:58:59+00:00"}
+{"topic": "all", "retrieval_ms": 1892, "generation_ms": 80531, "grounded": true, "refused": false, "ts": "2026-12-10T18:00:58+00:00"}
+{"topic": "all", "retrieval_ms": 10538, "generation_ms": 47704, "grounded": true, "refused": false, "ts": "2026-12-10T18:03:02+00:00"}
+{"topic": "all", "retrieval_ms": 3021, "generation_ms": 33679, "grounded": true, "refused": false, "ts": "2026-12-10T18:06:50+00:00"}
