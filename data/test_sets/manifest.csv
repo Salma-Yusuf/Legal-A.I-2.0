@@ -1,0 +1,6 @@
+audio_path,reference_text,language,audio_condition,speaker_id
+data/test_sets/yoruba/yo_001.flac,Báwo ni,yo,clean,speaker_01
+data/test_sets/yoruba/yo_002.flac,Mo fẹ́ ra ìwé,yo,clean,speaker_01
+data/test_sets/hausa/ha_001.flac,Ina kwana,ha,clean,speaker_02
+data/test_sets/hausa/ha_002.flac,Yau rana ce mai kyau,ha,clean,speaker_02
+data/test_sets/igbo/ig_001.flac,Kedu ka ị mere,ig,clean,speaker_03
