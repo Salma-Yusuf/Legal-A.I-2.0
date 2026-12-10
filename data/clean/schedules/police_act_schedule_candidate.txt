@@ -1,0 +1,16 @@
+# Police Act Schedule candidate
+
+Source file: Police-Act-2020.pdf
+Source SHA-256: 2f648787b270ad43de127a516fc4d4ec07b9bb618d0f018e143c85972a5f21cd
+Extracted PDF page range(s): [(54, 57)]
+Source qualification: Supplied copy source qualification unresolved; Ministry-hosted copy contains Bill-labelled appended material; separate Gazette facsimile located via SabiLaw/Wikisource
+Status: RAW PAGE-ALIGNED TRANSCRIPTION — NOT YET APPROVED FOR LEGAL INGESTION
+
+Validation caveat: Quarantine transcription pending exact image comparison with Gazette No.148 (21 Sep 2020), Act No.2, pp.A25-A92.
+
+Method: pdftotext -layout page-bounded extraction. This preserves page breaks and layout as far as the PDF text layer allows. It is not a substitute for line-by-line comparison against full-resolution page images. OCR/text-layer defects, tables, handwriting, stamps and typography must be independently proofread.
+
+
+===== SOURCE PDF PAGES 54-57 =====
+
+

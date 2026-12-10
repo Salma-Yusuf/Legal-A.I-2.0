@@ -1,0 +1,130 @@
+# Labour Act parent Schedule: Transitional and Saving Provisions
+
+Source file: L1.pdf
+Source SHA-256: cc7a9a8835ca1decd02d79d318053e3eb6f09d535a5f29a9fd02d512b6056341
+Extracted PDF page range(s): [(54, 55)]
+Source qualification: PLAC Cap L1 compilation
+Status: RAW PAGE-ALIGNED TRANSCRIPTION — NOT YET APPROVED FOR LEGAL INGESTION
+
+Validation caveat: Separate Labour Regulations schedule/forms around pp.63-65.
+
+Method: pdftotext -layout page-bounded extraction. This preserves page breaks and layout as far as the PDF text layer allows. It is not a substitute for line-by-line comparison against full-resolution page images. OCR/text-layer defects, tables, handwriting, stamps and typography must be independently proofread.
+
+
+===== SOURCE PDF PAGES 54-55 =====
+
+CAP.Ll
+                                           Labour Act
+
+
+payable by virtue of a contract by an employer to a worker for work done or to be done or
+for services rendered or to be rendered;
+
+    "woman" means any member of the female sex, whatever her age or status;
+
+    "worker'' means any person who has entered into or works under a contract with an
+employer, whether the contract is for manual labour or clerical work or is expressed or
+implied or oral or written, and whether it is a contract of service or a contract personally
+to execute any work or labour, but does not include-
+    (a)     any person employed otherwise than for the purposes of the employer's busi-
+            ness; or
+    (b)     persons exercising administrative, executive, technical or professional func-
+            tions as public officers or otherwise; or
+    (c)     members of the employer's family; or
+    (d)     representatives, agents and commercial travellers in so far as their work is car-
+            ried on outside the permanent workplace of the employer's establishment; or
+    (e)     any person to whom articles or materials are given out to be made up, cleaned,
+            washed, altered, ornamented, finished, repaired or adapted for sale in his own
+            home or on other premises not under the control or management of the person
+            who gave out the articles or the material; or
+    (j)     any person employed in a vessel or aircraft to which the laws regulating mer-
+            chant shipping or civil aviation apply;
+
+    "young person" means a person under the age of eighteen years.
+    (2) In this Act, unless the context otherwise requires, a reference to a numbered Part
+or section is a reference to the Part or section so numbered in this Act.
+
+92. Short title
+    This Act may be cited as the Labour Act
+
+
+
+                                          SCHEDULE
+                                           [Section 90.]
+
+                               Transitional and saving provisions
+1. Permits and licences granted under sections 65 and 70 respectively of the repealed Act
+shall, if they were in force immediately prior to the commencement of this Act, continue in
+force on the same terms and conditions but shall be subject to this Act; and accordingly no
+such term or condition shall prevail against any provision of this Act.
+2. Contracts of employment which were in force immediately prior to the commencement of
+this Act shall remain in force on the same terms and conditions, but shaH be subject to this
+Act; and no such term or condition shall prevail against any provision of this Act unless an
+authorised labour officer on the application of a party to the contract in question decides that
+the interests of the parties or the circumstances of the case require that the term or condition in
+question shall so prevail.
+
+
+
+
+[Issue 1]                                    Ll-54
+                                                                                     CAP.Ll
+                                         Labour Act
+
+3. Where a fee-charging employment agency was in operation immediately before the com-
+mencement of this Act, section 71 (!)of this Act shall not apply to the agency-
+         (a)   for a period of ninety days (or such longer period as the Minister may allow)
+               after the commencement of this Act;- or
+         (b)   if the person operating the agency applies within that period for the Minister's
+               consent under the said section 71 (!) of this Act until the application has been
+               disposed of.
+4. Any subsidiary legislation made or deemed to have been made under the repealed Act
+which was in force immediately before the commencement of this Act shall remain in force,
+subject to any necessary modifications, as if it has been made under this Act, and may be
+added to, amended, revoked or varied accordingly.
+5. Within the twelve months following the commencement of this Act, the Minister may by
+order make any further transitional or saving provisions (not inconsistent with this Schedule)
+which appear to him to be necessary or desirable.
+6. In this Schedule "the repealed Act" means the Labour Code Act repealed by sec-
+tion 90 (!)of this Act.
+                               [Cap. 91 ofl958 Edition.]
+
+
+
+
+                                       CHAPTERLl
+
+                                      LABOUR ACT
+
+                             SUBSIDIARY LEGISLATION
+
+
+
+                               List of Subsidiary Legislation
+     I. Labour Regulations.
+     2. Dock Labour (Registration and Control of Employment) Rilles.
+     3. Dock Labour (Registration and Control of Employment) Rules (Application) Declaration.
+
+
+
+
+                               LABOUR REGULATIONS
+
+                          ARRANGEMENT OF REGULATIONS
+
+                                            PART I
+
+                                      General provisions
+
+                                            PART IT
+
+         Special provisions applicable to labourers' contracts for service in Nigeria
+
+
+
+
+                                            Ll-55                                       [Issue I]
+
+
+                                                                  ... --·· -··-·--· · - - -
+

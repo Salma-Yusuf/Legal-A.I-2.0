@@ -1,0 +1,222 @@
+# Employees Compensation Act First and Second Schedules
+
+Source file: cd29f838-1f78-450d-8650-9d1a6ada54aa.pdf
+Source SHA-256: 111cbe332b2d2793e564794492a2cb7851051a38bcccaab9c71e047f37230d6b
+Extracted PDF page range(s): [(43, 47)]
+Source qualification: NSITF official Act library provides a matching 2010 Act source; supplied scan p48 is Bill-labelled
+Status: RAW PAGE-ALIGNED TRANSCRIPTION — NOT YET APPROVED FOR LEGAL INGESTION
+
+Validation caveat: Only pp.43-47 transcribed; p48 Bill schedule excluded. Check exact page/image correspondence before approval.
+
+Method: pdftotext -layout page-bounded extraction. This preserves page breaks and layout as far as the PDF text layer allows. It is not a substitute for line-by-line comparison against full-resolution page images. OCR/text-layer defects, tables, handwriting, stamps and typography must be independently proofread.
+
+
+===== SOURCE PDF PAGES 43-47 =====
+
+                  Employees’ Compensation Act                   2010 No. 13    A 1323
+
+                            SCHEDULES                    Section 9 (1)(d)
+                          FIRST SCHEDULE
+                  LIST OF OCCUPATIONAL DISEASES
+1.      Diseases Caused by Agents
+1.1.    Diseases Caused by Chemical Agents
+1.1.1 Diseases caused by beryllium or its toxic compounds.
+1.1.2. Diseases caused by cadmium or its toxic compounds.
+1.1.3. Diseases caused by phosphorus or its toxic compounds.
+1.1.4. Diseases caused by chromium or its toxic compounds.
+1.1.5. Diseases caused by manganese or its toxic compounds.
+1.1.6. Diseases caused by arsenic or its toxic compounds.
+1.1.7. Diseases caused by mercury or its toxic compounds.
+1.1.8. Diseases caused by lead or its toxic compounds.
+1.1.9. Diseases caused by fluorine or its toxic compounds.
+1.1.10. Diseases caused by carbon disulphide.
+1.1.11. Diseases caused by the toxic halogen derivatives of aliphatic or
+          aromatic hydrocarbons.
+1.1.12. Diseases caused by benzene or its toxic homologues.
+1.1.13. Diseases caused by toxic nitro- and amino-derivatives of benzene
+          or its homologues.
+1.1.14. Diseases caused by nitroglycerine or other nitric acid esters.
+1.1.15. Diseases caused by alcohols, glycols or ketones.
+1.1.16. Diseases caused by asphyxiants : carbon monoxide, hydrogen
+          cyanide or its toxic derivatives, hydrogen sulphide
+1.1.17. Diseases caused by acrylonitrile.
+1.1.18. Diseases caused by oxides of nitrogen.
+1.1.19. Diseases caused by vanadium or its toxic compounds.
+1.1.20. Diseases caused by antimony or its toxic compounds.
+1.1.21. Diseases caused by hexane.
+1.1.22. Diseases caused of teeth due to mineral acids.
+1.1.23. Diseases due to pharmaceuticals agents.
+1.1.24. Diseases due to thallium or its compounds.
+1.1.25. Diseases due to oxmium or its compounds.
+1.1.26. Diseases due to selenium or its compounds.
+1.1.27. Diseases due to copper or its compounds.
+1.1.28. Diseases due to tin or its compounds.
+1.1.29. Diseases due to zinc or its compounds.
+1.1.30. Diseases due to ozone, phosgene.
+1.1.31. Diseases due to irritants: benzoquinone and other corneal irritants.
+A 1324   2010 No. 13          Employees’ Compensation Act
+
+            1.1.32. Diseases caused by any other chemical agents not mentioned in
+                    the preceding items 1.1.1. to 1.1.31. where a link between the
+                    exposure of an employee to these chemical agents and the
+                    diseases suffered is established.
+            1.2.     Diseases Caused by Physical Agents
+            1.2.1.   Hearing impairment caused by noise.
+            1.2.2.   Diseases caused by vibration (disorders of muscles, tendons,
+                     bones, joints, peripheral blood vessels or peripheral nerves).
+            1.2.3.   Diseases caused by work in compressed air.
+            1.2.4.   Diseases caused by ionizing radiations.
+            1.2.5.   Diseases caused by heat radiation.
+            1.2.6.   Diseases caused by ultraviolet radiation.
+            1.2.7.   Diseases due to extreme temperature (e.g. sunstroke, frostbite)
+            1.2.8.   Diseases caused by any other physical agents not mentioned in
+                     the preceding items 1.2.1. to 1.2.7, where a direct link between
+                     the exposure of a worker to these physical agents and the
+                     diseases suffered is established.
+            1.3.     Biological Agents
+            1.3.1.   Infectious or parasitic diseases contracted in an occupation where
+                     there is a particular risk of contamination.
+            2.       Diseases by Target Organ Systems
+            2.1.     Occupational Respiratory Diseases
+            2.1.1.   Pneumoconioses caused by sclerogenic mineral dust (silicosis,
+                     anthracosilicosis, asbestosis) and silicotuberculosis, provided that
+                     silicosis is an essential factor in causing the resultant incapacity
+                     or death.
+            2.1.2.   Bronchopulmonary diseases caused by hard metal dust.
+            2.1.3.   Bronchopulmonary diseases caused by cotton, flax, hemp or
+                     sisal dust (byssinosis).
+            2.1.4.   Occupational asthma caused by recognized sensitizing agents
+                     or irritants inherent to the work process.
+            2.1.5.   Extrinsic allergic alveolitis caused by the inhalation of organic
+                     dusts as prescribed by national legislation.
+            2.1.6.   Siderosis.
+            2.1.7.   Chronic obstructive pulmonary diseases.
+            2.1.8.   Diseases of lung, due to aluminum.
+            2.1.9.   Upper airways disorders caused by recognized sensitizing agents
+                     or irritants inherent to the work process.
+                  Employees’ Compensation Act                    2010 No. 13    A 1325
+
+2.1.10. Any other respiratory disease not mentioned in items 2.1.1 to
+        2.1.9. caused by an agent where a direct link between the
+        exposure of an employee to this agent and the disease suffered
+        is established.
+2.2.     Occupational Skin Diseases
+2.2.1.   Skin diseases caused by physical, chemical or biological agents
+         not included under other items.
+2.2.2.   Occupational vitiligo.
+2.3.     Occupational musculo-skeletal disorders
+2.3.1.   Musculo-skeletal diseases caused by specific work activities or work
+         environment where particular risk factors are present such as :
+         (a) rapid or repetitive motion ;
+         (b) forceful exertion ;
+         (c) excessive mechanical force concentration ;
+         (d) awkward or non-neutral postures
+         (e) vibrationLocal or environmental cold may potentate risk
+3.       Occupational Cancer
+3.1.    Cancer caused by the following agents.
+3.1.1. Asbestos.
+3.1.2. Benzidine and salts.
+3.1.3. Bis chloromethyl ether (BCME).
+3.1.4. Chromium and chromium compounds.
+3.1.5. Coal tars and coal tar pitches ; soot.
+3.1.6. Betanaphtylamine.
+3.1.7. Vinyl chloride.
+3.1.8. Benzene or its toxic homologues.
+3.1.9. Toxic nitro-and amino-derivatives of benzene or its homologues.
+3.1.10. Ionizing radiations.
+3.1.11. Tar, pitch, bitumen, mineral oil, anthracene, or the compounds,
+        products or residues of these substances.
+3.1.12. Coke oven emissions.
+3.1.13. Compounds of nickel.
+3.1.14. Dust from wood.
+3.1.15. Cancer caused by any other agents not mentioned in the
+        preceding items 3.1.1. to 3.1.14, where a direct link between
+        the exposure of an employee to this agent and the cancer suffered
+        is established.
+4.       Others.
+4.1.     Miners’ nystagmus.
+A 1326   2010 No. 13            Employees’ Compensation Act
+
+                                                                Section 22 (2) and (3)
+                                    SECOND SCHEDULE
+                                   PERCENTAGE OF DISABILITY
+
+         Injury                                             Percentage of Disability
+         Loss of limb                 ..   ..    .. ..     ..    ..    ..   ..   100
+         Loss of both hands or of all finger and thumbs          ..    ..   ..   100
+         Loss of both feet            ..   ..    .. ..     ..    ..    ..   ..   100
+         Total loss of sight          ..   ..    .. ..     ..    ..    ..   ..   100
+         Total paralysis              ..   ..    .. ..     ..    ..    ..   ..   100
+         Injuries resulting in being permanently bedridden       ..    ..   ..   100
+         Any other injury resulting in having permanent total disability    ..   100
+         Loss of arm at shoulder ..        ..    .. ..     ..    ..    ..   ..    80
+         Loss of arm between elbow and shoulder ..         ..    ..    ..   ..    70
+         Loss of arm at elbow         ..   ..    .. ..     ..    ..    ..   ..    70
+         Loss of arm between wrist and elbow .. ..         ..    ..    ..   ..    70
+         Loss of hand at wrist        ..   ..    .. ..     ..    ..    ..   ..    70
+         Loss of four fingers         ..   ..    .. ..     ..    ..    ..   ..    50
+         Loss of thumb—
+               both phalanges         ..   ..    .. ..     ..    ..    ..   ..     35
+               one phalange           ..   ..    .. ..     ..    ..    ..   ..     10
+         Loss of index finger—
+               three phalanges        ..   ..    .. ..     ..    ..    ..   ..     15
+               two phalanges          ..   ..    .. ..     ..    ..    ..   ..     10
+               one phalange           ..   ..    .. ..     ..    ..    ..   ..      6
+         Loss of middle finger—
+               three phalanges        ..   ..    .. ..     ..    ..    ..   ..     10
+               two phalanges          ..   ..    .. ..     ..    ..    ..   ..      6
+               one phalange           ..   ..    .. ..     ..    ..    ..   ..      4
+         Loss of ring finger—
+               three phalanges        ..   ..    .. ..     ..    ..    ..   ..      6
+               two phalanges          ..   ..    .. ..     ..    ..    ..   ..      5
+               one phalange           ..   ..    .. ..     ..    ..    ..   ..      3
+         Loss of little finger—
+               three phalanges        ..   ..    .. ..     ..    ..    ..   ..      5
+               two phalanges          ..   ..    .. ..     ..    ..    ..   ..      4
+               one phalange           ..   ..    .. ..     ..    ..    ..   ..      3
+         Loss of metacarpals—
+               1st or 2nd (additional) 3rd ..    .. ..     ..    ..    ..   ..      4
+               4th or 5th (additional)     ..    .. ..     ..    ..    ..   ..      3
+                       Employees’ Compensation Act                  2010 No. 13   A 1327
+
+Loss of leg—at or above knee ..         .. ..       ..  ..    ..   ..      75
+Loss of leg—at or below knee ..         .. ..       ..  ..    ..   ..      60
+Loss of foot                ..    ..    .. ..       ..  ..    ..   ..      40
+Loss of toes—
+      all of one foot       ..    ..    .. ..       ..  ..    ..   ..      20
+      great—
+      both phalanges        ..    ..    .. ..       ..  ..    ..   ..      10
+      one phalange          ..    ..    .. ..       ..  ..    ..   ..       3
+      other than great, if more than one toe lost, each ..    ..   ..       2
+Loss of sight of one eye ..       ..    .. ..       ..  ..    ..   ..      30
+Loss of hearing—of one ear        ..    .. ..       ..  ..    ..   ..      10
+Total loss of hearing       ..    ..    .. ..       ..  ..    ..   ..     100
+Loss of remaining eye by one—eyed employee ..           ..    ..   ..     100
+Loss of remaining arm by one—armed employee             ..    ..   ..     100
+Loss of remaining leg by one—legged employee ..         ..    ..   ..     100
+
+     (1) Total permanent loss of the use of a member shall be treated as loss
+of such member.
+      (2) In the case of a right-handed employee, an injury to the left arm or
+hand and in the case of a left-handed employee, to right arm or hand shall be
+rated at 90 per cent or the above percentages.
+      (3) Where there is loss of 2 or more parts of the hand, the percentage of
+incapacity shall not be more than for loss of the whole hand, and necessary
+lesser percentage shall be applied accordingly.
+
+      I certify, in accordance with Section 2 (1) of the Acts Authentication
+Act, Cap. A2, Laws of the Federation of Nigeria 2004, that this is a true copy
+of the Bill passed by both Houses of the National Assembly.
+
+                                          SALISU ABUBAKAR MAIKASUWA, mni
+                                          Clerk to the National Assembly
+                                           10th Day of December, 2010.
+
+
+                         EXPLANATORY MEMORANDUM
+     This Act repeals the Workmen’s Compensation Act Cap. W6 Laws of
+the Federation of Nigeria, 2004 and makes comprehensive provisions for
+payment of compensation to employees who suffer from occupational diseases
+or sustain injuries arising from accident at workplace or in the course of
+employment.
+

@@ -1,0 +1,2328 @@
+# NDPC GAID 2025 Schedules 1-10
+
+Source file: NDP-ACT-GAID-2025-MARCH-20TH(1).pdf
+Source SHA-256: e4359e90c9a11cd772f9605c797d6f36af000c58a27bfba251fa37a89824cc5a
+Extracted PDF page range(s): [(59, 117)]
+Source qualification: NDPC General Application and Implementation Directive; separate directive instrument
+Status: RAW PAGE-ALIGNED TRANSCRIPTION — NOT YET APPROVED FOR LEGAL INGESTION
+
+Validation caveat: Not an Act; retain its own instrument class.
+
+Method: pdftotext -layout page-bounded extraction. This preserves page breaks and layout as far as the PDF text layer allows. It is not a substitute for line-by-line comparison against full-resolution page images. OCR/text-layer defects, tables, handwriting, stamps and typography must be independently proofread.
+
+
+===== SOURCE PDF PAGES 59-117 =====
+
+                                    SCHEDULE 1
+                           PRINCIPLES OF DATA PROTECTION
+Explanatory Note: Principles of data protection constitute the foundational safeguards of data
+privacy and protection frameworks. The degree of reliance on the principles in any form of data
+processing is to be regarded as the measure of respect a data controller or a data processor has for
+the data subject concerned. The degree of reliance may be examined through the specific outline of
+technical and organizational measures a data controller or a data processor takes or intends to take
+to implement the principles of data protection.
+A data controller or data processor shall prioritise “privacy by design and by default” in order to
+guarantee compliance with the principles of personal data protection. This means that at the outset
+of devising technical and organizational measures, the focus should be on the responsibility of the
+data controller or data processor to minimise the risk factors that may exist as a result of engagement
+with data subjects (for data processing) or unauthorised access, loss or damage of personal data
+and maximise the controls for the security and privacy of the collected data.
+1. 24(1)(a) of the NDP Act: A data controller or data processor shall ensure that personal data
+    is -
+     processed in “a fair, lawful and transparent manner.”
+          i. “Fair” means the data processing is free from prejudice and exploitation and it is
+             generally consistent with civil liberties in a democratic society.
+         ii. “Lawful” means the data processing is founded on at least one of the legal grounds of
+             data processing recognized under Section 25 of the NDP Act and it does not violate any
+             law or principle of law in Nigeria. Nigerian Court precedents on human rights
+             enforcement which respects advancement of fundamental freedoms in other
+             jurisdictions shall be favourably considered for the purposes of evaluating the
+             lawfulness of data processing.
+        iii. “Transparent” means due disclosure of all material facts that may help a data subject
+             and the Commission to take informed decisions. Even where consent or contract is not
+             the lawful bases relied upon for data processing, disclosure of material facts for the
+             purposes of regulatory oversight is paramount. A Record of Processing Activities
+             (ROPA) shall in addition to other informational documents required by the NDP Act
+             disclose the material facts referred to in this paragraph. See Sections 27 and 34 of the
+             NDP Act on the information to be provided to a data subject.
+   2. 24(1)(b) of the NDP Act: A data controller or data processor shall ensure that personal
+        data is -
+                 “collected for specified, explicit, and legitimate purposes, and not to be further
+                 processed in a way incompatible with this purpose;”
+
+
+                                                 59
+        i.   “Specified” purpose means the declared and exact intention of a data controller or
+             data processor. This is the responsibility of the concerned data controller or data
+             processor.
+       ii.   “Explicit” purpose means the words used to describe the purpose are free from
+             ambiguity. Where practicable, appropriate, images otherwise known as
+             “infographics” or audiovisuals may be used to illustrate the purpose of the data
+             processing. The simplicity and clarity of language is essential to “explicit
+             purpose”. Account must be taken of the class of data subjects targeted in the data
+             processing. See Section 27(3) of the NDP Act.
+      iii.   “Legitimate” purpose means a bona fide intention of data processing. A purpose
+             shall not be regarded as legitimate if it overrides the rights and interests of a data
+             subject and it has no basis in law or public policy.
+      iv.    “Compatible further processing” means any form of processing which essentially
+             fosters the realisation of the original purpose or constitutes an innovative
+             progression of the original purpose. Further processing shall not be regarded as
+             compatible if it overrides the rights and interests of a data subject and it has no
+             basis in law or public policy.
+       v.    Processing or further processing of personal data which enables a data processing
+             platform to monitor a data subject’s behaviour for the purpose of systematic
+             matching of such behaviour with advertisements or contents without the explicit
+             and voluntary consent of the data subject as prescribed under Section 26 of the
+             NDP Act shall not be deemed as compliant with the principle of “specified,
+             explicit, and legitimate purposes.”
+3. Section 24(1)(c) of the NDP Act: A data controller or data processor shall ensure that
+   personal data is – “Adequate, relevant, and limited to the minimum necessary for the
+   purposes for which the personal data was collected or further processed;”
+              i. “Adequate” means appropriate quantity and quality of personal data.
+             ii. “Relevant” means materially useful and indispensable in the fulfilment of
+                   the specified, explicit, and legitimate purposes.
+            iii. “Minimum necessary” means the least possible data which is essential to the
+                   fulfilment of the specified, explicit, and legitimate purposes should be
+                   collected.
+4. Section 24(1)(d) of the NDP Act: A data controller or data processor shall ensure that
+   personal data is – “retained for not longer than it is necessary to achieve the lawful bases
+   for which the personal data was collected or further processed;”
+         i.    “Retained” is a form of data processing which means keeping personal data for
+               specified, explicit, and legitimate purposes.
+        ii.    Once the specified, explicit, and legitimate purposes have been achieved or no
+               longer pursued, the legitimate grounds for retaining the data ceases to exist.
+
+
+
+                                              60
+       iii.     A data controller or a data processor must have a clear data retention – otherwise
+                called data storage – policy.
+       iv.      Without prejudice to the priority of the NDP Act as stipulated under Section 63,
+                the retention policy should be consistent with relevant laws.
+        v.      Whenever it is essential to retain data solely for record purposes, a data controller
+                or data processor should determine the minimum data that is relevant and
+                necessary for the record purposes.
+       vi.      Any residue of data that is not needed should be properly destroyed or irreversibly
+                de-identified.
+      vii.      A data controller or data processor is under obligation to communicate its data
+                retention policy to data subjects. The information to data subject in respect of data
+                retention must clearly indicate the implication for Data Subject’s Access Request
+                (DSAR).
+5. Section 24(1)(e) of the NDP Act: A data controller or data processor shall ensure that
+   personal data is - “accurate, complete, not misleading, and, where necessary, kept up to
+   date having regard to the purposes for which the personal data is collected or is further
+   processed;”
+             i.    “accurate” means the data being processed or intended for processing is free
+                   from foreseeable errors. The data controller or data processor must therefore
+                   put in place appropriate technical and organisational measure to ensure data
+                   accuracy. The data controller or the data processor shall put in place a
+                   functional and efficient system of data rectification for the benefit of data
+                   subjects. This also presupposes existence of an opportunity for the data subject
+                   to review his or her data with the data controller or data processor.
+            ii. “complete” means wholeness of personal data in relation to the specified,
+                   explicit, and legitimate purposes of data processing.
+           iii. “not misleading” means the personal data collected and its processing are
+                   trustworthy representation of the personal data, the processing, the data subject
+                   and all material facts.
+           iv.     “up to date” means that personal data is contemporary in relation to the data
+                   subject and the data processing. The data controller or the data processor shall
+                   put in place an efficient system of data for periodic review of personal data to
+                   ensure its currency or contemporaneity.
+6. Section 24(1)(f) of the NDP Act: A data controller or data processor shall ensure that
+   personal data is – “processed in a manner that ensures appropriate security of personal
+   data, including protection against unauthorised or unlawful processing, access, loss,
+   destruction, damage, or any form of data breach.”
+             i.    Data controllers and data processors must carefully access the risks to personal
+                   data and data subjects in accordance with the provisions of Section 39 of the
+                   NDP Act.
+
+                                              61
+           ii.   Appropriate technical and organisational measures must be taken to address
+                 identified risks.
+          iii. Data controllers and data processors of major importance must determine its
+                 security measures vis-à-vis the outcomes of Data Privacy Impact Assessment
+                 (DPIA). See Section 28 of the NDP Act and Schedule 4 of this GAID.
+          iv.     In all circumstances of data processing, security risk assessment shall be carried
+                 out with reasonable consideration for Volatility, Uncertainty, Complexity and
+                 Ambiguity (VUCA) of both internal and external environment where the data
+                 processing is taking place or intended to take place. This environment includes
+                 but is not limited to foreign jurisdictions targeted for cross-border data flows.
+           v.     A data controller or data processor shall take reasonable measures to mitigate
+                 risks to the Volume, Value, Veracity, Velocity and Variety of data.
+7. Section 24(2) of the NDP Act: A data controller and data processor shall use appropriate
+   technical and organisational measures to ensure confidentiality, integrity, and availability of
+   personal data.
+       a) “Appropriate” means reasonable measures taking into consideration all material
+           privacy factors including but not limited to the data privacy rights, Data Subject’s
+           Vulnerability Index (DSVI) in accordance with Schedule 6 of this GAID, foreseeable
+           threats, technology, data sensitivity and resources.
+       b) “Technical” (otherwise referred to as technological whenever the context permits)
+           means the technology and expertise required in ensuring data protection.
+       c) “Organisational” means operational rules, regulations, codes, ethics standards,
+           controls or procedures laid down by a data controller or data processor. Effectual and
+           periodic training and sensitisation on data privacy is a pivotal part of organisational
+           measure.
+       d) “Confidentiality” means secrecy and exclusionary nature of personal data. A data
+           controller or data processor must ensure that personal data is appropriately categorised
+           in order to put requisite access control measures in place.
+       e) “Integrity” means defined properties of personal data free from any form of
+           unauthorised variation. Where variation of a non-personal data may lead to
+           unauthorised variation of personal data, the non-personal data shall be considered as
+           an intrinsic part of the personal data. Such non-personal data must be properly
+           accounted for and secured.
+       f) “Availability” means personal data in a useable or processable state. In relation to the
+           data subject, a data controller or data processor shall put in place appropriate technical
+           and organisational measures to ensure that personal data is available for specified,
+           explicit and legitimate purposes. In addition, it should be available for the purposes of
+           data subject access request and data portability.
+
+
+
+
+                                              62
+8. Section 24(3) of the NDP Act: Notwithstanding anything to the contrary in this NDP Act or
+   any other law, a data controller or data processor owes a duty of care, in respect of personal
+   data processing, and shall demonstrate accountability, in respect of the principles contained
+   in this NDP Act.
+    a) “Duty of care” means the responsibility of a data controller or data processor to carry out
+         data processing professionally and ethically with a view to preventing avoidable harm or
+         injury to the data-subject.
+    b) To demonstrate duty of care, a data controller or data processor is under obligation to
+         align its data processing activities with the reasonably high standard of care. This may be
+         evaluated based on industry standard and contemporary best practice.
+    c) “Contemporary best practice”, “best practice”, “good practice” “global best practice” or
+         however called when used in relation to standard of compliance or performance of a duty,
+         means the process or technology employed for carrying out a task is current, tested and
+         trusted.
+    d) Inference as to the currency or trustworthiness should be drawn from verifiable used
+         cases and credible expert reviews.
+    e) Where available, reputable certifications or codes of conduct may be relied upon as a
+         ground of inference as to the standard of care provided by a data controller or data
+         processor.
+    f) “Accountability” means being:
+          i. transparent;
+         ii. meticulous in keeping record of processing activities;
+       iii. promptly responsive to complaints and requests;
+        iv. promptly responsive to regulatory procedures and directives; and
+         v. committed to the principles of data protection.
+
+
+
+
+                                              63
+                                     SCHEDULE 2
+                   NDP ACT COMPLIANCE AUDIT RETURNS (CAR)
+                       Pursuant to Section 6(d) of NDP Act, 2023.
+
+Name of Organisation
+Address
+Phone                                              Email
+DPO’s Name                                         Email
+DPCO’s Name                                        Email
+Sector
+Estimated Number of Data Subjects
+PART 1: PEOPLE AND PROCESS (GOVERNANCE)
+S/N      AUDIT                  NDP         TYPES OF ANSWERS
+         PARAMETERS             Act/        YES NO         FACTS
+1(A)                            GAID
+1.       Is the organisation S.44-                         Provide Registration number.
+         currently   registered 45
+         with the NDPC for data Art. 9
+         processing?
+
+2.       Is there a designated S.32
+         Data Protection Officer Art. 11
+         (DPO)        for       the
+         organisation?
+3.       Is the DPO a member of S.32
+         staff or a consultant?
+
+4.       Is the DPO trained in S.32
+         data      privacy    and Art.
+         protection?               12(2)
+                                   (c)
+5.       Is the DPO certified by S.32                      Provide Accreditation number.
+         duly           accredited Art 14
+         certification body for
+         data protection?
+6.       Is the DPO participating S.32
+         in            Continuous Art. 12
+         Professional
+         Development training?
+
+7.       Did the DPO obtain the S.32                       Provide Continuous Professional
+         required   Continuous                             Development Credit.
+                                              64
+      Professional           Art.
+      Development     Credit 14(8)
+      within 12 months?
+
+8.    Does the organisation S.24
+      have a schedule for (2)(3)
+      capacity building on Art. 30
+      data protection for all
+      employees and persons
+      engaged to work on
+      their premises or engage
+      with their data subjects?
+
+9.    Does the organisation S.24
+      carry out the training as (2)(3)
+      provided       in     the Art. 30
+      schedule?
+
+10.   Does the organisation       S.24
+      have a Basic Privacy        (2)(3)
+      Checklist (BPC) of          Art.30
+      “Dos and Don’ts” on         (7)
+      data privacy provided
+      for all persons working
+      for     or   with    the
+      organisation          as
+      prescribed under Article
+      31(7) of the NDP Act-
+      GAID?
+
+11.   Is the Basic Privacy        S.24
+      Checklist part of the       (2)(3)
+      annexure       to     the   S.39
+      organisation’s NDP Act      S.6(e)
+      CAR as prescribed           Art.
+      under the NDP Act           30(7)
+      GAID?
+12.   Please             select   S.24          a.   The organisation has a written
+      from the list “types of                        schedule it follows for the
+      answers” column, the                           general review of all of its data
+      type of facts that                             processing    platforms      and
+      describe              the                      practices.
+      organisation’s       data
+      protection practices.                     b.   Only a certain category of data
+                                                     processing in the organisation
+                                                     has a schedule; and the
+
+                                           65
+          organisation      follows    this
+          schedule.
+     c.   Procedures in the organisation
+          ensure that data subject’s rights
+          are safeguarded in line with the
+          NDP Act.
+     d.   At least one procedure in the
+          organisation may not safeguard
+          data subject’s rights
+     e.   The organisation has a
+          procedure for ensuring that it
+          obtains informed consent of the
+          data subject in line with the
+          NDP Act.
+     f.    The process for obtaining
+          informed consent needs more
+          improvement.
+     g.   In the event of offering services
+          to children and persons without
+          legal capacity, appropriate
+          safeguards have been put in
+          place to obtain approval from
+          concerned parents or guardians.
+          Other     measures       required
+          ethically and legally are
+          implemented.
+     h.   In the event of offering services
+          to children and persons without
+          legal capacity, there is little or
+          no evidence that appropriate
+          safeguards have been put in
+          place to obtain approval from
+          concerned parents or guardians.
+          Other     measures       required
+          ethically and legally are yet to
+          be implemented or are still
+          being developed.
+     i.   The organisation has a written
+          policy for routine checks on
+          compliance practices which
+          may be carried out without
+          notice to employees.
+     j.   The organisation does not have
+          a written policy for routine
+          checks on compliance practices
+
+66
+                                           which may be carried out
+                                           without notice to employees.
+                                      k.   The organisation carries out
+                                           routine checks on compliance
+                                           practices which may be carried
+                                           out     without      notice   to
+                                           employees.
+                                      l.   The organization relies on data
+                                           pseudonymisation,
+                                           anonymisation and encryption
+                                           methods to reduce exposure of
+                                           personal data.
+                                      m.   The organisation has no
+                                           implemented                 data
+                                           pseudonymisation,
+                                           anonymisation or encryption
+                                           methods to reduce exposure of
+                                           personal data.
+                                      n.   The organisation checks for
+                                           data protection compliance
+                                           when procuring new software
+                                           for data collection purposes.
+
+1(B)   PRINCIPLES OF   S.24                By its written policy and in
+       DATA PROTECTION                     actual practice as observed
+                                           during an audit of all its data
+       Please select from the              processing      platforms      and
+       list “types of answers”             practices, data processing in the
+       column, the type of                 organisation       follows      the
+       facts that describe the             principles of data protection on
+       organisation’s                      the ground that:
+       alignment with the             a.   Data      processing      in    the
+       principles    of   data             organisation is fair, lawful and
+       protection.                         transparent.
+                                      b.   It specifically makes sure that
+                                           the processing does not override
+                                           the interests of the data subjects.
+                                      c.   It is not in violation of any law
+                                           or public policy in Nigeria;
+                                           it is reasonable, based on mode
+                                           of communication and direct
+                                           engagement          (in      major
+                                           indigenous languages and in
+                                           info-graphics) to state that the
+                                           data subject is fully aware of at
+
+
+                                 67
+          least some of the major data
+          processing in the organisation.
+     d.   Data subjects are aware of at
+          least some of the major data
+          processing activities in the
+          organisation.
+     e.   The     processing     in    all
+          circumstances is limited to the
+          purpose for which the personal
+          data was/will be collected.
+
+          Specific and observable efforts
+          have been made to ensure that
+          the data being processed is
+          minimal, adequate and relevant
+          to what is actually needed.
+     f.   Specific and observable efforts
+          have been made to ensure that
+          personal data is not stored
+          longer than the period of
+          usefulness in relation to its
+          lawful purpose and it is
+          appropriately      deleted    or
+          irreversibly de-identified to
+          guarantee the privacy of the
+          data subject to whom it relates.
+     g.   Specific and observable efforts
+          have been made to ensure that
+          some personal data for research
+          purposes have been irreversibly
+          de-identified to guarantee the
+          privacy of the data subject to
+          whom it relates.
+     h.   Specific and observable efforts
+          have been made to ensure that
+          personal data is accurate,
+          complete, not misleading and,
+          complaints of inaccuracies (if
+          any) are in practice resolved
+          within 21 days or before such
+          complaints become a source of
+          frustration to data subjects
+          (whichever is conducive to the
+          circumstances of an affected
+          data subject).
+
+
+68
+                                             i.   Specific and observable efforts
+                                                  have been made to ensure that
+                                                  the Confidentiality, Integrity
+                                                  and Availability of personal data
+                                                  is not compromised.
+
+
+1(C)   LAWFUL    BASES S. 25                 a.   Consent
+       FOR PROCESSING                        b.   Legal Obligation
+                                             c.   Contract
+       Please select from the                d.   Vital Interest
+       list “types of answers”               e.   Public Interest
+       column, the type of                   f.   Legitimate Interest
+       facts that describe your
+       organisation’s lawful
+       bases.
+       Please select from the S. 25          a.   Consent
+       list “types of answers”               b.   Legal Obligation
+       column, the type of                   c.   Contract
+       facts that describe the               d.   Vital Interest
+       organisation’s lawful                 e.   Public Interest
+       bases.                                f.   Legitimate Interest
+
+1(D)   PROFILING        AND S. 25            a.   Consent
+       MARKETING                             b.   Legal Obligation
+                                             c.   Contract
+       Please select from the                d.   Vital Interest
+       list “types of answers”               e.   Public Interest
+       column, the type of                   f.   Legitimate Interest
+       facts that describe the
+       organisation’s lawful
+       bases.
+
+PART 2: TECHNOLOGY (DATA SECURITY CONTROLS AND STANDARDS)
+2(A) DATA PROCESSING Ss.24            a. The organisation has a central
+     AND            ACCESS & 39          database (or server) for personal
+     CONTROLS                            data.
+                                      b. The organisation does not have
+     Please select from the              a central database (or server) for
+     list “types of answers”             personal data.
+     column, the type of              c. The organisation has other files
+     facts that describe the             or registers for personal data
+     organisation’s access               outside the database (or server).
+     control measures.                d. The organisation does not have
+                                         other files or register(s) outside
+
+
+                                      69
+          the central database (or server)
+          for personal data.
+     e.   Only authorised personnel can
+          access the physical space
+          provided for the central
+          database (or server).
+     f.   Members of staff generally do
+          have access to the physical
+          location of the database (or
+          server).
+     g.   The physical location of the
+          database (or server) is specially
+          secured apart from the general
+          security.
+     h.   Members of staff may access
+          the database (or server) even
+          when they are not specifically
+          authorised.
+     i.   Only authorised personnel can
+          access other files or registers
+          containing personal data.
+     j.   Other personnel could access
+          other     files   or     registers
+          containing personal information
+          without being specifically
+          authorised.
+     k.   Every file or register - in every
+          location of the organisation -
+          containing personal data are
+          kept in a confidential form and
+          place     not    accessible     to
+          unauthorised persons.
+     l.   Some      files    or    registers
+          containing personal data are not
+          kept in a confidential form and
+          place and are accessible to
+          unauthorised persons.
+     m.   A data subject who inputs his or
+          her personal data on a register or
+          file may see the personal data of
+          other data subjects.
+     n.   Reasonable measures have been
+          taken to ensure that a data
+          subject who inputs his or her
+          personal data on a register or
+
+
+70
+                                             file cannot see the personal data
+                                             of other data subjects.
+                                        o.   Digital devices such as
+                                             computers used for data
+                                             processing       have      access
+                                             controls.
+                                        p.   At least one of the digital
+                                             devices used for data processing
+                                             does not have access control.
+2(B)   DATA    ACCESS S.39              a.   User Specific or Personalised
+       CONTROL        Art.30                 Password
+                                        b.   2 factor Authentication
+       Please select from the           c.   Multi-factor Authentication
+       list “types of answers”          d.   Encryption of data at rest
+       column, the type of
+                                        e.   Encryption of data in transit
+       facts that describe the
+       organisation’s practices         f.   Anti- Ransomware
+       in respect of data access        g.   Anti-Spyware
+       control in order to              h.   Anti-Malware
+       guarantee            data        i.   Locational Security
+       Confidentiality,
+       Integrity            and
+       Availability within the
+       organisation.
+
+2(C)   DATA     ACCESS S.39             a.   All the access controls are
+       CONTROL    AND Art.30                 adequate in relation to risks of
+       BUSINESS                              breaches.
+       CONTINUITY                       b.   At least one of the controls may
+                                             not be very strong or adequate
+       Please select from the                in relation to risk of breaches.
+       list “types of answers”          c.   The organisation has a schedule
+       column, the type of                   for Monitoring, Evaluation and
+       facts that describe the               Maintenance (MEM) of its data
+       organisation’s practices              security system
+       in respect of data access        d.   The Schedule for MEM data
+       control in order to                   security was vetted by a
+       guarantee            data             certified data security expert in
+       Confidentiality,                      accordance with NDP ACT
+       Integrity            and              GAID.
+       Availability within the          e.   The organisation does not have
+       organisation.                         a schedule for MEM of its data
+                                             security system vetted by a duly
+                                             certified data security expert.
+                                        f.   The organisation has a disaster
+                                             recovery plan.
+
+                                   71
+                                               g.   The organisation does not have
+                                                    a disaster recovery plan.
+                                               h.   The disaster recovery plan is
+                                                    POOR because some crucial
+                                                    data may not be recovered.
+                                               i.   The disaster recovery plan is
+                                                    FAIR because crucial data will
+                                                    be recovered but it may take a
+                                                    long time.
+                                               j.   The disaster recovery plan is
+                                                    GOOD because ALL DATA
+                                                    will be recovered but it may
+                                                    take a long time.
+                                               k.   The disaster recovery plan is
+                                                    EXCELLENT because ALL
+                                                    DATA will be recovered
+                                                    ALMOST IMMEDIATELY –
+                                                    with the least possible latency.
+2(D)   DATA SECURITY               S.39        a.   Poor – on the ground that
+                                                    critical security measures are
+       Please select from the                       non-existent or not up to date.
+       list “types of answers”                 b.   Average – the level of data
+       column, the type of                          security measure in place may
+       facts that describe the                      offer basic protection to
+       organisation’s practices                     sensitive and non-sensitive
+       in respect of data                           personal data, importantly, the
+       security to guarantee                        possibility of a breach which
+       data      Confidentiality                    may create harm or compromise
+       Integrity            and                     the privacy to data subjects is
+       Availability.                                low.
+                                               c.   Above Average – critical
+                                                    security measures are in place
+                                                    but may be vulnerable because
+                                                    some controls that are crucial
+                                                    for the security of sensitive
+                                                    personal data or financial data
+                                                    are not in place or not adequate.
+                                               d.   Close to Industry Grade –
+                                                    Critical security measures and
+                                                    controls are in place but falls
+                                                    below       recognised     global
+                                                    standards or more specifically,
+                                                    they do not follow any one of
+                                                    the following standards:
+                                               i.   ISO 27000 series.
+
+
+                                          72
+          National Institute of Standards
+     ii. and      Technology      Special
+          Publications (NIST SP) 800-
+          series.
+          NIST       Cyber       Security
+     iii. Framework CSF.
+
+           Center for Internet Security
+     iv.
+           (CIS)     Critical  Security
+           Controls.
+     v.
+           COBIT.
+     vi.   Health Information Trust Alliance
+           (HITRUST) Common Security
+           Framework (CSF).
+     e.    Industry Grade – adequate
+           technical and organisational
+           measures are in place managed
+           by qualified experts who are
+           certified in accordance with
+           recognised global standards.
+           More       specifically,  the
+           organisation implements the
+           following standards:
+     i.    ISO 27000 series.
+           National Institute of Standards and
+     ii.   Technology Special Publications
+           (NIST SP) 800-series.
+     iii. NIST     Cyber            Security
+          Framework CSF.
+           Center for Internet Security (CIS)
+     iv.   Critical Security Controls.
+     v.    COBIT.
+           Health Information Trust Alliance
+     vi.   (HITRUST) Common Security
+           Framework (CSF).
+         The Organisation is also on the
+     vii National   Data      Protection
+         Adequacy           Programme
+         Whitelist.
+
+
+
+
+73
+PART 3: ACCOUNTABILITY AND BASIC RISK EVALUATION
+3(A) DATA     PRIVACY S.28    Yes No
+     IMPACT            Art.29
+     ASSESSMENT
+
+1.   At the commencement
+     of operation as an
+     organisation or in the
+     course of operation, did
+     the organisation ever
+     carry out a Data Privacy
+     Impact       Assessment
+     (DPIA)?
+
+2.   Did the organisation       S.28     Yes    No
+     deploy       a      new    Art.29
+     technology or introduce
+     new measures of data
+     processing within the
+     last year?
+3.   Did the organisation       S.28     Yes    No
+     take into consideration    Art.29
+     the NDP Act in the
+     specification,    design
+     and testing of the new
+     technology?
+4.   From the list in “types    S.28                 a.   The organisation is not processing
+     of answers” column,        Art.29                    sensitive personal data.
+     choose the type of facts                        b.   The organisation processes or intends
+     that     describe    the                             to process sensitive personal data.
+     organisation’s                                  c.   At least some of data subjects being
+     consideration on DPIA.                               targeted by the data processing fall
+                                                          within the risk factors under the Data
+                                                          Subjects’ Vulnerability Index.
+                                                     d.   Data subjects being targeted by the
+                                                          data processing do not fall within the
+                                                          risk factors under the Data Subjects’
+                                                          Vulnerability Index.
+                                                     e.   New technology or procedures have
+                                                          been deployed that may significantly
+                                                          impact the privacy of data subjects.
+                                                     f.   No new technology or procedures
+                                                          have been deployed that may
+
+
+                                           74
+                                                           significantly impact the privacy of
+                                                           data subjects.
+
+3(B)   LEGITIMATE                 S.25     Yes    No
+       INTEREST                   (1)(b)
+       ASSESSMENT                 (v)
+
+       Does the organisation
+       rely    on    legitimate
+       interest to process
+       personal data?
+
+1.     Does the organisation               Yes    No
+       carry out legitimate
+       interest assessment?
+2.     Please select from the                          a   The organisation relies on
+       list “types of answers”                             legitimate interest to foster some
+       column, the type of                                 of its business interests and this
+       facts that describe the                             business interests are not, in
+       organisation’s practices                            some cases, connected to
+       in respect of legitimate                            security of lives and crime
+       interest.                                           prevention, sustainability of
+                                                           Health, Safety and Environment.
+                                                       b   Legitimate interest is only relied
+                                                           upon as a lawful basis when the
+                                                           rights of data subjects are
+                                                           considered and it is EVIDENT
+                                                           that the legitimate interest does
+                                                           not override the rights of the data
+                                                           subject.
+                                                       c   Legitimate interest is relied upon
+                                                           only in circumstances that are
+                                                           necessary and relevant to the
+                                                           fulfilment of data processing
+                                                           which already has another lawful
+                                                           basis. E.g. in circumstances of
+                                                           security of lives and crime
+                                                           prevention, sustainability of
+                                                           Health, Safety and Environment.
+3(C)   ACCOUNTABILITY Art. 13 Yes                 No
+       AND RECORD OF
+       PROCESSING
+       ACTIVITIES
+
+1.     Does the DPO prepare
+       Semi-Annual     Data
+
+                                             75
+     Protection     Report
+     (SAPR) as provided for
+     under the NDP ACT
+     GAID?
+
+2.   Please select from the Art. 13        a.   The (SAPR) is an accurate,
+     list “types of answers”                    evidence-based assessment of
+     column, the type of                        the organisation’s data security
+     facts that describe the                    based on Art.14 of the GAID.
+     organisation’s practices              b.   The organisation processed
+     in       respect      of                   personal data of at least ----------
+     accountability      and                    ----------------- data subjects in
+     record of processing                       the last 3 months.
+     activities.                           c.   The organisation has lawful
+                                                basis recognized by the NDP Act
+                                                to process personal data.
+                                           d.   In     instances       where        the
+                                                organisation is not sure of its
+                                                lawful basis, it sought guidance
+                                                from a DPCO or the NDPC.
+                                           e.   The DPCO provided guidance
+                                                on the appropriate lawful basis.
+                                           f.   The DPCO DID NOT provide
+                                                guidance on the appropriate
+                                                lawful basis.
+                                           g.   The organisation complies with
+                                                the Nigeria Data Protection Act,
+                                                and other regulatory instruments
+                                                issued by NDPC.
+                                           h.   There are ---------------------------
+                                                --------------- complaints by data
+                                                subjects (or Not Applicable).
+                                           i.   -------------------------------
+                                                complaints           are         under
+                                                investigation          (or         Not
+                                                Applicable).
+                                           j.   --------------------------------
+                                                complaints are resolved within --
+                                                ------------days        (or        Not
+                                                Applicable).
+                                           k.   --------------------------------
+                                                compliance notices were issued
+                                                by the NDPC to the organization
+                                                (or Not Applicable).
+                                           l.   -------------------------------- of the
+                                                compliance notices have been
+
+                                      76
+                                                       resolved within -----------days.
+                                                       (or Not Applicable).
+                                                  m.   --------------------------- of Data
+                                                       Subject’s Access             Requests
+                                                       (DSAR) were received by the
+                                                       organisation.             (or    Not
+                                                       Applicable).
+                                                  n.   ----------------------------       of
+                                                       DSAR are receiving attention?
+                                                       (or Not Applicable).
+                                                  o.   ----------------------------       of
+                                                       DSAR were resolved with Data
+                                                       Subjects within ----------- days
+                                                       (or Not Applicable).
+                                                  p.   There are --------------------
+                                                       number of breaches (or Not
+                                                       Applicable).
+                                                  q.   Breach notification was sent to
+                                                       the NDPC within 72 hours. (or
+                                                       Not Applicable).
+                                                  r.   Breach notification was sent to
+                                                       the data subjects immediately.
+                                                       (or Not Applicable).
+
+3.   Does the DPO submit Art.13       Yes    No
+     their report directly to (2)
+     the management at least
+     once in six (6) months?
+
+4.   Is the report submitted Art.13   Yes    No
+     by       the      DPO (3)
+     acknowledged         as
+     provided under NDP
+     ACT-GAID?
+
+5.   Is the acknowledgement Art.13    Yes    No
+     of report submission (4)
+     verified by a Data
+     Protection Compliance
+     Organisation        as
+     provided under NDP
+     ACT -GAID?
+
+
+
+
+                                        77
+PART 4: CROSS-BORDER DATA TRANSFER
+                            Ss.41- Yes No
+1.   Does the organisation 43
+     engage in cross-border
+     data transfer?
+
+2.   In the list of “Types of           a.   Sensitive Personal Data.
+     Answers,” pick the type
+     of personal data the               b.   None Sensitive Personal Data.
+     organisations transfer
+     outside Nigeria.
+3.   Please select from the                  a.   Adequacy decision of the
+     list “types of answers”                      Commission in respect of the
+     column,       the  legal                     destination of the personal data.
+     grounds upon which the                  b. Cross-border transfer instrument
+     organisation conducts                        approved by the Commission.
+     cross-border        data                c. Fiduciary or Jural grounds in
+     transfer (if any).                           anyone of the applicable
+                                                  circumstances below:
+                                             i.   Data subject has provided and
+                                                  not withdrawn consent to such
+                                                  transfer after having been
+                                                  informed of the possible risks of
+                                                  such transfers for the data subject
+                                                  due to the absence of adequate
+                                                  protections.
+                                             ii. Transfer is necessary for the
+                                                  performance of a contract to
+                                                  which a data subject is a party or
+                                                  in order to take steps at the
+                                                  request of a data subject, prior to
+                                                  entering into a contract.
+                                             iii. Transfer is for the sole benefit of
+                                                  a data subject and — it is not
+                                                  reasonably practicable to obtain
+                                                  the consent of the data subject to
+                                                  that transfer, and if it were
+                                                  reasonably practicable to obtain
+                                                  such consent, the data subject
+                                                  would likely give it.
+                                             iv. Transfer is necessary for
+                                                  important reasons of public
+                                                  interest.
+
+
+                                   78
+                                                   v.    Transfer is necessary for the
+                                                         establishment, exercise, or
+                                                         defense of legal claims.
+                                                   vi.   Transfer is necessary to protect
+                                                         the vital interests of a data
+                                                         subject or of other persons,
+                                                         where a data subject is physically
+                                                         or legally incapable of giving
+                                                         consent.
+4.   Are cross-border data
+     transfers documented
+     and      assessed    for YES/NO
+     compliance?
+5.   Which countries are                                 Select Countries.
+     these transfers made to?
+PART 5: DATA PROCESSORS
+
+1.    Does your organisation S.29      Yes    No         (If yes, questions in this section
+      use data processors in                             pop up; if no, skip to the next
+      carrying      out    its                           section).
+      activities?
+2.    Is there a written S.29          Yes    No
+      contract between your (2)
+      organisation and the
+      processors?
+3.    Please select from the                             The organisation:
+      list “types of answers”                      a.    Implements Data Processing
+      column, choose the type                            Agreement.
+      of facts that describe                       b.    Monitors ongoing compliance.
+      your organisations due
+      diligence in engaging                        c.    Confirms the Processor is duly
+      data processors.                                   registered with NDPC as a data
+                                                         controller or processor of major
+                                                         importance.
+                                                   d.    Obtains         evidence      of
+                                                         Certifications or Standards.
+
+                                                   e.    Secures methods of storage or
+                                                         transfer of data.
+
+                                                   f.    Ensures      Involvement      of
+                                                         Processor in the DPIA process.
+
+                                                   g.    Implements    Clear      Incident
+                                                         Response protocols.
+
+
+                                         79
+                                          Confirms compliance of sub-
+                                          processor (where applicable)
+                                          with    obtaining    proof   of
+                                          compliance from the processor
+                                          regarding the sub-processor.
+
+4.   Please select from the               The organisation ensures:
+     list “types of answers”
+     column, choose the type         a.   Data deletion (with confirmation
+     of facts that describe               of deletion).
+     your organisations due          b.   Data Return.
+     diligence          after
+     termination of data             c.   Anonymisation of data.
+     processing agreement
+                                     d.   Audit records (assessed by your
+                                          organisation.
+                                     e.   Revocation of access to systems
+                                          and data.
+
+
+
+
+                                80
+                          SCHEDULE 3
+              DATA PROTECTION OFFICER’S ASSESSMENT
+
+SN                               METRIC                                  MARKS
+ 1 Confirmation that the issuing body is an educational body approved or   15
+   accredited by a competent regulator of educational services.
+
+2   Confirmation that the training leading to the award of the certificate is up   15
+    to 40 hours.
+
+3   Confirmation that an examination was conducted as a condition                  20
+    precedent to the award of the certificate.
+4   Confirmation that the DPO is enrolled on the database of the                   10
+    Commission.
+5   Cumulative Score for Continuous Professional Development (CPD)                 40
+    Yearly (At least active participation in 4 different progammes recognised
+    by the Commission).
+    TOTAL                                                                          100
+
+
+
+
+                                         81
+                               SCHEDULE 4
+                DATA PRIVACY IMPACT ASSESSMENT TEMPLATE
+
+S/N                               GENERAL BACKGROUND
+            WHAT TO NOTE                            MATERIAL INFORMATION
+      Highlight the central work of
+      the     organisation,     for
+      processing of personal data
+      and the major reasons for
+      carrying out a DPIA.
+                                            ASSESSMENT
+      State in the column below whether or not the information available is adequate. Provide
+      succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10) in
+      relation to what is reasonably required. E.g. if lack of material information on purpose
+      limitation should make the processing score low in this particular metric on the scale of 1
+      to 10.
+
+
+
+
+      RATIO (If applicable)
+
+
+
+
+                                              82
+S/N               NATURE OF ENVISAGED (OR ONGOING) PROCESSING:
+      Will data be processed
+      automatically     (e.g.     by
+      software) or manually (e.g. by
+      people)?
+      What specific areas or types of
+      data will be processed (e.g.
+      customer data, employee
+      data)?
+
+      Who will this data be about
+      (e.g. all customers, specific
+      employee groups)?
+
+      Is there a risk of the
+      processing exceeding this
+      intended scope?
+
+
+      Will     any      third-party
+      companies be involved in
+      processing the data?
+
+      Will this processing involve
+      sending data to other
+      countries         (cross-border
+      transfers)?
+      If data is transferred, what
+      legal justification exists (e.g.
+      contractual safeguard)?
+
+      Considering the processing
+      method and data types, what
+      are the potential risks to data
+      subjects (e.g. unauthorised
+      access, discrimination)?
+
+
+      What specific types of data
+      will be processed (e.g., names,
+      email addresses, financial
+      data)?
+
+      How many people will be
+      affected by this   data
+
+
+                                         83
+processing          (estimated
+number)?
+
+You can reference similar
+situations if there are no
+existing numbers.
+
+                                   ASSESSMENT
+State in the column below whether or not the information available is adequate. Provide
+succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to10) in
+relation to what is reasonably required. E.g. lack of material information on purpose
+limitation should make the processing score low on the scale of 1 to 10. E.g. lack of
+information on the capabilities or the processing medium in terms of collection of data,
+storage, access to data points or personal data files should make the processing score low
+in this particular metric on the scale of 1 to 10.
+
+
+
+
+RATIO (If applicable)
+
+
+
+
+                                        84
+S/N               THE LAWFUL BASIS AND CONTEXT OF PROCESSING
+            WHAT TO NOTE                MATERIAL INFORMATION
+      State the lawful basis for
+      processing personal data
+      such as consent, legal
+      obligation, vital interest,
+      legitimate interest and public
+      interest. Give reasons for
+      choosing your lawful basis
+      for the processing.
+
+      Additional information as to
+      any prior relationship with
+      the data subject will be
+      helpful. Describe the class of
+      data subjects targeted by the
+      processing.
+
+                                              ASSESSMENT
+      State in the column below whether or not the information available is adequate. Provide
+      succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+      in relation to what is reasonably required. E.g. lack of clear lawful basis and description
+      of data subjects should make the processing score low in this particular metric on the
+      scale of 1 to 10.
+
+
+
+
+      RATIO (If applicable)
+
+
+
+
+                                               85
+S/N                        NECESSITY AND PROPORTIONALITY:
+            WHAT TO NOTE                   MATERIAL INFORMATION
+      Explain why the chosen
+      processing      method     is
+      essential for achieving the
+      legal reason you have for
+      using the data.
+      Briefly explain how it
+      directly helps you achieve
+      your goal.
+      Describe how you will keep
+      data secure and respect
+      people’s     privacy  while
+      processing it.
+      Mention practices common
+      in democratic societies for
+      data protection.
+
+      Briefly    state     if   you
+      considered         alternative
+      methods.
+
+      Explain why these other
+      methods would not be
+      effective in achieving your
+      legal purpose.
+
+
+                                              ASSESSMENT
+      State in the column below whether or not the information available is adequate. Provide
+      succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+      in relation to what is reasonably required. E.g. lack of clear lawful basis and description
+      of data subjects should make the processing score low in this particular metric on the
+      scale of 1 to 10.
+
+
+
+
+      RATIO (If applicable)
+
+
+
+
+                                               86
+S/N                        CONSULTATION OF STAKEHOLDERS:
+           WHAT TO NOTE                  MATERIAL INFORMATION
+      Who are the stakeholders?
+      The data subjects, Nigeria
+      Data Protection Commission
+      and the internal managers of
+      the data processing (e.g. the
+      Management level decision
+      makers, Chief Information
+      Security Officers, Data
+      Protection Officers and users
+      of the data processing
+      medium).
+
+      You may rely on surveys,
+      carry out assessment, review
+      instructions from Original
+      Equipment Manufacturers
+      and where necessary interact
+      with them. Seek information
+      on what can make the
+      medium function optimally
+      or     malfunction.       Seek
+      information as to data
+      Confidentiality, Integrity and
+      Availability.
+
+                                               ASSESSMENT
+      State in the column below whether or not the information available is adequate. Provide
+      succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+      in relation to what is reasonably required. E.g. lack of rigorous consultation on the
+      Confidentiality, Integrity and Availability of data should make the processing score low
+      in this particular metric on the scale of 1 to 10.
+
+
+
+
+      RATIO (If applicable)
+
+
+
+
+                                             87
+S/N                     IDENTIFIED/POTENTIAL VULNERABILITIES
+            WHAT TO NOTE                  MATERIAL INFORMATION
+      Account for every possible
+      risk including but not limited
+      to possible inadvertence on
+      the part of data subjects.
+      State the risks to Data
+      Confidentiality, Integrity and
+      Availability.
+
+      State the Data Subjects’
+      Vulnerability Indexes (DSVI)
+      under the NDP ACT-GAID
+      that may apply in the
+      processing.
+
+      Examine       efficiency   or
+      promptness in remediation
+      process for data subjects and
+      disaster recovery. Efficiency
+      may be measured by the time
+      it takes a complaint to be
+      resolved, the satisfaction of
+      the    data     subject   and
+      usefulness of the resolution
+      taking into consideration the
+      urgency of the complaint at
+      the material time.
+
+      Examine       the      technical
+      capacity of persons involved
+      in data processing - whether
+      they are conversant with
+      technical and organisational
+      measures for data protection
+      that are relevant to the level of
+      their involvement.
+
+       E.g. data rectification or data
+      subject      access      request
+      towards: admission into
+      university, travelling, seeking
+      medical service or preventing
+      fraud       or       alleviating
+      deprivation       should      be
+      addressed urgently.            A
+      resolution which fails to
+                                          88
+address the urgency in cases
+such as the above lacks merit.
+                                       ASSESSMENT
+State in the column below whether or not the information available is adequate. Provide
+succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+in relation to what is reasonably required. Deficiency in the principles of data privacy
+and protection or lack of prompt remediation of data subjects’ complaints or resilient
+disaster recovery plan should be treated as high vulnerability. This should make the
+processing score very low in this particular metric on the scale of 1 to 10.
+
+
+
+
+RATIO (If applicable)
+               Choose the fact that approximates to your assessment of risk
+               NOTE: Under NDP Act-GAID Ultimate or decisive credential means
+               any information such as a password or a token. Once provided, it
+               completes a transaction such as opening an email account, access to
+               bank account or access to secure records.
+Degree      of REMOTE – because personally identifiable information is: lawfully in
+Risk      and the public domain/it is limited to nominal contact information (name,
+Potential      phone number and email address)/contains no sensitive personal data/
+Harm to Data adequate measures have been put in place to guarantee its
+Subjects     - Confidentiality, Integrity and Availability and it contains no decisive or
+taking into ultimate credential for authenticating valuable transactions. Mark here
+consideration if this is your choice
+the protocols
+to          be Give succinct and cogent reasons for your choice:
+followed in
+the
+processing.
+
+
+
+
+                                        89
+           POSSIBLE - it contains decisive or ultimate credential for
+           authenticating valuable transactions. PII may be accessed through extra-
+           ordinary measures. Extra-Ordinary measures are measures that are
+           beyond the state of the art or contained in directives given under public
+           interest to address a clear and present danger or measures given under
+           vital interest of a data subject or a third party. Mark here if this is your
+           choice:
+           Give succinct and cogent reasons
+
+
+
+
+           PROBABLE - because it involves covert or over access to personally
+           identifiable information. May or may not contain decisive or ultimate
+           credential for authenticating valuable transactions. PII may be accessed
+           through simple or complex measures. Simple or complex measures are
+           measures that are available through existing software or through
+           directives that are issued under a routine legal obligation.
+           Mark here if this is your choice:
+           Give succinct and cogent reasons for your choice:
+
+
+
+
+Severity   Choose the fact that approximates to your assessment of harm to data
+of harm    subjects.
+
+           MARGINAL OR LOW – because the data processing does not involve
+           sensitive personal data. The processing may not create any avenue
+           through which the data subject may lose his or her life or livelihoods.
+           Mark here if this is your choice:
+           Give succinct and cogent reasons for your choice:
+
+
+
+
+                                    90
+SIGNIFICANT OR MODERATE – because the data processing
+involves sensitive personal data or the processing may create avenue
+through which the data subject may lose some marginal fraction of his
+or her valuables. Mark here if this is your choice:
+Give succinct and cogent reasons for your choice:
+
+
+
+
+GRAVE OR EXTREME OR ENORMOUS - because the data
+processing involves sensitive personal data, ultimate or decisive
+credentials. The processing may create an avenue through which the data
+subject may lose her life, all or substantial part of his or her livelihood.
+Mark here if this is your choice:
+Give succinct and cogent reasons for your choice:
+
+
+
+
+                         91
+                POTENTIAL DISPARATE OUTCOMES:
+     WHAT TO NOTE              MATERIAL INFORMATION
+
+Consider      how      data
+processing might intersect
+with      other      rights,
+particularly the right to
+human dignity. How can
+you mitigate risks to these
+rights?
+
+For example, a survey of
+disadvantaged group for a
+good cause (e.g. free
+healthcare) could still lead
+to further stigmatisation if
+the data is handled by
+people with little sympathy
+or data security is not
+adequate.
+
+Cameras used for security
+can also limit people’s
+privacy, for example, the
+use of CCTV. These are
+deployed for security;
+however, this may infringe
+on the right to privacy or
+inhibit     freedom     of
+expression.
+
+                                        ASSESSMENT
+State in the column below whether or not the information available is adequate. Provide
+succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+in relation to what is reasonably required. E.g. if lack of material information on the
+intersection of the processing with other fundamental rights and freedoms that are closely
+associated with the processing should make the processing score low in this particular
+metric on the scale of 1 to 10.
+
+
+
+
+RATIO (If applicable)
+
+
+
+
+                                               92
+S/N                                 CROSS-BORDER DATA TRANSFER
+          WHAT TO NOTE                       MATERIAL INFORMATION
+
+      Will Data Be Transferred
+      Outside Nigeria?
+
+      If yes, specify the countries
+      where the data may be
+      transferred.
+
+      Indicate       the       legal
+      justification for transferring
+      data under Sections 41-42 of
+      the NDP Act (e.g. consent,
+      adequacy decisions by the
+      NDPC).
+
+      If transferring to a country in
+      respect of which the
+      Commission has not made
+      an adequacy decision.
+
+      Briefly describe the legal
+      and technical safeguards in
+      place to protect human rights
+      in      those       countries,
+      considering           relevant
+      international     instruments
+      like the United Nations
+      Universal Declaration of
+      Human Rights and relevant
+      international covenants.
+
+
+      Mention if non-citizens have
+      the same data protection
+      rights as citizens in those
+      countries.
+
+      Indicate if there are
+      documented instances of
+      systemic      discrimination
+      against vulnerable groups.
+
+
+
+
+                                           93
+Additional         Applicable
+Laws
+
+List any other relevant data
+protection      laws       or
+regulations that apply to the
+transfer, such as the
+ECOWAS Supplementary
+Act,     African      Union
+Convention, or the GDPR (if
+applicable).
+Data Subject Grievance
+Redress
+
+Describe     the     specific
+mechanisms       for    data
+subjects to address any
+grievances related to data
+transfer (e.g. complaints,
+procedures).
+
+Data          Sovereignty
+Considerations
+
+Explain the effectiveness of
+data sovereignty principles
+(keeping      data      within
+Nigeria) in this specific case.
+Consider if the data
+processing is for public
+service      or     inherently
+governmental function.
+State if (i) The processing may
+adversely impact national
+norms/initiatives on: Unity,
+Faith, Peace and Progress (ii)
+Loss of access to sovereign or
+public data for public good may
+undermine performance of
+government functions that are
+data driven. E.g. for security,
+economic and democratic
+development (iii) Data subjects
+may not be able to obtain
+immediate       and     effective
+remedy for violation of their
+data     subjects    rights    in
+
+
+                                    94
+jurisdictions where their data
+may be processed.
+For guidance on public good
+and national norms see
+Fundamental Objectives and
+Directive Principles of State
+Policy, Chapter II of the
+Constitution of the Federal
+Republic of Nigeria, 1999.
+
+Data Security Risks
+
+Assess any potential risks of
+data breaches in the transfer
+jurisdictions,   considering
+actions by state or non-state
+actors.
+
+
+                                       ASSESSMENT
+State in the column below whether or not the information available is adequate. Provide
+succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+in relation to what is reasonably required. E.g. lack of material information on the
+enjoyment of fundamental freedoms in line with international bill of rights should make
+the processing score low in this particular metric on the scale of 1 to 10.
+
+
+
+
+RATIO (If applicable)
+
+
+
+
+                                       95
+S/N      GENERAL EVALUATION OF THE INTERPLAY OF DATA PROCESSING,
+         PRINCIPLES OF DATA PROTECTION AND DATA SUBJECTS’ RIGHTS
+           WHAT TO NOTE              MATERIAL INFORMATION
+      Itemise the principles of data
+      protection and data subjects’
+      rights.
+
+      State     succinctly     the
+      operation of each of the
+      principles and rights in the
+      data    processing     under
+      assessment.
+
+      E.g.    The      need      for
+      Lawfulness, Fairness and
+      Transparency in data
+      processing: There is a clear
+      legal ground identified in the
+      processing, the data subjects
+      are not prejudiced and the
+      material          information
+      relating to processing are
+      given before, during and
+      after processing to data
+      subjects. Where a procedure
+      of data processing does not
+      mandate the giving of
+      information to data subjects
+      for overriding security
+      reasons     or     in   other
+      circumstances where lawful
+      derogation is permitted, the
+      processing is still subject to
+      statutory guidance or review
+      by NDPC or to judicial
+      proceedings.
+
+      It is important to state
+      whether or not the data
+      controller or data processor
+      is accountable to NDPC by
+      way of registration and by
+      filing annual NDP Act
+      Compliance Audit Returns.
+                                       ASSESSMENT
+
+
+
+                                        96
+State in the column below whether or not the information available is adequate. Provide
+succinct and cogent reasons for your assessment. Provide ratio (on the scale of 1 to 10)
+in relation to what is reasonably required, e.g. lack of material information on how
+EACH of the principles and rights operates within the context of the processing should
+make the processing score low in this particular metric on the scale of 1 to 10.
+
+
+
+
+RATIO (If applicable)
+
+
+
+
+                                       97
+S/N         RECOMMENDATIONS FOR MITIGATION OF IDENTIFIED RISKS
+          WHAT TO NOTE            MATERIAL INFORMATION
+      Risks
+
+      List all the potential
+      problems identified during
+      the DPIA related to data
+      privacy (e.g. data breaches,
+      unauthorised access.
+
+      Mitigating Risks (Minimum
+      Necessary)
+
+      For each risk, explain the
+      simplest and most effective
+      technical               and
+      organisational method you
+      will take to reduce the risk
+      (e.g. strong passwords,
+      access controls)
+
+      Insurance and Liability
+
+      While insurance might help
+      with some issues, it does not
+      replace your responsibility
+      for protecting data.
+      Commitment to Fixing
+      Problems
+
+      If the measures in point 2,
+      do not completely eliminate
+      the risk, explain how you
+      will address any problems
+      that can still occur (e.g.,
+      containment       measures,
+      indemnity          notifying
+      affected individuals).
+
+      Sandboxes (Optional)
+
+      Evaluate   if  using   a
+      “sandbox” (a simulated
+      environment) to test the
+      data processing activity
+
+
+
+                                      98
+before full implementation
+would be beneficial.
+
+                                       ASSESSMENT
+State in the column below whether or not the information available in all the steps above
+is adequate. Provide succinct and cogent reasons for your assessment. Provide ratio (on
+the scale of 1 to 10) in relation to what is reasonably required, e.g. if lack of material
+information on purpose limitation should make the processing score low in this particular
+metric on the scale of 1 to 10.
+
+
+
+
+RATIO (If applicable)
+
+FINAL ASSESSMENT: Select the facts that best align with your assessment
+GO AHEAD: Data Processing may be carried out because the risk is remote and the
+recommendations are adequate in addressing the risks in the unlikely event of their
+occurrence. This assessment particularly takes into account the concrete evidence of
+necessity and proportionality of the processing, the high degree of enjoyment of data
+subject rights, data subjects may reasonably expect that their personal data may be
+processed under the lawful basis recognised by the NDP Act. Mark here if this is your
+choice:
+
+
+MODIFY DATA PROCESSING: Data Processing may be carried out subject to
+fundamental modifications as recommended in the DPIA. This assessment particularly
+takes into account the concrete evidence of necessity and proportionality of the
+processing and the high degree of enjoyment of data subject rights. Any derogation falls
+within the scope permitted under the 1999 Constitution of the Federal Republic of
+Nigeria or there are no derogations because the data subjects may reasonably expect that
+their personal data may be processed under the lawful basis recognised by the NDP Act.
+Mark here if this is your choice:
+
+
+STOP DATA PROCESSING: Data Processing should be stopped on the ground that
+the general nature of the processing appears to be unnecessary and disproportionate. The
+derogations may fall outside the scope permitted under 1999 Constitution of the Federal
+Republic of Nigeria. This assessment also takes into consideration other less intrusive
+methods of data processing, inherent risks and disparate outcomes of the processing.
+Mark here if this is your choice:
+
+FREQUENCY OF REVIEW: State how frequently the DPIA should be reviewed
+and give succinct and cogent reasons for your choice.
+
+
+
+                                        99
+Monthly-------------------------
+
+Bi-Monthly-----------------------
+
+Quarterly-----------------------
+
+2 Times in a Year-------------
+
+Annually-------------------------
+
+Once in 2 Years--------------
+
+Once in the lifecycle of
+the Data Processing----------
+GIVE COGENT AND SUCCINCT REASONS FOR YOUR CHOICE
+
+
+
+
+                                    100
+                                       SCHEDULE 5
+                         GUIDANCE ON CROSS-BORDER DATA TRANSFER
+
+1. There are various grounds for data transfer, namely:
+      a) Adequacy Decision by the Commission;
+      b) Cross-Border Data Transfer Instrument (CBDTI) approved by the Commission; and
+      c) Other lawful bases.
+2. The Commission may adjudge a country as affording adequate data protection based on the
+    following conditions:
+        a) Availability of enforceable data subject rights, the ability of a data subject to enforce such
+            rights through administrative or judicial redress, and the rule of law; (S.42(2)(a) of the
+            NDP Act). This means:
+             i. The data subjects’ rights in the jurisdiction to be considered as affording adequate data
+                   protection are recognised in a legislation or a subsidiary legislation.
+            ii. Data subjects in the said jurisdiction are not under any barrier whether economic,
+                   social or political in enforcing their rights in a forum duly constituted or recognised in
+                   law, and are reasonably accessible to data subjects without undue constraints.
+           iii. The judicial or administrative platform or forum for redress operates in accordance
+                   with principles of impartiality, equality, independence and respect for human rights.
+        b) Existence of any appropriate instrument between the Commission and a competent
+            authority in the recipient jurisdiction that ensures adequate data protection. (S.42(2)(a) of
+            the NDP Act). This means the Commission may enter into an agreement with the Data
+            Protection Authority of the jurisdiction for the purposes of Mutual Legal Assistance on:
+                 i. Investigation of data breaches.
+                ii. Enforcement of cross-border decision.
+               iii. Intergovernmental information sharing.
+        c) Access of a public authority to personal data; (S.42(2)(c) of the NDP Act). This means:
+            Scrutiny of mode of access by public authority to personal data where this is a derogation
+            from privacy right and taking into account:
+                  i. The degree of derogation or margin of appreciation permitted by law;
+                  ii. The necessity of the access to personal data;
+                  iii. The proportionality of the method employed for data processing;
+                  iv. The frequency of access to personal data; and
+                  v. The opportunity of redress by an aggrieved person and the safeguards for fair
+                       hearing.
+
+
+
+                                                       101
+d) Existence of an effective data protection law. (S.42(2)(d) of the NDP Act). This means an
+   Act of Parliament:
+      i.  Which is in force, and
+     ii.  It is not subject to any overriding law,
+    iii. Not likely to be repealed by an Administrative Act or amended to suit light and
+          transient causes, and
+    iv.   Amenable to only laws which seek the protection of larger freedoms as recognised
+          by the Universal Declaration of Human Rights, 1948 and relevant customary
+          principles of international law.
+
+e) Existence and functioning of an independent, competent data protection, or similar
+   supervisory authority with adequate enforcement powers. (S.42(2)(e) of the NDP Act).
+   This means:
+      i.     An executive body established by the instrumentality of the Sovereign Authority
+             within a sovereign nation – taking into account the efficacy of enforcement of
+             executive decisions in the sovereign nation without any need for a higher power
+             except the courts. In this regard, sub-national authorities do not enjoy independent
+             sovereign powers that may enable them to effectively determine safeguards for data
+             flows across borders. Accordingly, sub-national authorities shall not be considered
+             by the Commission as bodies that are legally empowered to act independently in
+             order to guarantee national adequacy of data protection.
+     ii.     An administrative body under an establishment of a sovereign authority may be
+             considered as an independent authority for the purpose Section 42(2)(a) of the NDP
+             Act provided that its decisions on the enforcement of data subject rights are subject
+             to appeal or adjudicatory reviews by courts of competent jurisdiction only.
+f) International commitments and conventions binding on the relevant country and its
+   membership of any multilateral or regional organisations. (Section 42(2)(f) of the NDP
+   Act). This means the Commission shall consider the international commitments which:
+      i.     May impact data flows within and across borders – taking into account the
+             possibility of data flows to countries without adequate data protection safeguards;
+     ii.     Impact the enforcement of data subjects’ rights; and
+    iii. Generally, impact the efficacy of bilateral agreement with the country being
+             considered for adequacy decision.
+3.       The Commission may approve CBDTI for a data controller or data processor or a group
+         of data controller and processors in the absence of an adequacy decision. These
+         instruments may be referred to as:
+         a) codes of conduct,
+         b) certifications,
+         c) binding corporate rules, or
+         d) standard contractual clauses.
+
+                                             102
+4.   The objective of the CBDTI is to ensure:
+     a) Proper monitoring of data flows and accountability between or among the parties
+         concerned;
+     b) Access to remedy on the part of the data subjects concerned; and
+     c) Data Sovereignty.
+5.   The Commission may consider the outcome of NDP Act Compliance in Audit carried
+     out by a DPCO in respect of a data controller or a data processor seeking approval of a
+     CBDTI before granting approval of same. Similarly, evidence of adherence to global
+     best practice or reputable standards by the data controller or processor shall also be
+     taken into account.
+6.   (a) The NDP Act recognises special circumstances which may necessitate cross-border
+     data transfer without adequacy decision or approved CBDTI. These special
+     circumstances are covered by Jural or Fiduciary Obligations.
+     (b) A data transfer may be referred to as jural when it is founded on a compelling legal
+     right or duty of the data controller or data processor.
+     (c) A compelling legal right is different from a business interest. Profit and personal
+     business/organisational development considerations do not fall within this category of
+     a compelling legal right or duty.
+     (d) Other lawful bases recognised under the NDP Act are: -
+             i. Defence or establishment of a legal claim;
+            ii. Vital Interest of another data subject where the data subject is physically or
+                  legally impossible to give consent; and
+           iii. Public interest.
+           iv. The data subject concerned has given and has not withdrawn consent.
+            v.   The risks must be properly communicated and there must be a clear
+                 indication that the data subject understands the risks involved.
+           vi.   There is a contract involving the data subject as a party.
+          vii.   If the contract is under negotiation, an agreement in principle will suffice.
+                 This agreement in principle may be by series of affirmative actions from
+                 which a reasonable inference of constructive consent may be drawn. The
+                 amount of data must also be limited to that which is necessary for
+                 identification purposes in the envisaged contract.
+         viii. The purpose of the transfer is for the sole benefit of the data subject. An
+                 inference will be drawn from prior relationship between the data subject and
+                 the data controller or data processor. It must be that the data subject would
+                 have given consent. The prudential safeguards are that:
+                     1. The organisation itself is known for carrying out charitable acts for
+                         the benefit of others.
+                     2. The benefits are vital to the welfare of the data subject.
+
+
+
+                                         103
+                                     SCHEDULE 6
+                     DATA SUBJECT’s VULNERABILITY INDEXES (DSVI)
+
+  i. A data controller or data processor shall take into consideration data subject’s vulnerability index
+     with a view to developing and implementing adequate technical and organisational measures.
+ ii. A data subject’s vulnerability index is a risk factor which may be peculiar to a data subject, a
+     group or a class of data subject, which, if not particularly considered, may lead to unfair
+     processing or a breach of duty of care in data processing.
+iii. The DSVI to be considered by a data controller or a data processor before and during data
+     processing include, but are not limited to the following:
+         (a) Age – being too old or being a minor.
+         (b) Health.
+         (c) Financial Difficulty.
+         (d) Physical disability.
+         (e) Lack of:
+             i. capacity to exercise freewill;
+            ii. education;
+           iii. digital literacy; and
+           iv. access to online data security support services.
+
+
+
+
+                                                    104
+                                                    SCHEDULE 7
+                                              GUIDANCE NOTICE
+     REGISTRATION OF DATA CONTROLLERS AND DATA PROCESSORS OF MAJOR
+     IMPORTANCE AND ALL MATTERS CONNECTED THEREWITH
+                                          NDPC/HQ/GN/VOL.03/B/24
+     (Pursuant to Sections 5d, 6(c), 44, 45 and 65 of the Nigeria Data Protection Act, 2003)
+
+     WHEREAS, personal data of citizens and persons (hereafter referred to as data subjects) in Nigeria are
+     being processed by various organisations or persons for myriads of reasons within and outside Nigeria;
+     AND WHEREAS it is important for the privacy and security of data subjects to ensure that their personal
+     data are processed only by genuine persons or organisations and ONLY for genuine reasons recognised by
+     law;
+     CONSIDERING that the Nigeria Data Protection Act, 2023 (hereafter referred to as the Act) under section
+     5(d) empowers the Nigeria Data Protection Commission (hereafter referred to as the Commission) to
+     designate data controllers and data processors of major importance who are to register with the
+     Commission;
+     NOTING that section 65 of the Act defines a data controller and a data processor of major importance as
+     an entity which is domiciled, resident in, or operating in Nigeria and processes or intends to process
+     personal data of more than such number of data subjects who are within Nigeria, as the Commission may
+     prescribe, or such other class of data controller or data processor that is processing personal data of
+     particular value or significance to the economy, society or security of Nigeria as the Commission may
+     designate;
+     FURTHER CONSIDERING the prior notice and sensitisation programmes in which the Commission
+     specifically referred to data controllers and processors of major importance under section 5(d) of the Act as
+     the only eligible organisations for registration;
+     THUS, in line with its mandate to, among others, designate data controllers and data processors with
+     “particular value or significance to the economy, society or security of Nigeria” the Commission hereby
+     issues this Guidance Notice on the Registration of Data Controllers and Processors of Major Importance:
+
+1. Designation of Data Controllers and Data Processors of Major Importance
+    (1) A data controller or data processor shall be deemed to have “particular value or significance to the
+        economy, society or security of Nigeria” and hence designated to be of major importance if it keeps or
+        has access to a filing system (whether analogue or digital) for the processing of personal data; and:
+         (a) Processes the personal data of more than Two-Hundred (200) data subjects in six (6) months; or
+         (b) Carries out commercial Information Communication Technology (ICT) services on any digital
+             device which has storage capacity for personal data and belongs to another individual; or
+         (c) Processes personal data as an organisation or a service provider in anyone of the following sectors:
+                  i. Aviation;
+                 ii. Communication;
+
+                                                         105
+                  iii. Education;
+                   iv. Electric Power; and
+                    v. Export and Import;
+                   vi. Financial;
+                  vii. Health;
+                 viii. Hospitality.
+                   ix. Insurance;
+                    x. Oil and Gas;
+                   xi. Tourism;
+                  xii. E-Commerce
+                 xiii. Public Service
+     (2) This designation does not include the processing of personal data that is specifically excluded by Section
+         3 of the NDP Act - such as data processing solely for personal or household purposes.
+
+2. Classification of Data Controllers and Data Processors of Major Importance
+    (1) The Commission classifies data controllers and data processors into three (3) levels or categories of
+        major data processing, namely:
+          (a) Ultra-High (UHL).
+          (b) Extra-High Level (EHL).
+          (c) Ordinary-High Level (OHL).
+
+     (2) Ultra-High Level (UHL) shall be a category of data controllers and data processors of major importance
+         that are, among other obligations, generally expected to abide by global and highest attainable
+         standards of data protection - taking into account the following factors:
+          (a) The sensitivity of personal data in their care;
+          (b) Data-driven financial assets entrusted in their care by data subjects;
+          (c) Reliance on third-party servers or cloud computing services for the purpose of substantial
+              processing of personal data;
+          (d) Substantial involvement in cross-border data flows;
+          (e) Processing the personal data of over Five-Thousand (5,000) data subjects through the means of
+              technology under its technical control or through a service contract;
+          (f) The need for international standard certifications for people, processes and technologies involved
+              in data confidentiality, integrity and availability; and
+      Provided always that any four (4) of the foregoing factors in this sub-paragraph 2(2) shall suffice for the
+      purposes of categorisation.
+(3) Extra-High Level (EHL) shall be a category of data controllers and data processors of major importance that
+    are, among other obligations, generally expected to abide by global best practices of data protection taking
+    into account:
+          (a) The sensitivity of personal data in their care;
+          (b) Data-driven financial assets entrusted in their care by data subjects;
+          (c) Functions as an establishment of government;
+          (d) Reliance on third-party servers or cloud computing services for the purpose of substantial
+              processing of personal data;
+
+                                                          106
+             (e) Substantial involvement in cross-border data flows;
+             (f) Processing the personal data of over One-Thousand (1,000) data subjects through the means of
+                 technology under their technical control or through a service contract;
+             (g) The need for reputable and standardised certifications for people, process and technologies
+                 involved in data confidentiality, integrity and availability; and
+
+         Provided that any four (4) of the foregoing factors in this sub-paragraph 2(3) shall suffice for the purposes
+         of categorisation.
+  (4) Ordinary-High Level (MDP-OHL) shall be a category of data controllers and data processors of major
+      importance that are, among other obligations, generally expected to abide by global best practices of data
+      protection taking into account:
+           (a) The sensitivity of data assets in their care;
+           (b) Inherent vulnerability of data subjects they typically engage with;
+           (c) High risk to the privacy of data subjects if such personal data are processed by the data controller or
+               data processor in a systematic or automated manner;
+           (d) Processing the personal data of over Two-Hundred (200) data subjects through the means of
+               technology under their technical control or through a service contract;
+           (e) The need for adequate technical and organisational measures for data protection;
+           (f) The need for reputable and standardised certifications for people, processes and technologies
+               involved in data confidentiality, integrity and availability; and
+
+       Provided that any four (4) of the foregoing factors in this sub-paragraph 2(4) shall suffice for the purposes of
+       categorisation.
+
+3. Specific Types of Data Controllers and Data Processors and their Fees
+    (1) The Commission specifies the types of data controllers and data processors of major importance under the
+        classes referred to in paragraph two (2) of this Guidance Notice as follows:
+            (a) Ultra-High Level (UHL) – the amount payable is N250,000. These are:
+                                i. Commercial banks operating at national or regional level;
+                               ii. Telecommunication companies;
+                             iii. Insurance companies;
+                              iv. Multinational companies;
+                               v. Electricity distribution companies;
+                              vi. Oil and Gas companies;
+                             vii. Public social media App developers and proprietors;
+                            viii. Public e-mail App developers and proprietors;
+                              ix. Communication devices manufacturers;
+                               x. Payment gateway service providers; and
+                              xi. Fintechs.
+             (b) Apart from those mentioned in sub-paragraph 3(1)(a) above, organisations that process personal
+                 data of over Five-Thousand (5,000) data subjects in six (6) months are also in in the category of
+                 Ultra-High Level (UHL).
+
+             (c) Extra-High Level (EHL) – the amount payable is N100,000. These are:
+                             i. Ministries, Departments and Agencies (MDAs) of government;
+
+                                                              107
+                    ii.   Micro Finance Banks;
+                   iii.   Higher Institutions;
+                   iv.    Hospitals providing tertiary or secondary medical services; and
+                    v.    Mortgage Banks.
+
+ (d) Apart from those mentioned in sub-paragraph 3(1)(e) above, organisations that process personal data
+     of over One-Thousand (1,000) data subjects but less than Five-Thousand (5,000) within six (6)
+     months are also in the category of Major Data Processing-Extra High Level (MDP-EHL).
+ (e) Ordinary High Level (OHL) – the amount payable is N10,000. These are:
+                       i. Primary and Secondary Schools;
+                      ii. Corporate Training Service Providers;
+                     iii. Primary Health Centres;
+                     iv. Independent Medical Laboratories;
+                      v. Hotels and Guest Houses with less than fifty (50) suites; and
+                     vi. Processors who process sensitive personal of more than Two-Hundred (200) data
+                          subjects for commercial purposes.
+     (f) Apart from those mentioned in sub-paragraph 3(1)(g) above, organisations that process personal
+         data of over Two-Hundred (200) data subjects but less than One-Thousand (1000) within six (6)
+         months are also in the category of Major Data Processing-Ordinary High Level (MDP-OHL).
+4. Data Controllers that are Not of Major Importance
+   a) Traders or artisans who do not transmit personal data as a trade or business object to other data
+      controllers or processors that may process the transmitted personal data for their business goals.
+   b) Traders with less than fifteen (15) employees, or Artisans who do not keep any specific filing
+      system of personal data relating to their customers except routine phone contacts files, receipts
+      data, contact addresses and electronic mail addresses.
+   c) A Community of Friends, Professionals or People of Common Interest who interact on Social
+      Media Platforms.
+5. Statutory Obligations on Data Controllers and Data Processors of Major Importance
+      Section 29(1)(a) of the Act provides that: where a data controller engages the services of
+      a data processor, or a data processor engages the services of another data processor, the
+      data controller or data processor engaging another shall ensure that the engaged data
+      processor complies with the principles and obligations set out in this Act as applicable to
+      the data controller. Accordingly, it is prudent and mandatory for a data controller to ensure
+      that those they engage as processors comply with the obligations that are applicable to the
+      data controller.
+
+6. Exemption of Establishments or Organisations that are Data Controllers and Data Processors
+   of Major Importance
+     In line with section 44(6) of the NDP Act, the Commission exempts the following categories of
+     data controllers of major importance from registration:
+        a) Community-Based Associations;
+        b) Faith-Based Organisations;
+        c) Foreign Embassies and High Commissions;
+        d) Judicial establishments or bodies carrying out adjudicatory functions; and
+        e) Multigovernmental Organisations.
+
+
+                                                  108
+ 7. Data Processing Fees
+  (1) Section 6(b) of the Act provides that the Commission shall have powers to prescribe fees payable
+      by data controllers and data processors in accordance with data processing activities.
+      Accordingly, a data controller of major importance in the category of MDP-UHL shall on pay Five-
+      Thousand-naira (N5, 000) as data processing activities fee for each processor it engages for data
+      processing activities within a period of twelve (12) months.
+  (2) Where a data controller transfers the data processing activity of its data processor to another data
+      processor it shall not be required to pay data processing fee for the new processor within twelve
+      (12) calendar months.
+  (3) Where a data controller pays for the renewal of registration of its data processors that are in the
+      category of OHL, the data controller shall not be required to pay data processing fee for the same
+      data processor.
+
+
+Dated this 19th day of December, 2024.
+
+
+
+
+                                                  109
+                                           SCHEDULE 8
+                   LEGITIMATE INTEREST ASSESSMENT TEMPLATE
+This legitimate interest assessment (LIA) template is designed to help you to decide whether or
+not the legitimate interest basis relied upon in Section 25 of the NDP Act is likely to apply to your
+data processing.
+ Part 1: Purpose test
+
+
+You need to assess whether there is a legitimate interest behind the processing.
+    Why do you want to process the data?
+    What benefit do you expect to get from the processing?
+    Do any third parties benefit from the processing?
+    Are there any wider public benefits to the processing?
+    How important are the benefits that you have identified?
+    What would the impact be if you couldn’t go ahead with the processing?
+    Are you complying with any specific data protection rules that apply to your processing
+     (e.g. profiling requirements)?
+    Are you complying with other relevant laws?
+    Are you complying with industry guidelines or codes of practice?
+    Are there any other ethical issues with the processing?
+    Will the processing involve the personal data of a child in anyway?
+    Do you have an effective means of carrying out age verification?
+
+
+
+
+                                                110
+ Part 2: Necessity test
+
+
+You need to assess whether the processing is necessary for the purpose you have identified.
+    Will this processing actually help you achieve your purpose?
+    Is the processing proportionate to that purpose?
+    Can you achieve the same purpose without the processing?
+    Can you achieve the same purpose by processing less data, or by processing the data in
+     another more obvious or less intrusive way?
+
+
+
+
+                                              111
+ Part 3: Balancing test
+
+
+You need to consider the impact on individuals’ interests and rights and freedoms and assess
+whether this overrides your legitimate interests.
+First, use the DPIA “what to note sections” in Schedule 4 of the GAID. If you answer yes to
+any of the questions on what to note, then you need to conduct a DPIA instead to assess risks in
+more detail.
+ Nature of the Personal Data
+
+    Is it special category data or criminal offence data?
+    Is it data which people are likely to consider particularly ‘private’?
+    Are you processing children’s data or data relating to other vulnerable people?
+    Is the data about people in their personal or professional capacity?
+
+
+
+
+ Reasonable expectations
+
+    Do you have an existing relationship with the individual?
+    What’s the nature of the relationship and how have you used data in the past?
+    Did you collect the data directly from the individual? What did you tell them at the time?
+    If you obtained the data from a third party, what did they tell the individuals about reuse by
+     third parties for other purposes and does this cover you?
+    How long ago did you collect the data? Are there any changes in technology or context
+     since then that would affect expectations?
+    Is your intended purpose and method widely understood?
+    Are you intending to do anything new or innovative?
+    Do you have any evidence about expectations, for example from market research, focus
+     groups or other forms of consultation?
+
+
+
+
+                                                112
+   Are there any other factors in the particular circumstances that mean they would or would
+    not expect the processing?
+
+
+
+
+Likely impact
+
+   What are the possible impacts of the processing on people?
+   Will individuals lose any control over the use of their personal data?
+   What is the likelihood and severity of any potential impact?
+   Are some people likely to object to the processing or find it intrusive?
+   Would you be happy to explain the processing to individuals?
+   Can you adopt any safeguards to minimise the impact?
+
+
+
+
+                                               113
+ Can you offer individuals an opt-out?                                          Yes / No
+
+
+
+
+ Making the decision
+
+
+This is where you use your answers to Parts 1, 2 and 3 to decide whether or not you can apply
+the legitimate interest basis.
+
+
+
+
+ Can you rely on legitimate interests for this processing?                      Yes / No
+
+
+
+
+ Do you have any comments to justify your answer? (optional)
+
+
+
+
+ LIA completed by
+ Date
+
+
+
+What is next
+
+
+a. Keep a record of this LIA, and keep it under review.
+
+
+b. Do a DPIA if necessary.
+
+
+c. Include details of your purposes and lawful bases for processing in your privacy information,
+   including an outline of your legitimate interests.
+
+                                               114
+              SECTION 37 OF THE 1999 CONSTITUTION OF THE FEDERAL REPUBLIC OF
+                                          NIGERIA
+                                       SCHEDULE 9
+                 NIGERIA DATA PROTECTION ACT, 2023, GENERAL APPLICATION AND
+                         IMPLEMENTATION DIRECTIVE (NDP ACT - GAID)
+                                                           (ARTICLE 40)
+       DATA SUBJECT’S STANDARD NOTICE TO ADDRESS GRIEVANCE (SNAG)
+
+NAME OF DATA SUBJECT (COMPLAINANT)-------------------------------------------------------------------
+PHONE NUMBER-------------------------------------------------------------------------------------------------------
+EMAIL ADDRESS ------------------------------------------------------------------------------------------------------
+OFFICIAL CONTACT ADDRESS (OPTIONAL) ------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+NAME OF RESPONDENT (Data controller, data processor or a person)----------------------------------------
+-------------------------------------------------------------------------------------------------------------------------------
+PHONE NUMBER-------------------------------------------------------------------------------------------------------
+EMAIL ADDRESS ------------------------------------------------------------------------------------------------------
+OFFICIAL CONTACT ADDRESS -----------------------------------------------------------------------------------
+NATURE OF VIOLATION (MARK APPROPRIATE BOX) “Personal Data” means PD.
+Unauthorised Access to PD             Unauthorised Use of PD               Loss of Record        Intrusive Use of CCTV
+Inaccurate Personal Data            Identity Theft       Excessive Processing of PD           Lack of Privacy Policy
+Lack of Information/transparency on PD Processing                    Processing Denial of Access to PD
+Unsolicited Messages          Breach of Child’s Privacy          Preselected Cookies Apart from Necessary Cookies
+Unlawful Automated Processing of PD                      Unauthorised Disclosure of PD                       Others
+Nature of PD Sensitive PD              NON-Sensitive PD
+Specify the types of data
+
+
+Give particulars of violation: When did it happen? Where? Who is involved (if any) How?
+
+
+
+
+Have you suffered any loss? Yes             No
+
+                                                                  115
+What is the nature of the loss?      Financial      Reputational         Health Related
+Education Related          Job-Related Property/Valuable Family Related Others
+ Describe the nature of the loss (if any)
+
+
+
+
+ State your demand
+
+
+
+
+Specify time within which the demand is to be carried out
+------------days. Between---------------------------------------20------ AND ----------------------------------20----
+
+
+TAKE NOTICE that the within named data controller/processor/person is under an obligation to protect the
+privacy rights of data subjects in line with section 37 of the 1999 Constitution and the Nigeria Data Protection
+Act, 2023. You are to immediately address the complaint herein stated and take a decision on the complaint
+as specified in this complaint or within 30 days – whichever is earlier.
+FURTHER TAKE NOTICE that the Nigeria Data Protection Commission has been notified of this
+compliant and it is tracked with reference number------------------------------. You may be required to give
+account of your data processing activities in accordance with the provisions of the NDP Act. Failure to act
+on this complaint may result in legal liability for you or your organization.
+Signature--------------Date----------------Name----------------------------------------
+                                                    OFFICIAL
+STATUS REPORT:            RESOLVED          UNRESOVED            ONGOING
+  REMARKS:
+
+
+
+
+                                                             116
+                                SCHEDULE 10
+          NDP ACT COMPLIANCE AUDIT RETURNS FILING FEE
+SN   DCPMI                             Tier                     Fee (N)
+1.   Ultra-High Level – UHL            A – 50,000 data 1,000,000
+                                       subjects and above.
+                                       B – 25,000-49,999 750,000
+                                       data subjects.
+                                       C – below 25,000 data 500,000
+                                       subjects.
+2.   Extra-High Level – EHL            A – 10,000 data 250,000
+                                       subjects and above.
+                                       B – 5,000-2,500 data 200,000
+                                       subjects.
+                                       C – below 2,500 data 100,000
+                                       subjects.
+
+
+
+
+                                      20th
+     Issued under my hand this -------------------Day of March, 2025
+
+
+
+
+                -----------------------------------------------------
+
+          DR. VINCENT O. OLATUNJI, CDPO CPPPS, FIIM
+                  (National Commissioner/CEO)
+
+
+
+
+                                        117
+

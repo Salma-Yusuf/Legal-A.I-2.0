@@ -1,0 +1,195 @@
+# Marriage Act parent First and Second Schedules
+
+Source file: M6.pdf
+Source SHA-256: fec5db238b505dddd0e14f5352af3cc08befe7b0881a1dad3a703b0fae45cee9
+Extracted PDF page range(s): [(12, 15)]
+Source qualification: PLAC Cap M6 compilation
+Status: RAW PAGE-ALIGNED TRANSCRIPTION — NOT YET APPROVED FOR LEGAL INGESTION
+
+Validation caveat: Pages for parent schedules; separate subsidiary instruments in pp.17-39.
+
+Method: pdftotext -layout page-bounded extraction. This preserves page breaks and layout as far as the PDF text layer allows. It is not a substitute for line-by-line comparison against full-resolution page images. OCR/text-layer defects, tables, handwriting, stamps and typography must be independently proofread.
+
+
+===== SOURCE PDF PAGES 12-15 =====
+
+                                                          Repeals
+55. Repeals
+   The Marriage Ordinance.', the Marriage Proclamation", and the Foreign Marriage Or‐
+dinance, 19133, are hereby repealed:
+            Provided, however, that the said enactments shall continue to apply to
+       every marriage contracted thereunder or validated thereby as if this Act had not
+       been made.
+
+
+                                                      FIRST SCHEDULE
+                                                        FORMA
+                                                       [Section 7.]
+                                       Notice of marriage
+        To the registrar of marriages for the ........................................... district of
+      Nigeria.
+        I hereby give you notice that a marriage is intended to be had within three
+      months from the date
+      hereof between me, the undersigned, and the other party herein named.
+                                                Occupation,              Dwelling                         Consent, if
+           Name           Condition                 rank or          Age place of                         any and
+                                                 profession               abode                           whom
+       Bridegroom Bachelor                 Farmer, etc. (as case may 23
+                    widower
+         Bride      Spinster or Laundress (as case may 18                                            Father
+                    widow
+       Witness my hand this .......................... day of .......................................... 20
+       .
+
+                                                                                             Signature
+
+
+                                               FORM B
+                                        [Sections 8 and 19.]
+                                                     Form of attestation
+      Signed by the said : .......................... ................................... of .......................... on
+      the .................... day
+      of ...................... 20 ............. this notice having been first read over to him (her)
+      (or read over
+      and truly interpreted to him (her) in the language) by ............................................
+
+       1. Chapter 95 of the 1908 edition of the Laws of Southern Nigeria.
+       2. Chapter 47 of the 1910 edition of the Laws of Northern Nigeria.
+       3. No. 6 of 1913 of Southern Nigeria.
+                                              FORM B‐‐‐continued
+He (she) seemed to understand the same and made his (her) mark thereto in my
+presence.
+
+                                                                                             Signed
+
+
+
+                                                      FORM C
+                                                    [Section 11.]
+                                                Registrar's certificate
+I, ........................................ , registrar of marriages in the .................... district of
+Nigeria, do hereby certify that on the ...................... day of ................................. .
+notice was duly entered in the marriage notice book of this district, of the
+marriage intended be‐
+tween the parties herein named and described, such notice being delivered
+under the hand of one of
+the parties, that is to say:
+
+                         Occupation,                                                                     Length
+  Name         Condition rank                               Age               Consent          Dwelling    of
+                                                                                                        residenc
+                                or profession
+                                                                                                            e
+ A. B.         Bachelor Boatman (as 19 (as case E. F the
+                        case may be) may be)     (as the case
+                                                 may be)
+ C.D.          Spinster (as case may 16 (as case G. H .. the
+                        be)          may be)     mother (as
+                                                 case may be)
+
+Date of notice entered .............................................................................20 ........ .
+Date of certificate given ........................................................................... 20 ........ .
+No caveat has been entered against the issue of this certificate; or
+A caveat was entered against the issue of this certificate on the ......................... .
+day of ................................................................... 20 ... , but it has been cancelled
+
+Witness my hand this ................ day of ............................................. 20
+.
+
+                                                                                 A.B., Registrar of
+                                                                                 Marriages,
+                                                                                 District
+NOTE.‐This certificate will be void unless the marriage is solemnised on or
+before the .............................................................................................................. .
+day of .................................................................................................. 20 ............. .
+(A.B.)
+                                                FORM D
+                                              [Section 13.]
+                                      Special license
+Whereas A. B. and C. D. desire to intermarry, and sufficient cause has been
+shown to me why the
+preliminaries required by the Marriage Act should be dispensed with:
+  Now, therefore, in pursuance of the said Act, I do dispense with the giving of
+notice and the is‐
+sue of the certificate thereby prescribed, and do hereby authorise any registrar
+of marriages, or
+recognised minister of some religious denomination or body, to celebrate
+marriage between the
+said A. B. and C. D., at (place of celebration), between the hours of 8 o'clock in
+the forenoon and
+6 o'clock in the afternoon, and within ......... days from the date hereof.
+Given under my hand, this ................. day of ........................................ .. 20 ....... .
+                                                             (Signed) ................... ............. .
+                                                                        Minister
+
+
+
+                                        FORM E
+                                [Sections 24 and 25.]
+Marriages celebrated in the ....................... at ........................................... in
+Nigeria
+                                 Certificate of marriage
+
+                                                                                                    Occupa‐
+                               Names                              Rank or   Residence    Father's     tion,
+    No        No.    When      and sur‐   Full age   Condition    profes‐   at time of    name      rank or
+ Date 20            married               of minor                                       and sur    profes‐
+                               names                               sion      marriage
+                                                                                          name       sion of
+                                                                                                     father
+ Name
+ husban
+ Name
+ wife
+ Witness
+Married at ......................... by (or before) me, A. B., minister (or registrar as the
+case may be).
+This marriage was celebrated between us A.B., C.D. In the presence of us E.F.,
+G.H.
+
+
+
+                                                                                  Witnesses
+                                                     FORM F
+   When            Names           Whether                                Father's
+                      d              f ll
+                                    age or Condition Occupatio Residence name and
+  married
+                 surnames           minor                                occupation
+
+
+
+Entered this ....................................... day of ......... .................................20      ,
+at the district registry of marriages at ......... .......... ..................................... ........ .
+                                                                      (Signed) A.B ................ ......... .
+
+                                                                                       Registrar
+
+
+                                            SECOND SCHEDULE
+                                              [section 41.]
+                                                                                                             Nk
+Filing every notice and entering same ....................................................... 0.50
+On issue of each certificate, or certified copy thereof ............................... 0.20
+Certifying any extract ................................................................................. 0.20
+On every marriage in registrar's office ....................................................... 0.50
+Special license ........................................................................................... 10.50
+
+
+
+
+                                            MARRIAGE ACT
+
+                                   SUBSIDIARY LEGISLATION
+
+
+
+                           List of Subsidiary Legislation
+     1. Places for Celebration of Marriages (Delegation of Licensing
+        Powers) Order.
+     2. Marriage (Appointment of Principal Registrar, Registrars, etc.)
+        Notice.
+     3. Marriage (Designation of Districts) Order.
+     4. Marriage (Location of Marriage Offices) Directions.
+     5. Marriage Act (Delegation of Powers) Notice.
+
