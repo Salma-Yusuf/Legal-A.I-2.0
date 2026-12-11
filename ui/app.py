@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # lets us impor
 import streamlit as st
 
 from assistant import config
-from assistant.pipeline import ask
+from assistant.multilingual_wrapper import ask_in_language
 from ui import theme
 
 HERE = Path(__file__).resolve().parent
@@ -181,6 +181,13 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
+    # Language picker (only when the N-ATLaS multilingual layer is enabled).
+    language_code = "english"
+    if config.MULTILINGUAL_ENABLED and len(config.LANGUAGES) > 1:
+        st.markdown("<div class='side-title' style='margin-top:1rem'>Language</div>", unsafe_allow_html=True)
+        _lang_label = st.selectbox("Language", list(config.LANGUAGES), index=0, label_visibility="collapsed")
+        language_code = config.LANGUAGES[_lang_label]
+
     links_slot = st.container()            # links to the other pages go here (section 8)
 
 
@@ -197,7 +204,8 @@ def answer_question(question: str) -> None:
 
     with st.chat_message("assistant"):
         with st.spinner("Searching the legal documents..."):
-            result = ask(question, history, {"topic": topic_tag} if topic_tag else None)   # <- BACKEND
+            result = ask_in_language(                                                       # <- BACKEND
+                question, language_code, history, {"topic": topic_tag} if topic_tag else None)
 
         answer = {
             "role": "assistant",

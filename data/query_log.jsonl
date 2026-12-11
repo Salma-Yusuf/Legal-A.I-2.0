@@ -23,3 +23,6 @@
 {"topic": "all", "retrieval_ms": 3021, "generation_ms": 33679, "grounded": true, "refused": false, "ts": "2026-12-10T18:06:50+00:00"}
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 92349, "grounded": true, "refused": false, "ts": "2026-12-10T19:03:38+00:00"}
 {"topic": "all", "retrieval_ms": 49234, "generation_ms": 50636, "grounded": true, "refused": false, "ts": "2026-12-10T19:05:18+00:00"}
+{"topic": "all", "retrieval_ms": 5747, "generation_ms": 119631, "grounded": false, "refused": false, "ts": "2026-12-10T19:21:25+00:00"}
+{"topic": "all", "retrieval_ms": 70442, "generation_ms": 171382, "grounded": true, "refused": false, "ts": "2026-12-10T19:27:10+00:00"}
+{"topic": "all", "retrieval_ms": 1939, "generation_ms": 0, "grounded": false, "refused": false, "ts": "2026-12-10T19:32:51+00:00"}

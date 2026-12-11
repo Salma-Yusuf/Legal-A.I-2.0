@@ -1,7 +1,25 @@
-"""Central configuration. Everything runs locally; no API keys are needed."""
+"""Central configuration. The English core runs locally; the optional multilingual
+layer (N-ATLaS) reads its service URL/key from the environment or a gitignored .env."""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv(path: Path) -> None:
+    """Minimal KEY=VALUE .env reader so secrets stay out of code and out of git.
+    Does not override variables already set in the real environment."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, val = line.partition("=")
+        os.environ.setdefault(key.strip(), val.strip().strip('"').strip("'"))
+
+
+_load_dotenv(ROOT / ".env")
 
 # --- Data paths ---
 RAW_DIR = ROOT / "data" / "raw"
@@ -54,3 +72,20 @@ USE_MOCK = False
 OLLAMA_URL = "http://localhost:11434"
 LLM_MODEL = OLLAMA_MODEL
 REQUEST_TIMEOUT_S = 120
+
+# --- Multilingual layer (N-ATLaS, Option A: translate question in / answer out) ---
+# OFF by default: the app runs English-only until a N-ATLaS service URL is provided.
+# N-ATLaS is an 8B model that needs a GPU, so it runs as a remote service (e.g. Lightning AI);
+# the app only calls it over an OpenAI-compatible HTTP endpoint.
+MULTILINGUAL_ENABLED = os.getenv("MULTILINGUAL_ENABLED", "false").strip().lower() in ("1", "true", "yes")
+NATLAS_BASE_URL = os.getenv("NATLAS_BASE_URL", "").rstrip("/")   # e.g. https://<id>.cloudspaces.litng.ai/v1
+NATLAS_API_KEY = os.getenv("NATLAS_API_KEY", "")
+NATLAS_MODEL = os.getenv("NATLAS_MODEL", "NCAIR1/N-ATLaS")
+NATLAS_ATTRIBUTION = "Powered by Awarri"   # required by the N-ATLaS terms wherever its output shows
+# UI label -> language code sent to N-ATLaS
+LANGUAGES = {
+    "English": "english",
+    "Yorùbá": "yoruba",
+    "Hausa": "hausa",
+    "Igbo": "igbo",
+}
