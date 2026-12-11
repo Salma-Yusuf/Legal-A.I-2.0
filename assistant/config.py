@@ -78,6 +78,9 @@ REQUEST_TIMEOUT_S = 120
 # N-ATLaS is an 8B model that needs a GPU, so it runs as a remote service (e.g. Lightning AI);
 # the app only calls it over an OpenAI-compatible HTTP endpoint.
 MULTILINGUAL_ENABLED = os.getenv("MULTILINGUAL_ENABLED", "false").strip().lower() in ("1", "true", "yes")
+# Voice input (speech-to-text via NCAIR Sovereign ASR, same N-ATLaS service /v1/audio/transcriptions).
+# Separate flag so the mic only shows once the ASR endpoint is confirmed working.
+ASR_ENABLED = os.getenv("ASR_ENABLED", "false").strip().lower() in ("1", "true", "yes")
 NATLAS_BASE_URL = os.getenv("NATLAS_BASE_URL", "").rstrip("/")   # e.g. https://<id>.cloudspaces.litng.ai/v1
 NATLAS_API_KEY = os.getenv("NATLAS_API_KEY", "")
 NATLAS_MODEL = os.getenv("NATLAS_MODEL", "NCAIR1/N-ATLaS")

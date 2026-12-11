@@ -222,7 +222,29 @@ def answer_question(question: str) -> None:
 
 # 7. MAIN AREA
 typed = st.chat_input("Ask anything about your legal situation")
-# A suggestion card stores its question in "pending" and reruns the page; pick it up here.
+
+# Voice input: record -> transcribe in the selected language -> ask (only when ASR is on).
+if config.ASR_ENABLED and config.NATLAS_BASE_URL:
+    import hashlib
+    audio = st.audio_input("🎤 Or speak your question", key="mic")
+    if audio is not None:
+        audio_bytes = audio.getvalue()
+        fingerprint = hashlib.md5(audio_bytes).hexdigest()
+        if fingerprint and fingerprint != st.session_state.get("last_audio"):
+            st.session_state["last_audio"] = fingerprint   # don't re-transcribe the same clip
+            from assistant import asr
+            try:
+                with st.spinner("Transcribing your speech..."):
+                    transcript = asr.transcribe(audio_bytes, language_code)
+                if transcript:
+                    st.session_state["pending"] = transcript
+                    st.rerun()
+                else:
+                    show_notice("I couldn't make out any speech — please try again.", "warn")
+            except asr.AsrUnavailable as exc:
+                show_notice(f"Voice transcription is unavailable right now ({exc}).", "warn")
+
+# A suggestion card (or a voice transcript) stores its question in "pending"; pick it up here.
 question = st.session_state.pop("pending", None) or typed
 
 # --- Welcome screen: only for an empty chat -----------------------------------
