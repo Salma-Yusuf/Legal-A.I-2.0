@@ -1,0 +1,10 @@
+direction,condition,BLEU,chrF,Number of tests
+English to Hausa,Baseline,35.62,61.25,5
+English to Hausa,Glossary-assisted,31.14,61.75,5
+English to Igbo,Baseline,37.83,55.16,5
+English to Igbo,Glossary-assisted,37.83,56.65,5
+English to Yoruba,Baseline,31.11,37.81,5
+English to Yoruba,Glossary-assisted,29.45,40.66,5
+Hausa to English,Baseline,8.42,17.72,5
+Igbo to English,Baseline,5.77,30.43,5
+Yoruba to English,Baseline,28.82,52.42,5
