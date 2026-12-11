@@ -214,61 +214,31 @@ def answer_question(question: str) -> None:
 
 
 # 7. MAIN AREA
-# Language pills (just above the input) and the voice recorder (beside the send button).
-language_code = "english"
-if config.MULTILINGUAL_ENABLED and len(config.LANGUAGES) > 1:
-    with st.container(key="langbar"):
-        _labels = list(config.LANGUAGES)
-        _choice = st.pills("Language", _labels, default=_labels[0], label_visibility="collapsed")
-        language_code = config.LANGUAGES.get(_choice or _labels[0], "auto")
+# Active language comes from the pill selection (the pills widget lives in the input bar below;
+# its choice persists in session_state, so we can read it before rendering it).
+_show_lang = config.MULTILINGUAL_ENABLED and len(config.LANGUAGES) > 1
+_show_mic = config.ASR_ENABLED and config.NATLAS_BASE_URL
+language_code = config.LANGUAGES.get(st.session_state.get("langpills") or list(config.LANGUAGES)[0],
+                                     "english") if _show_lang else "english"
 
-if config.ASR_ENABLED and config.NATLAS_BASE_URL:
-    import hashlib
-    with st.container(key="micdock"):
-        audio = st.audio_input("Record your question", key="mic", label_visibility="collapsed")
-    if audio is not None:
-        audio_bytes = audio.getvalue()
-        fingerprint = hashlib.md5(audio_bytes).hexdigest()
-        if fingerprint and fingerprint != st.session_state.get("last_audio"):
-            st.session_state["last_audio"] = fingerprint       # don't re-transcribe the same clip
-            from assistant import asr
-            try:
-                if language_code == "auto":
-                    # Spoken-language auto-detect isn't reliable with per-language ASR models.
-                    show_notice("Auto-detect works for typed questions. For voice, pick a language.", "warn")
-                    transcript = None
-                else:
-                    with st.spinner("Transcribing your speech..."):
-                        transcript = asr.transcribe(audio_bytes, language_code)
-                if transcript:
-                    st.session_state["pending"] = transcript
-                    st.rerun()
-                else:
-                    show_notice("I couldn't make out any speech — please try again.", "warn")
-            except asr.AsrUnavailable as exc:
-                show_notice(f"Voice transcription is unavailable right now ({exc}).", "warn")
-
-typed = st.chat_input("Ask anything about your legal situation")
-# A suggestion card (or a voice transcript) stores its question in "pending"; pick it up here.
-question = st.session_state.pop("pending", None) or typed
+# A sample card, a voice transcript, or a typed/sent question arrives via "pending".
+pending = st.session_state.pop("pending", None)
 
 # --- Welcome screen: only for an empty chat -----------------------------------
-if not messages and not question:
+if not messages and not pending:
     st.markdown(
         f"<div class='welcome'><div class='w-mark'>{theme.MARK_SVG}</div>"
         "<div class='w-hi'>Hi, I'm LegalAidGPT</div>"
         "<div class='w-sub'>How can I help with your legal situation today?</div></div>",
         unsafe_allow_html=True,
     )
-
     starters = config.SAMPLE_QUESTIONS[:MAX_STARTER_CARDS]
-    columns = st.columns(len(starters))
+    cards = st.columns(len(starters))
     for i, starter in enumerate(starters):
-        with columns[i]:
+        with cards[i]:
             if st.button(starter, use_container_width=True, key=f"sample_{i}"):
                 st.session_state.pending = starter
                 st.rerun()
-
     st.markdown(
         "<div class='w-note'>Answers come from Nigerian legal texts and show where they are from.</div>",
         unsafe_allow_html=True,
@@ -282,9 +252,55 @@ for m in messages:
         else:
             st.markdown(m["content"])
 
-# --- A new question, if there is one --------------------------------------------
-if question:
-    answer_question(question)
+# --- The new question (renders above the input bar) ---------------------------
+if pending:
+    answer_question(pending)
+
+
+# --- Input bar (normal flow): language pills above, then [ text | mic | send ] -----
+def _flag_submit():
+    st.session_state["_submit"] = True
+
+with st.container(key="inputbar"):
+    if _show_lang:
+        st.columns([1, 3, 1])[1].pills("Language", list(config.LANGUAGES),
+            default=list(config.LANGUAGES)[0], key="langpills", label_visibility="collapsed")
+    _nonce = st.session_state.get("qnonce", 0)
+    _qkey = f"qbox_{_nonce}"
+    _row = st.columns([6, 1, 1] if _show_mic else [7, 1], vertical_alignment="center")
+    _row[0].text_input("Ask", key=_qkey, label_visibility="collapsed", on_change=_flag_submit,
+                       placeholder="Ask anything about your legal situation")
+    audio = _row[1].audio_input("Record", key="mic", label_visibility="collapsed") if _show_mic else None
+    _send = _row[-1].button("", key="sendbtn")   # arrow drawn via CSS (font-independent)
+
+# Typed or clicked-send question -> stash in "pending" and rerun (clears the box via a new key).
+_text = (st.session_state.get(_qkey) or "").strip()
+if (st.session_state.pop("_submit", False) or _send) and _text:
+    st.session_state["pending"] = _text
+    st.session_state["qnonce"] = _nonce + 1
+    st.rerun()
+
+# Voice question -> transcribe -> pending -> rerun.
+if _show_mic and audio is not None:
+    import hashlib
+    _bytes = audio.getvalue()
+    _fp = hashlib.md5(_bytes).hexdigest()
+    if _fp and _fp != st.session_state.get("last_audio"):
+        st.session_state["last_audio"] = _fp
+        from assistant import asr
+        try:
+            if language_code == "auto":
+                show_notice("Auto-detect works for typed questions. For voice, pick a language.", "warn")
+            else:
+                with st.spinner("Transcribing your speech..."):
+                    _tr = asr.transcribe(_bytes, language_code)
+                if _tr:
+                    st.session_state["pending"] = _tr
+                    st.rerun()
+                else:
+                    show_notice("I couldn't make out any speech — please try again.", "warn")
+        except asr.AsrUnavailable as exc:
+            show_notice(f"Voice transcription is unavailable right now ({exc}).", "warn")
 
 
 # 8. SIDEBAR (BOTTOM PART)

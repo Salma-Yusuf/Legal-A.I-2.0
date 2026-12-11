@@ -62,10 +62,10 @@ TOPICS = {
 }
 # Example questions shown as buttons on the start screen
 SAMPLE_QUESTIONS = [
-    "What must police tell me when they arrest me?",
-    "What are the grounds for divorce in Nigeria?",
-    "Explain section 35 of the Constitution",
-    "What does bail mean?",
+    "What must police tell me when they arrest me?",                 # English
+    "Menene dalilan kashe aure a Najeriya?",                        # Hausa: grounds for divorce
+    "What are the grounds for divorce in Nigeria?",                 # English
+    "Me ya kamata 'yan sanda su gaya min lokacin da aka kama ni?",  # Hausa: what police must tell me on arrest
 ]
 USE_MOCK = False
 

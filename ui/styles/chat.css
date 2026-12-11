@@ -10,7 +10,7 @@
    (stored in the variable --disclaimer).
 */
 
-.block-container {max-width: 860px; padding-top: 2rem; padding-bottom: 7rem;}
+.block-container {max-width: 860px; padding-top: 2rem; padding-bottom: 2rem;}
 
 /* ---------- buttons on this page: starter cards, and pills in the sidebar ---------- */
 .stButton button {
@@ -92,48 +92,68 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 .callout.info {background: var(--info-bg); color: var(--info-ink);}
 .callout.warn {background: var(--warn-bg); color: var(--warn-ink);}
 
-/* ---------- language pills, docked above the chat input (centered over the main area) ---------- */
-.st-key-langbar {position: fixed; left: calc(50% + 9.5rem); transform: translateX(-50%); bottom: 10.2rem;
-    z-index: 2147483000; width: max-content; max-width: 90vw; pointer-events: none;}
-.st-key-langbar [data-testid="stVerticalBlock"], .st-key-langbar [data-testid="stElementContainer"],
-.st-key-langbar [data-testid="stPills"], .st-key-langbar [role="radiogroup"] {
-    pointer-events: auto; width: auto !important; min-width: 0 !important; text-align: center !important;}
+/* ---------- custom input bar (normal flow): pills above, then [ text | mic | send ] ---------- */
+.st-key-inputbar {max-width: 720px; margin: .6rem auto 0;}
+.st-key-inputbar [data-testid="stPills"] {margin-bottom: .55rem;}
+/* ONLY the row with the text field becomes the rounded bar (not the pills row) */
+.st-key-inputbar [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) {
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow);
+    border-radius: 16px; padding: .28rem .65rem; align-items: center; gap: .25rem; flex-wrap: nowrap; overflow: visible;}
+/* text column grows; mic/send columns shrink to their circles (prevents overflow) */
+.st-key-inputbar [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) > [data-testid="stColumn"] {
+    flex: 0 0 auto !important; width: auto !important; min-width: 0 !important;}
+.st-key-inputbar [data-testid="stHorizontalBlock"]:has([data-testid="stTextInput"]) > [data-testid="stColumn"]:first-child {
+    flex: 1 1 auto !important;}
+/* hide Streamlit's stray element toolbar (the briefcase badge) */
+[data-testid="stElementToolbar"], [data-testid="stElementToolbarButtonContainer"],
+[data-testid="stElementToolbarButton"] {display: none !important; visibility: hidden !important;}
+/* text field: fully borderless inside the bar */
+.st-key-inputbar [data-testid="stTextInput"] * {border: none !important; box-shadow: none !important; background: transparent !important;}
+.st-key-inputbar [data-testid="stTextInput"] input {font-size: 1rem; color: var(--ink);}
+.st-key-inputbar [data-testid="stTextInput"] input::placeholder {color: var(--muted); opacity: 1;}
+/* send button -> green circle with a white arrow icon */
+.st-key-inputbar [data-testid="stButton"] button {background-color: var(--green) !important;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMi42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xMiAyMFY1Ii8+PHBhdGggZD0iTTUgMTJsNy03IDcgNyIvPjwvc3ZnPg==") !important;
+    background-repeat: no-repeat !important; background-position: center !important; background-size: 1rem !important;
+    border: none !important; border-radius: 50% !important; width: 2.1rem !important; height: 2.1rem !important;
+    min-height: 0 !important; padding: 0 !important; margin: 0 auto !important;}
+.st-key-inputbar [data-testid="stButton"] button:hover {background: var(--green-dark) !important;}
+/* kill the welcome-card icon ::after that bleeds onto this button (it's the 3rd column) */
+.st-key-inputbar [data-testid="stButton"] button::after {display: none !important; content: none !important; background: none !important;}
+.st-key-inputbar [data-testid="stButton"] button p,
+.st-key-inputbar [data-testid="stButton"] button [data-testid="stIconMaterial"] {display: none !important;}
+/* disclaimer under the bar (the old chat-input one is gone) */
+.st-key-inputbar::after {content: var(--disclaimer); display: block; text-align: center;
+    font-size: .76rem; color: var(--muted); padding: .6rem 0 .2rem;}
+
+/* language pills (centered row) */
 [data-testid="stPills"] [role="radiogroup"], [data-testid="stPills"] > div {
-    display: inline-flex !important; gap: .2rem; flex-wrap: nowrap; justify-content: center; width: auto !important;
+    display: flex !important; width: fit-content !important; margin: 0 auto !important;
+    gap: .2rem; flex-wrap: wrap; justify-content: center;
     background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow);
     border-radius: 999px; padding: .24rem;}
 [data-testid="stPills"] button {border: none !important; border-radius: 999px !important; background: transparent !important;
     color: var(--muted) !important; font-weight: 600 !important; font-size: .8rem !important; padding: .28rem .8rem !important; min-height: 0 !important;}
 [data-testid="stPills"] button:hover {background: var(--surface-hover) !important; color: var(--ink) !important;}
-[data-testid="stPills"] button[aria-checked="true"], [data-testid="stPills"] button[kind="pillsActive"],
-[data-testid="stPills"] button[aria-pressed="true"], [data-testid="stPills"] button[data-testid="stBaseButton-pillsActive"] {
-    background: var(--green) !important; color: #fff !important;}
 [data-testid="stPills"] button p {color: inherit !important; font-size: inherit !important;}
 
-/* ---------- voice recorder -> collapsed to a round mic icon, up near the input's right (expands on click) ---------- */
-.st-key-micdock {position: fixed; bottom: 6.35rem; z-index: 2147483001;
-    left: 50%; transform: translateX(min(24.5rem, 42vw));}
-/* make the CONTAINER a fixed green circle so internal button sizing can't make it oval */
-[data-testid="stAudioInput"] {width: 2.5rem !important; height: 2.5rem !important; min-width: 2.5rem !important;
-    max-width: 2.5rem !important; border-radius: 50% !important; background: var(--green) !important;
+/* voice recorder -> round green mic icon (container is the circle, so it can't go oval) */
+[data-testid="stAudioInput"] {width: 2.1rem !important; height: 2.1rem !important; min-width: 2.1rem !important;
+    max-width: 2.1rem !important; border-radius: 50% !important; background: var(--green) !important;
     border: none !important; box-shadow: none !important; padding: 0 !important; overflow: hidden !important;
-    display: flex !important; align-items: center !important; justify-content: center !important;}
+    margin: 0 auto !important; display: flex !important; align-items: center !important; justify-content: center !important;}
 [data-testid="stAudioInput"]:hover {background: var(--green-dark) !important;}
 [data-testid="stAudioInput"] > div, [data-testid="stAudioInput"] section {width: 100% !important; height: 100% !important;
     min-width: 0 !important; gap: 0 !important; border: none !important; background: transparent !important;
     display: flex !important; align-items: center !important; justify-content: center !important;}
-[data-testid="stAudioInputWaveSurfer"], [data-testid="stAudioInputWaveformTimeCode"] {display: none !important;}
-.st-key-micdock label, .st-key-micdock [data-testid="stWidgetLabel"] {display: none !important;}
+[data-testid="stAudioInputWaveSurfer"], [data-testid="stAudioInputWaveformTimeCode"], [data-testid="stWidgetLabel"] {display: none !important;}
 [data-testid="stAudioInputActionButton"] {background: transparent !important; border: none !important; box-shadow: none !important;
-    width: 2.5rem !important; height: 2.5rem !important; min-width: 0 !important; padding: 0 !important;
+    width: 2.6rem !important; height: 2.6rem !important; min-width: 0 !important; padding: 0 !important;
     display: flex !important; align-items: center !important; justify-content: center !important;}
-[data-testid="stAudioInputActionButton"]:hover {background: var(--green-dark) !important;}
 [data-testid="stAudioInputActionButton"] svg {fill: #fff !important; color: #fff !important;}
 
 @media (max-width: 640px) {
     .w-hi {font-size: 2rem;}
     .w-sub {font-size: 1.05rem;}
     .stButton button {min-height: 6.4rem;}
-    .st-key-langbar {bottom: 6rem;}
-    .st-key-micdock {left: auto; right: .7rem; transform: none;}
 }
