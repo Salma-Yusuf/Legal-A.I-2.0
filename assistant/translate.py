@@ -36,6 +36,28 @@ def _chat(prompt: str, temperature: float = 0.2) -> str:
         raise NatlasUnavailable(f"N-ATLaS request failed: {exc}") from exc
 
 
+SUPPORTED_LANGUAGES = ("english", "hausa", "yoruba", "igbo")
+
+
+def detect_language(text: str) -> str:
+    """Identify the language of `text`. Returns one of SUPPORTED_LANGUAGES
+    (falls back to 'english' if N-ATLaS is unreachable or unsure)."""
+    if not text or not text.strip():
+        return "english"
+    prompt = (
+        "Identify the language of the text below. Reply with exactly one word — one of: "
+        "english, hausa, yoruba, igbo.\n\nText: " + text.strip()
+    )
+    try:
+        out = _chat(prompt, temperature=0.0).strip().lower()
+    except NatlasUnavailable:
+        return "english"
+    for lang in SUPPORTED_LANGUAGES:
+        if lang in out:
+            return lang
+    return "english"
+
+
 def translate_to_english(text: str, source_language: str) -> str:
     """Translate a question from a Nigerian language into English for the RAG pipeline."""
     if source_language.strip().lower() == "english":

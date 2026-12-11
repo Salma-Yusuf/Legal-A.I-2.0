@@ -43,3 +43,27 @@ def transcribe(audio_bytes: bytes, language: str, filename: str = "speech.wav") 
         return (payload.get("text") or payload.get("transcript") or "").strip()
     except (requests.RequestException, ValueError, KeyError) as exc:
         raise AsrUnavailable(f"ASR request failed: {exc}") from exc
+
+
+def transcribe_auto(audio_bytes: bytes, filename: str = "speech.wav"):
+    """Auto-detect: transcribe with every language's ASR model, then return the
+    strongest result as (transcript, language). 'Strongest' = the model whose output
+    N-ATLaS confirms is in that model's own language (tie-break: longest transcript).
+    Slower than a fixed language because each model runs in turn."""
+    from assistant import translate
+
+    best = None  # (matched: bool, length: int, text, lang)
+    for lang in ASR_MODELS:
+        try:
+            text = transcribe(audio_bytes, lang, filename)
+        except AsrUnavailable:
+            continue
+        if not text:
+            continue
+        matched = translate.detect_language(text) == lang
+        candidate = (matched, len(text), text, lang)
+        if best is None or candidate[:2] > best[:2]:
+            best = candidate
+    if best is None:
+        raise AsrUnavailable("could not transcribe the audio in any supported language")
+    return best[2], best[3]

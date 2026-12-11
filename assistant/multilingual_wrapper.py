@@ -15,11 +15,18 @@ from assistant.pipeline import ask
 def ask_in_language(question, language="english", history=None, filters=None):
     lang = (language or "english").strip().lower()
 
-    # English, or multilingual turned off -> the normal pipeline, unchanged.
-    if not config.MULTILINGUAL_ENABLED or lang == "english":
+    if not config.MULTILINGUAL_ENABLED:
         return ask(question, history=history, filters=filters)
 
     from assistant import translate
+
+    # Auto-detect: figure out the language from the question text itself.
+    if lang == "auto":
+        lang = translate.detect_language(question)
+
+    # English -> the normal pipeline, unchanged (no translation round-trips).
+    if lang == "english":
+        return ask(question, history=history, filters=filters)
 
     # 1. user's language -> English
     try:

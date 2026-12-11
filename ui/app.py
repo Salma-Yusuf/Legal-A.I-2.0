@@ -200,8 +200,15 @@ with st.sidebar:
                 st.session_state["last_audio"] = fingerprint   # don't re-transcribe the same clip
                 from assistant import asr
                 try:
-                    with st.spinner("Transcribing your speech..."):
-                        transcript = asr.transcribe(audio_bytes, language_code)
+                    if language_code == "auto":
+                        # Spoken-language auto-detect isn't reliable with per-language ASR
+                        # models (each emits its own language regardless of the audio).
+                        show_notice("Auto-detect works for typed questions. For voice, "
+                                    "please pick a specific language above.", "warn")
+                        transcript = None
+                    else:
+                        with st.spinner("Transcribing your speech..."):
+                            transcript = asr.transcribe(audio_bytes, language_code)
                     if transcript:
                         st.session_state["pending"] = transcript
                         st.rerun()
