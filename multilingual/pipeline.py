@@ -66,21 +66,21 @@ class MultilingualLegalPipeline:
 
 
         # STEP 2: TRANSLATING THE QUESTION INTO ENGLISH
-
+        glossary_matches = None
         if language_name == "english":
 
             english_question = question
 
         else:
 
-            english_question = translate_to_english(
+            english_question, glossary_matches = translate_to_english(
                 text=question,
                 source_language=language_name,
                 tokenizer=self.tokenizer,
                 model=self.model,
-                search_glossary=self.search_glossary
+                search_glossary=self.search_glossary,
+                return_glossary=True
             )
-
 
         # STEP 3: GENERATION OF THE LEGAL ANSWER
 
@@ -89,7 +89,8 @@ class MultilingualLegalPipeline:
             tokenizer=self.tokenizer,
             model=self.model,
             search_glossary=self.search_glossary,
-            legal_passages=legal_passages
+            legal_passages=legal_passages,
+            glossary_matches=glossary_matches
         )
 
         english_answer = english_result["answer"]

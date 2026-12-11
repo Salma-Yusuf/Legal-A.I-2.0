@@ -181,16 +181,19 @@ def build_glossary_search(glossary_entries):
 def format_glossary_context(
     question,
     search_glossary,
-    max_results=8
+    max_results=8,
+    entries=None
 ):
     """
-    Format directly matched or explicitly related glossary entries.
+    Format supplied glossary entries or retrieve them if not supplied.
     """
 
-    entries = search_glossary(
-        question,
-        max_results=max_results
-    )
+    # Search only when entries were not supplied.
+    if entries is None:
+        entries = search_glossary(
+            question,
+            max_results=max_results
+        )
 
     if not entries:
         return (

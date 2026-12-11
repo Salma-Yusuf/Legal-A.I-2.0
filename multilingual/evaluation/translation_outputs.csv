@@ -1,0 +1,46 @@
+id,language,direction,condition,source,translation
+1,Yoruba,English to Yoruba,Baseline,Every person has the right to personal liberty.,Gbogbo eniyan ni o ni ẹtọ si ominira ti ara ẹni.
+2,Yoruba,English to Yoruba,Baseline,Every person is equal before the law.,Gbogbo eniyan ni oju-ofurufu de ofin.
+3,Yoruba,English to Yoruba,Baseline,A person accused of a crime is presumed innocent until proven guilty.,Ẹni tí wọ́n fẹ̀sùn kàn án pé ó jẹ́ aláìlábò sí ìwà ọ̀daràn títí di àkókò tí wọ́n fi dá a lójú pé ó ṣeé ṣe.
+4,Yoruba,English to Yoruba,Baseline,No person shall be subjected to torture or inhuman treatment.,Ko si eniyan ti yoo fi agbara mu tabi tẹriba.
+5,Yoruba,English to Yoruba,Baseline,Every citizen has the right to freedom of expression.,Gbogbo ara ilu ni o ni ẹtọ si ominira ti ikosile ero.
+1,Igbo,English to Igbo,Baseline,Every person has the right to personal liberty.,Onye ọ bụla nwere ikike na nnwere onwe nkeonwe.
+2,Igbo,English to Igbo,Baseline,Every person is equal before the law.,Onye ọ bụla hà nhata n'ihu iwu.
+3,Igbo,English to Igbo,Baseline,A person accused of a crime is presumed innocent until proven guilty.,Onye eboro ebubo mpụ na-echekwa onwe ya ikpe ruo mgbe achọpụtara ya n'ikwu eziokwu.
+4,Igbo,English to Igbo,Baseline,No person shall be subjected to torture or inhuman treatment.,Ọ dịghị onye kwesịrị ka e jiri ya mee ihe n'ụzọ na-adịghị mma ma ọ bụ nyekwa ya ọgwụgwọ na-ezighị ezi.
+5,Igbo,English to Igbo,Baseline,Every citizen has the right to freedom of expression.,Onye obodo ọ bụla nwere ikike na nnwere onwe nke ikwu okwu.
+1,Hausa,English to Hausa,Baseline,Every person has the right to personal liberty.,Kowane mutum yana da hakkin samun 'yancin kai.
+2,Hausa,English to Hausa,Baseline,Every person is equal before the law.,Kowa yana daidai ne a gaban doka.
+3,Hausa,English to Hausa,Baseline,A person accused of a crime is presumed innocent until proven guilty.,Wani da ake zargi da laifi yana daukar matsayin rashin laifi har sai an tabbatar da shi.
+4,Hausa,English to Hausa,Baseline,No person shall be subjected to torture or inhuman treatment.,Babu wanda za a iya azabtar da shi ko kuma a yi masa tsangwama ta hanyar da ba ta dace ba.
+5,Hausa,English to Hausa,Baseline,Every citizen has the right to freedom of expression.,Kowane dan kasa yana da hakkin yin magana cikin 'yanci.
+1,Yoruba,English to Yoruba,Glossary-assisted,Every person has the right to personal liberty.,Gbogbo eniyan ni o ni ẹtọ si ominira ti ara ẹni.
+2,Yoruba,English to Yoruba,Glossary-assisted,Every person is equal before the law.,Gbogbo eniyan ni oju-ofurufu dogba niwaju ofin.
+3,Yoruba,English to Yoruba,Glossary-assisted,A person accused of a crime is presumed innocent until proven guilty.,Ẹni tí wọ́n fẹ̀sùn kàn án jẹ́ aláìlábòsí títí di ìgbà tí a fi hàn pé ó jẹ́ ẹ̀bi.
+4,Yoruba,English to Yoruba,Glossary-assisted,No person shall be subjected to torture or inhuman treatment.,Ko si eniyan ti yoo fi agbara mu tabi tẹriba.
+5,Yoruba,English to Yoruba,Glossary-assisted,Every citizen has the right to freedom of expression.,Gbogbo aráàlú ní òmíràn láti sọ̀rọ̀ ní àfẹ́sọ́nà.
+1,Igbo,English to Igbo,Glossary-assisted,Every person has the right to personal liberty.,Onye ọ bụla nwere ikike na nnwere onwe nkeonwe.
+2,Igbo,English to Igbo,Glossary-assisted,Every person is equal before the law.,Onye ọ bụla hà nhata n'ihu iwu.
+3,Igbo,English to Igbo,Glossary-assisted,A person accused of a crime is presumed innocent until proven guilty.,Onye eboro ebubo mpụ na-enwe echiche nke ikpe ruo mgbe a gosipụtara ya ikpe.
+4,Igbo,English to Igbo,Glossary-assisted,No person shall be subjected to torture or inhuman treatment.,Ọ dịghị onye kwesịrị ka e jiri ya mee ihe n'ụzọ na-adịghị mma ma ọ bụ nyekwa ya ọgwụgwọ na-ezighị ezi.
+5,Igbo,English to Igbo,Glossary-assisted,Every citizen has the right to freedom of expression.,Onye obodo ọ bụla nwere ikike inwe nnwere onwe nke ikwu okwu.
+1,Hausa,English to Hausa,Glossary-assisted,Every person has the right to personal liberty.,Kowane mutum yana da hakkin samun 'yancin kai.
+2,Hausa,English to Hausa,Glossary-assisted,Every person is equal before the law.,Kowane mutum yana daidai ne a gaban doka.
+3,Hausa,English to Hausa,Glossary-assisted,A person accused of a crime is presumed innocent until proven guilty.,Wani da ake zargi da laifi ana daukarsa a matsayin wanda ba shi da laifi har sai an tabbatar da cewa yana da laifi.
+4,Hausa,English to Hausa,Glossary-assisted,No person shall be subjected to torture or inhuman treatment.,Babu wanda za a iya azabtar da shi ko kuma a yi masa tsangwama ta hanyar da ba ta dace ba.
+5,Hausa,English to Hausa,Glossary-assisted,Every citizen has the right to freedom of expression.,Kowane dan kasa yana da hakkin yin magana cikin 'yanci.
+1,Yoruba,Yoruba to English,Baseline,Gbogbo eniyan ni o ni ẹtọ si ominira ti ara ẹni.,"Everyone has the right to freedom of thought, conscience and religion; this right includes freedom to change one’s religion or belief."
+2,Yoruba,Yoruba to English,Baseline,Gbogbo ènìyàn jẹ́ dọ́gba níwájú òfin.,Everyone is equal before the law.
+3,Yoruba,Yoruba to English,Baseline,Ẹni tí wọ́n fẹ̀sùn kàn án pé ó jẹ̀bi ẹ̀ṣẹ̀ ni a kà sí aláìṣẹ̀ títí tí a ó fi ẹ̀rí hàn pé ó jẹ̀bi.,The accused is considered innocent until evidence shows guilt.
+4,Yoruba,Yoruba to English,Baseline,Kò sí ẹni tí a gbọdọ̀ fi sí ìdálóró tàbí ìtọ́jú tí kò bójú mu.,No person shall be sent to prison or detention which is regarded as being more severe than is necessary for the purpose.
+5,Yoruba,Yoruba to English,Baseline,Gbogbo ọmọ orílẹ̀-èdè ní ẹ̀tọ́ sí òmìnira ọ̀rọ̀ sísọ.,Every citizen has the right to freedom of expression.
+1,Igbo,Igbo to English,Baseline,Onye ọ bụla nwere ikike na nnwere onwe nkeonwe.,"Ebe ọ bụ na iwu kwadoro, onweghị mmadụ enwewo ike ma ọ bụ ikike ịchịkwa ndụ onye ọzọ ma ọ bụ imebi nnwere onwe ya."
+2,Igbo,Igbo to English,Baseline,Onye ọ bụla hà nhata n'ihu iwu.,"Nke a pụtara ""Ọ dịghị onye ga-eme ka e jide ya ma ọ bụ na-ejide ya n'ihi mmechuihu nke onye ọzọ, kama n'ihi omume ma ọ bụ omume nke onwe ya."""
+3,Igbo,Igbo to English,Baseline,A na-ewere onye eboro ebubo mpụ dị ka onye aka ya dị ọcha ruo mgbe e gosipụtara na ikpe mara ya.,A na-ewere onye eboro ebubo mpụ dị ka onye aka ya dị ọcha ruo mgbe e gosipụtara na ikpe mara ya.
+4,Igbo,Igbo to English,Baseline,Ọ dịghị onye a ga-ata ahụhụ ma ọ bụ mesoo ya n'ụzọ obi ọjọọ.,"No one shall be subject to torture or cruel, inhuman or degrading treatment."
+5,Igbo,Igbo to English,Baseline,Nwa amaala ọ bụla nwere ikike ikwu echiche ya n'efu.,Any citizen has the right to express their opinion freely.
+1,Hausa,Hausa to English,Baseline,Kowane mutum yana da hakkin samun 'yancin kai.,Kowace mace da namiji suna da haƙƙin samun 'yanci.
+2,Hausa,Hausa to English,Baseline,Kowa yana daidai a gaban doka.,Everyone is equal before the law.
+3,Hausa,Hausa to English,Baseline,Ana ɗaukar wanda ake zargi da laifi a matsayin marar laifi har sai an tabbatar da laifinsa.,Wani mutum da ake tuhuma ana daukarsa ba shi da laifi har sai an tabbatar da cewa ya yi laifi.
+4,Hausa,Hausa to English,Baseline,Ba za a azabtar da kowa ko a yi masa mummunan zalunci ba.,"Babu wani hukunci na zahiri, ko kuma babu wani mugun gwaji;"
+5,Hausa,Hausa to English,Baseline,Kowane ɗan ƙasa yana da 'yancin faɗin albarkacin bakinsa.,Kowace kasa tana da hakkin gudanar da al'amuranta ta hanyar wanda take so.

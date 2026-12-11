@@ -68,13 +68,15 @@ Follow these rules:
 def prepare_legal_context(
     question,
     search_glossary,
-    legal_passages=None
+    legal_passages=None,
+    glossary_matches=None
 ):
 
     glossary_context, glossary_definitions = (
         format_glossary_context(
-            question,
-            search_glossary
+            question=question,
+            search_glossary=search_glossary,
+            entries=glossary_matches
         )
     )
 
@@ -97,7 +99,6 @@ def prepare_legal_context(
         "legal_passages": passages_context
     }
 
-
 # GENERATING THE LEGAL ANSWER
 
 def generate_legal_answer(
@@ -105,7 +106,8 @@ def generate_legal_answer(
     tokenizer,
     model,
     search_glossary,
-    legal_passages=None
+    legal_passages=None,
+    glossary_matches=None
 ):
 
     question_type = classify_legal_question(question)
@@ -113,7 +115,8 @@ def generate_legal_answer(
     context = prepare_legal_context(
         question=question,
         search_glossary=search_glossary,
-        legal_passages=legal_passages
+        legal_passages=legal_passages,
+        glossary_matches=glossary_matches
     )
 
     messages = [
