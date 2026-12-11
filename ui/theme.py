@@ -38,32 +38,36 @@ MARK_URI = "data:image/svg+xml;utf8," + quote(MARK_SVG, safe="")
 # 2. COLOURS: change a colour here and it changes on every page.
 #    Each line is  --name:#colour;  and the CSS files use it as var(--name).
 VARS = """
-    --bg:linear-gradient(135deg,#E3F5EB 0%,#A8DDBF 55%,#6CC59A 100%);   /* page background: green gradient */
+    --bg:linear-gradient(180deg,#FBFDFC 0%,#F1F5F3 100%);  /* page background: calm near-white */
     --side:#FFFFFF;          /* sidebar background (white) */
-    --surface:rgba(255,255,255,.92); /* soft boxes: message bubbles, cards, input bar */
-    --surface-hover:#E0F0E7; /* a surface when the mouse is over it */
-    --active:#CDE9D8;        /* highlighted item (current chat or page) */
+    --surface:#FFFFFF;       /* solid boxes: message bubbles, cards, input bar */
+    --surface-hover:#F1F5F3; /* a surface when the mouse is over it */
+    --active:#E7F0EB;        /* highlighted item (current chat or page) */
     --active-ink:#0B3D24;    /* text on a highlighted item */
-    --ink:#1A1F1C;           /* main text */
-    --muted:#3F4A44;         /* quieter text */
-    --line:#DDE7E1;          /* thin borders */
+    --ink:#131815;           /* main text (near-black) */
+    --muted:#5B655E;         /* quieter text */
+    --line:#E4EAE6;          /* thin borders */
     --card:#FFFFFF; --field:#FFFFFF; --pop:#FFFFFF;   /* white boxes, input fields, dropdown menus */
     --focus-bg:#FFFFFF;      /* chat box while typing */
-    --topic-bg:#E6F4EC;      /* the topics caption in the sidebar */
-    --circle:#FFFFFF;        /* small round icon on a suggestion card */
-    --link:#008751;          /* links (Nigerian flag green) */
-    --green:#008751; --green-dark:#006B3F;            /* main button colour and its hover colour */
-    --urgent-bg:#FCE8E6; --urgent-ink:#5F1812; --urgent-strong:#B3261E;   /* red "need help now" box */
-    --info-bg:#E6F4EC; --info-ink:#0B3D24;             /* green notice */
-    --warn-bg:#FEF7E0; --warn-ink:#4A3500;             /* amber notice */
-    --shadow:rgba(0,135,81,.16);                       /* glow around the chat box */
+    --topic-bg:#F3F7F5;      /* the topics caption in the sidebar */
+    --circle:#EEF3F0;        /* small round icon on a suggestion card */
+    --link:#00794A;          /* links */
+    --green:#008751; --green-dark:#006B3F;            /* accent (Nigerian flag green) and its hover */
+    --urgent-bg:#FCECEA; --urgent-ink:#5F1812; --urgent-strong:#B3261E;   /* red "need help now" box */
+    --info-bg:#EAF4EE; --info-ink:#0B3D24;             /* green notice */
+    --warn-bg:#FBF3DF; --warn-ink:#4A3500;             /* amber notice */
+    --shadow:rgba(16,24,20,.10);                       /* focus glow around the chat box */
+    --card-shadow:0 1px 2px rgba(16,24,20,.04), 0 4px 18px rgba(16,24,20,.05);  /* soft card depth */
     color-scheme: light;
 """
 
 
 # 3. LOADING THE CSS
-FONT_IMPORT = "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');"
+FONT_IMPORT = ("@import url('https://fonts.googleapis.com/css2?"
+               "family=Plus+Jakarta+Sans:wght@400;500;600;700;800"
+               "&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');")
 FONT_STACK = "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif"
+FONT_SERIF = "'Source Serif 4', Georgia, 'Times New Roman', serif"   # authoritative display face
 
 
 def inject(extra_css: str = "") -> None:
@@ -73,7 +77,7 @@ def inject(extra_css: str = "") -> None:
     """
     base_css = (STYLES_DIR / "base.css").read_text(encoding="utf-8")
     # The font import must be the very first thing in the style block, then the colour list.
-    head_css = f"{FONT_IMPORT}\n:root {{{VARS}\n    --font: {FONT_STACK};}}\n"
+    head_css = f"{FONT_IMPORT}\n:root {{{VARS}\n    --font: {FONT_STACK};\n    --font-serif: {FONT_SERIF};}}\n"
     st.markdown(f"<style>{head_css}{base_css}\n{extra_css}</style>", unsafe_allow_html=True)
 
 

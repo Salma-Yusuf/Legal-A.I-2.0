@@ -34,7 +34,7 @@ section[data-testid="stSidebar"], section[data-testid="stSidebar"] > div {backgr
 .brand {display: flex; align-items: center; gap: .65rem; margin: .2rem 0 1.1rem;}
 .brand .mark {width: 2.2rem; height: 2.2rem; flex: none; display: block;}
 .brand .mark svg {width: 100%; height: 100%; display: block;}
-.wordmark {font-weight: 800; font-size: 1.15rem; letter-spacing: -.02em; color: var(--ink);}
+.wordmark {font-family: var(--font-serif); font-weight: 700; font-size: 1.22rem; letter-spacing: -.01em; color: var(--ink);}
 .side-title {font-weight: 600; font-size: .8rem; color: var(--muted); margin: 1.2rem .4rem .35rem;}
 .hist-active {background: var(--active); color: var(--active-ink); border-radius: 999px; padding: .55rem .95rem;
               font-size: .9rem; font-weight: 600; margin: .1rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
@@ -88,7 +88,7 @@ section[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"]:hover {back
 [data-testid="stFileUploaderDeleteBtn"] button {background: transparent !important;}
 
 /* ---------- expander, notices, metrics, charts ---------- */
-[data-testid="stExpander"] {border: 1px solid var(--line); border-radius: 14px; background: var(--card); margin-bottom: .45rem;}
+[data-testid="stExpander"] {border: 1px solid var(--line); border-radius: 14px; background: var(--card); margin-bottom: .45rem; box-shadow: var(--card-shadow);}
 [data-testid="stExpander"] details, [data-testid="stExpander"] summary {background: transparent !important;}
 [data-testid="stExpander"] summary {font-size: .9rem; font-weight: 500;}
 [data-testid="stExpander"] summary:hover p {color: var(--link);}

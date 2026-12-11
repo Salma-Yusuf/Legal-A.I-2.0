@@ -16,9 +16,10 @@
 .stButton button {
     position: relative; display: flex; align-items: flex-start; justify-content: flex-start;
     height: auto; min-height: 8.6rem; padding: 1rem 1rem 3.4rem; text-align: left; line-height: 1.4;
-    background: var(--surface); border: none; border-radius: 16px; color: var(--ink); font-weight: 500;
-    transition: background .15s;}
-.stButton button:hover {background: var(--surface-hover); color: var(--ink);}
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px; color: var(--ink); font-weight: 500;
+    box-shadow: var(--card-shadow); transition: transform .15s, box-shadow .15s, border-color .15s;}
+.stButton button:hover {background: var(--surface); color: var(--ink); border-color: var(--green);
+    transform: translateY(-2px); box-shadow: 0 6px 22px rgba(16,24,20,.09);}
 .stButton button p {text-align: left; font-size: .9rem; line-height: 1.45;}
 .stButton button::after {content: ""; position: absolute; right: .8rem; bottom: .8rem; width: 2.5rem; height: 2.5rem;
     border-radius: 50%; background: var(--circle) center / 1.3rem no-repeat;}
@@ -37,16 +38,13 @@ section[data-testid="stSidebar"] .stButton button[kind="primary"] p,
 section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-primary"] p {color: #fff; text-align: center;}
 
 /* ---------- welcome ---------- */
-.welcome {text-align: center; padding: 7vh 0 2.4rem;}
-.w-mark {width: 3.4rem; height: 3.4rem; margin: 0 auto 1.2rem;}
+.welcome {text-align: center; padding: 8vh 0 2.4rem;}
+.w-mark {width: 3.1rem; height: 3.1rem; margin: 0 auto 1.4rem;}
 .w-mark svg {width: 100%; height: 100%; display: block;}
-.w-hi {font-size: 2.7rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.15; width: fit-content; margin: 0 auto;
-      color: var(--green-dark);   /* fallback if gradient text is unsupported */
-      background: linear-gradient(90deg, #2FD08A 0%, #00A86B 35%, #006B3F 70%, #003D22 100%);
-      -webkit-background-clip: text; background-clip: text;
-      -webkit-text-fill-color: transparent;}
-.w-sub {font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; color: var(--muted); margin-top: .5rem;}
-.w-note {text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1.2rem;}
+.w-hi {font-family: var(--font-serif); font-size: 2.6rem; font-weight: 700; letter-spacing: -.01em;
+      line-height: 1.15; width: fit-content; margin: 0 auto; color: var(--ink);}
+.w-sub {font-size: 1.12rem; font-weight: 500; letter-spacing: -.01em; color: var(--muted); margin-top: .7rem;}
+.w-note {text-align: center; font-size: .82rem; color: var(--muted); margin-top: 1.4rem;}
 
 /* ---------- chat ---------- */
 [data-testid="stChatMessageAvatarUser"] {display: none;}
@@ -58,7 +56,8 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 [data-testid="stChatMessageAvatarAssistant"] > * {visibility: hidden;}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {flex-direction: row-reverse;}
 [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageContent"] {
-    background: var(--surface); border-radius: 20px; padding: .7rem 1.15rem; width: fit-content; max-width: 80%; margin-left: auto;}
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow);
+    border-radius: 20px 20px 6px 20px; padding: .7rem 1.15rem; width: fit-content; max-width: 80%; margin-left: auto;}
 [data-testid="stChatMessageContent"] {font-size: 1rem; line-height: 1.75;}
 [data-testid="stChatMessageContent"] h1, [data-testid="stChatMessageContent"] h2, [data-testid="stChatMessageContent"] h3 {
     font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin: 1.1rem 0 .3rem; padding: 0;}
@@ -68,8 +67,8 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 
 /* ---------- input ---------- */
 [data-testid="stBottom"], [data-testid="stBottom"] > div {background: transparent !important;}
-[data-testid="stChatInput"] {border-radius: 28px; border: 1.5px solid transparent; background: var(--surface) !important;
-    box-shadow: none; transition: background .15s, box-shadow .15s;}
+[data-testid="stChatInput"] {border-radius: 16px; border: 1px solid var(--line); background: var(--surface) !important;
+    box-shadow: var(--card-shadow); transition: background .15s, box-shadow .15s, border-color .15s;}
 [data-testid="stChatInput"] div, [data-testid="stChatInput"] textarea {background: transparent !important; color: var(--ink);}
 [data-testid="stChatInput"] button svg {fill: var(--muted); color: var(--muted);}
 [data-testid="stChatInput"] textarea::placeholder {color: var(--muted); opacity: 1;}
@@ -93,8 +92,29 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 .callout.info {background: var(--info-bg); color: var(--info-ink);}
 .callout.warn {background: var(--warn-bg); color: var(--warn-ink);}
 
+/* ---------- language pills, docked just above the chat input ---------- */
+.st-key-langbar {position: fixed; left: 0; right: 0; bottom: 5.6rem; z-index: 90;
+    display: flex; justify-content: center; padding: 0 1rem; pointer-events: none;}
+.st-key-langbar [data-testid="stElementContainer"], .st-key-langbar [data-testid="stPills"] {pointer-events: auto; width: auto;}
+[data-testid="stPills"] [role="radiogroup"], [data-testid="stPills"] > div {
+    display: flex; gap: .3rem; flex-wrap: wrap; justify-content: center;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow);
+    border-radius: 999px; padding: .28rem;}
+[data-testid="stPills"] button {border: none !important; border-radius: 999px !important; background: transparent !important;
+    color: var(--muted) !important; font-weight: 600 !important; font-size: .82rem !important; padding: .32rem .85rem !important; min-height: 0 !important;}
+[data-testid="stPills"] button:hover {background: var(--surface-hover) !important; color: var(--ink) !important;}
+[data-testid="stPills"] button[aria-checked="true"], [data-testid="stPills"] button[kind="pillsActive"],
+[data-testid="stPills"] button[aria-pressed="true"] {background: var(--green) !important; color: #fff !important;}
+[data-testid="stPills"] button p {color: inherit !important;}
+
+/* ---------- voice recorder, docked beside the send button ---------- */
+.st-key-micdock {position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 95; width: auto;}
+.st-key-micdock [data-testid="stAudioInput"] {border: none; background: transparent;}
+.st-key-micdock label {display: none;}
+
 @media (max-width: 640px) {
     .w-hi {font-size: 2rem;}
-    .w-sub {font-size: 1.2rem;}
+    .w-sub {font-size: 1.05rem;}
     .stButton button {min-height: 6.4rem;}
+    .st-key-langbar {bottom: 5.2rem;}
 }
