@@ -93,7 +93,7 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 .callout.warn {background: var(--warn-bg); color: var(--warn-ink);}
 
 /* ---------- language pills, docked above the chat input (centered over the main area) ---------- */
-.st-key-langbar {position: fixed; left: calc(50% + 9.5rem); transform: translateX(-50%); bottom: 9.4rem;
+.st-key-langbar {position: fixed; left: calc(50% + 9.5rem); transform: translateX(-50%); bottom: 10.2rem;
     z-index: 2147483000; width: max-content; max-width: 90vw; pointer-events: none;}
 .st-key-langbar [data-testid="stVerticalBlock"], .st-key-langbar [data-testid="stElementContainer"],
 .st-key-langbar [data-testid="stPills"], .st-key-langbar [role="radiogroup"] {
@@ -113,13 +113,20 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 /* ---------- voice recorder -> collapsed to a round mic icon, up near the input's right (expands on click) ---------- */
 .st-key-micdock {position: fixed; bottom: 6.35rem; z-index: 2147483001;
     left: 50%; transform: translateX(min(24.5rem, 42vw));}
-[data-testid="stAudioInput"] {border: none !important; background: transparent !important; box-shadow: none !important;
-    padding: 0 !important; min-width: 0 !important; width: 2.7rem !important; max-width: 2.7rem !important; overflow: hidden !important;}
-[data-testid="stAudioInput"] > div, [data-testid="stAudioInput"] section {width: auto !important; min-width: 0 !important; gap: 0 !important; border: none !important; background: transparent !important;}
+/* make the CONTAINER a fixed green circle so internal button sizing can't make it oval */
+[data-testid="stAudioInput"] {width: 2.5rem !important; height: 2.5rem !important; min-width: 2.5rem !important;
+    max-width: 2.5rem !important; border-radius: 50% !important; background: var(--green) !important;
+    border: none !important; box-shadow: none !important; padding: 0 !important; overflow: hidden !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;}
+[data-testid="stAudioInput"]:hover {background: var(--green-dark) !important;}
+[data-testid="stAudioInput"] > div, [data-testid="stAudioInput"] section {width: 100% !important; height: 100% !important;
+    min-width: 0 !important; gap: 0 !important; border: none !important; background: transparent !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;}
 [data-testid="stAudioInputWaveSurfer"], [data-testid="stAudioInputWaveformTimeCode"] {display: none !important;}
 .st-key-micdock label, .st-key-micdock [data-testid="stWidgetLabel"] {display: none !important;}
-[data-testid="stAudioInputActionButton"] {background: var(--green) !important; border-radius: 50% !important;
-    width: 2.6rem !important; height: 2.6rem !important; min-width: 0 !important; padding: 0 !important;}
+[data-testid="stAudioInputActionButton"] {background: transparent !important; border: none !important; box-shadow: none !important;
+    width: 2.5rem !important; height: 2.5rem !important; min-width: 0 !important; padding: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;}
 [data-testid="stAudioInputActionButton"]:hover {background: var(--green-dark) !important;}
 [data-testid="stAudioInputActionButton"] svg {fill: #fff !important; color: #fff !important;}
 
