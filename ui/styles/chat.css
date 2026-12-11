@@ -93,28 +93,39 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 .callout.warn {background: var(--warn-bg); color: var(--warn-ink);}
 
 /* ---------- language pills, docked just above the chat input ---------- */
-.st-key-langbar {position: fixed; left: 0; right: 0; bottom: 5.6rem; z-index: 90;
-    display: flex; justify-content: center; padding: 0 1rem; pointer-events: none;}
-.st-key-langbar [data-testid="stElementContainer"], .st-key-langbar [data-testid="stPills"] {pointer-events: auto; width: auto;}
+.st-key-langbar {position: fixed; left: 50%; transform: translateX(-50%); bottom: 5.5rem;
+    z-index: 2147483000; width: max-content; max-width: 92vw; pointer-events: none;}
+.st-key-langbar [data-testid="stElementContainer"], .st-key-langbar [data-testid="stPills"],
+.st-key-langbar [role="radiogroup"] {pointer-events: auto; width: auto !important;}
 [data-testid="stPills"] [role="radiogroup"], [data-testid="stPills"] > div {
-    display: flex; gap: .3rem; flex-wrap: wrap; justify-content: center;
+    display: inline-flex !important; gap: .25rem; flex-wrap: nowrap; justify-content: center; width: auto !important;
     background: var(--surface); border: 1px solid var(--line); box-shadow: var(--card-shadow);
-    border-radius: 999px; padding: .28rem;}
+    border-radius: 999px; padding: .26rem;}
 [data-testid="stPills"] button {border: none !important; border-radius: 999px !important; background: transparent !important;
-    color: var(--muted) !important; font-weight: 600 !important; font-size: .82rem !important; padding: .32rem .85rem !important; min-height: 0 !important;}
+    color: var(--muted) !important; font-weight: 600 !important; font-size: .8rem !important; padding: .3rem .8rem !important; min-height: 0 !important;}
 [data-testid="stPills"] button:hover {background: var(--surface-hover) !important; color: var(--ink) !important;}
 [data-testid="stPills"] button[aria-checked="true"], [data-testid="stPills"] button[kind="pillsActive"],
-[data-testid="stPills"] button[aria-pressed="true"] {background: var(--green) !important; color: #fff !important;}
-[data-testid="stPills"] button p {color: inherit !important;}
+[data-testid="stPills"] button[aria-pressed="true"], [data-testid="stPills"] button[data-testid="stBaseButton-pillsActive"] {
+    background: var(--green) !important; color: #fff !important;}
+[data-testid="stPills"] button p {color: inherit !important; font-size: inherit !important;}
 
-/* ---------- voice recorder, docked beside the send button ---------- */
-.st-key-micdock {position: fixed; right: 1.4rem; bottom: 1.4rem; z-index: 95; width: auto;}
-.st-key-micdock [data-testid="stAudioInput"] {border: none; background: transparent;}
-.st-key-micdock label {display: none;}
+/* ---------- voice recorder -> just a round mic icon, beside the send button (WhatsApp/ChatGPT style) ---------- */
+.st-key-micdock {position: fixed; bottom: 1.45rem; z-index: 2147483000;
+    left: calc(50% + min(23.5rem, 40vw)); transform: translateX(-50%);}
+.st-key-micdock [data-testid="stAudioInput"] {border: none !important; background: transparent !important;
+    box-shadow: none !important; padding: 0 !important; min-width: 0 !important; width: auto !important;}
+.st-key-micdock [data-testid="stAudioInputWaveSurfer"],
+.st-key-micdock [data-testid="stAudioInputWaveformTimeCode"],
+.st-key-micdock label, .st-key-micdock [data-testid="stWidgetLabel"] {display: none !important;}
+.st-key-micdock [data-testid="stAudioInputActionButton"] {background: var(--green) !important;
+    border-radius: 50% !important; width: 2.6rem !important; height: 2.6rem !important; min-width: 0 !important; padding: 0 !important;}
+.st-key-micdock [data-testid="stAudioInputActionButton"]:hover {background: var(--green-dark) !important;}
+.st-key-micdock [data-testid="stAudioInputActionButton"] svg {fill: #fff !important; color: #fff !important;}
 
 @media (max-width: 640px) {
     .w-hi {font-size: 2rem;}
     .w-sub {font-size: 1.05rem;}
     .stButton button {min-height: 6.4rem;}
-    .st-key-langbar {bottom: 5.2rem;}
+    .st-key-langbar {bottom: 5.1rem;}
+    .st-key-micdock {left: auto; right: .7rem; transform: none;}
 }

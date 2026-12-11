@@ -63,9 +63,9 @@ TOPICS = {
 # Example questions shown as buttons on the start screen
 SAMPLE_QUESTIONS = [
     "What must police tell me when they arrest me?",
-    "My landlord in lagos wants to evict me. What are my rights?",
-    "Can my employer dismiss me without notice?",
-    "What are my rights as a borrower of a digital loan?",
+    "What are the grounds for divorce in Nigeria?",
+    "Explain section 35 of the Constitution",
+    "What does bail mean?",
 ]
 USE_MOCK = False
 

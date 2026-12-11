@@ -90,7 +90,9 @@ m1, m2, m3, m4 = st.columns(4)
 m1.metric("Questions", len(df))
 m2.metric("Answered from sources", f"{df['grounded'].mean():.0%}")
 m3.metric("Refused", int(df["refused"].fillna(False).sum()))
-m4.metric("Median response time", f"{df['latency_ms'].median() / 1000:.1f} s")
+_r = df["retrieval_ms"].fillna(0) if "retrieval_ms" in df.columns else pd.Series(0, index=df.index)
+_g = df["generation_ms"].fillna(0) if "generation_ms" in df.columns else pd.Series(0, index=df.index)
+m4.metric("Median response time", f"{(_r + _g).median() / 1000:.1f} s")
 
 left, right = st.columns(2)
 with left:
