@@ -188,6 +188,28 @@ with st.sidebar:
         _lang_label = st.selectbox("Language", list(config.LANGUAGES), index=0, label_visibility="collapsed")
         language_code = config.LANGUAGES[_lang_label]
 
+    # Voice input: record -> transcribe in the selected language -> ask (only when ASR is on).
+    if config.ASR_ENABLED and config.NATLAS_BASE_URL:
+        import hashlib
+        st.markdown("<div class='side-title' style='margin-top:1rem'>🎤 Ask by voice</div>", unsafe_allow_html=True)
+        audio = st.audio_input("Speak your question", key="mic", label_visibility="collapsed")
+        if audio is not None:
+            audio_bytes = audio.getvalue()
+            fingerprint = hashlib.md5(audio_bytes).hexdigest()
+            if fingerprint and fingerprint != st.session_state.get("last_audio"):
+                st.session_state["last_audio"] = fingerprint   # don't re-transcribe the same clip
+                from assistant import asr
+                try:
+                    with st.spinner("Transcribing your speech..."):
+                        transcript = asr.transcribe(audio_bytes, language_code)
+                    if transcript:
+                        st.session_state["pending"] = transcript
+                        st.rerun()
+                    else:
+                        show_notice("I couldn't make out any speech — please try again.", "warn")
+                except asr.AsrUnavailable as exc:
+                    show_notice(f"Voice transcription is unavailable right now ({exc}).", "warn")
+
     links_slot = st.container()            # links to the other pages go here (section 8)
 
 
@@ -222,28 +244,6 @@ def answer_question(question: str) -> None:
 
 # 7. MAIN AREA
 typed = st.chat_input("Ask anything about your legal situation")
-
-# Voice input: record -> transcribe in the selected language -> ask (only when ASR is on).
-if config.ASR_ENABLED and config.NATLAS_BASE_URL:
-    import hashlib
-    audio = st.audio_input("🎤 Or speak your question", key="mic")
-    if audio is not None:
-        audio_bytes = audio.getvalue()
-        fingerprint = hashlib.md5(audio_bytes).hexdigest()
-        if fingerprint and fingerprint != st.session_state.get("last_audio"):
-            st.session_state["last_audio"] = fingerprint   # don't re-transcribe the same clip
-            from assistant import asr
-            try:
-                with st.spinner("Transcribing your speech..."):
-                    transcript = asr.transcribe(audio_bytes, language_code)
-                if transcript:
-                    st.session_state["pending"] = transcript
-                    st.rerun()
-                else:
-                    show_notice("I couldn't make out any speech — please try again.", "warn")
-            except asr.AsrUnavailable as exc:
-                show_notice(f"Voice transcription is unavailable right now ({exc}).", "warn")
-
 # A suggestion card (or a voice transcript) stores its question in "pending"; pick it up here.
 question = st.session_state.pop("pending", None) or typed
 
