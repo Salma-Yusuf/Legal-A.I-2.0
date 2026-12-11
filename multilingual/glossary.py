@@ -10,11 +10,7 @@ GLOSSARY_PATH = PROJECT_DIR / "glossary_data.json"
 # Explicit relationships between phrases and glossary terms.
 # These are related legal concepts, not necessarily identical definitions.
 
-LEGAL_TERM_ALIASES = {
-    "personal liberty": ["fundamental right"],
-    "right to personal liberty": ["fundamental right"],
-}
-
+LEGAL_TERM_ALIASES = {}
 
 def _normalise_text(text):
     text = unicodedata.normalize(

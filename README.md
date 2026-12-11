@@ -1,247 +1,281 @@
-# Legal-AI 2.0 — Voice-First, Multilingual Nigerian Legal Assistant
+# Legal-AI 2.0
+## Voice-First, Multilingual Nigerian Legal Information Assistant
 
-> **Project status:** Research and development. The architecture described below is the target design; components must not be described as operational until implementation and test evidence is committed. The current legal corpus is a working, quality-controlled collection and is **not approved for production legal-answer retrieval**.
+Legal-AI 2.0 is a research and development project that aims to make Nigerian legal information more accessible. It is designed to let users ask legal-information questions by text or speech in **Yoruba, Hausa, Igbo, and Nigerian Pidgin**, and receive a clear response in the language they selected, with references to the legal materials used.
 
-Legal-AI 2.0 aims to make Nigerian legal information easier to access by allowing people to ask questions in **Yoruba, Hausa, Igbo, and Nigerian Pidgin**, using either speech or text, and receive a plain-language response in the same language with traceable references to the relevant legal source and statutory provision.
+The project focuses on legal-document preparation, multilingual natural language processing, speech processing, retrieval-augmented generation (RAG), citation verification, evaluation, and efficient deployment. It is a **data science / NLP / RAG project**; a frontend is not required for the current project scope.
 
-The project rebuilds and extends the English-focused LegalAidGPT baseline. It focuses on legal-data quality, multilingual language processing, grounded retrieval, citation verification, evaluation, and efficient deployment. This is a **data science / NLP / retrieval-augmented generation (RAG) project**; a frontend is not a project requirement at this stage.
+> **Project status:** Research and development. The workflow in this README describes the intended integrated system. A feature should only be described as operational after its implementation and test evidence have been committed. Language availability in a configuration file does not, by itself, prove that the language has been validated.
 
 ---
 
 ## 1. Project objectives
 
-1. Build a traceable, carefully categorised collection of Nigerian legal and supporting documents.
-2. Preserve document provenance, jurisdiction, instrument type, legal status, version, source URL, extraction status, and verification status.
-3. Support legal questions spoken or typed in Yoruba, Hausa, Igbo, and Nigerian Pidgin.
-4. Use NCAIR speech-recognition resources for speech transcription, subject to model access, licensing, and language-coverage verification.
-5. Use N-ATLAS for translation of supported-language questions into English for retrieval and for rendering grounded answers back into the user's language, subject to integration and evaluation.
-6. Retrieve relevant provisions from approved sources rather than relying on model memory.
-7. Verify that answers and statutory citations are supported by retrieved legal text; abstain or explain a coverage gap when support is insufficient.
-8. Add text-to-speech (TTS) so responses can be spoken in the same language, after suitable voices and language quality have been verified.
-9. Evaluate legal grounding, retrieval quality, citation correctness, translation quality, speech recognition, latency, memory use, and safe abstention.
-10. Optimise the system for practical CPU / edge deployment where feasible.
+1. Maintain a traceable collection of Nigerian legal and supporting documents.
+2. Preserve each document's source, jurisdiction, instrument type, legal status, version, extraction quality, and verification status.
+3. Support typed and spoken legal-information questions in the target Nigerian languages.
+4. Use NCAIR speech-recognition resources where access, licensing, language coverage, and quality have been confirmed.
+5. Use **N-ATLaS as the central language model** for supported-language translation and grounded answer generation.
+6. Retrieve relevant provisions from the approved legal corpus rather than relying on model memory.
+7. Check that answers and statutory references are supported by retrieved legal evidence.
+8. Return responses in the user's selected language and provide speech output when a suitable TTS voice has been integrated and tested.
+9. Evaluate ASR, translation, retrieval, legal grounding, citation correctness, TTS quality, latency, memory use, and safe abstention.
+10. Investigate practical CPU and edge deployment options where feasible.
 
-## 2. Intended users and use boundary
+## 2. Intended use and limitations
 
-The intended users are people who need accessible explanations of Nigerian legal information, including people who are more comfortable communicating in local Nigerian languages than in English.
+Legal-AI 2.0 is an **educational legal-information assistant**. It is not a lawyer, law firm, court, regulator, or substitute for professional legal advice.
 
-Legal-AI 2.0 is an information and research assistant, **not a lawyer, law firm, court, regulator, or substitute for professional legal advice**. It must not present uncertain interpretations as settled law, invent statutory sections, or conceal uncertainty. For urgent, high-risk, or fact-specific matters, the system should direct users to appropriate qualified legal assistance or official services.
+The system must:
+- Avoid inventing laws, cases, statutory sections, or legal citations.
+- Explain when the approved corpus does not contain enough evidence to answer.
+- Distinguish legislation from Bills, drafts, guidance, commentary, and other supporting materials.
+- Preserve source references and section, subsection, schedule, or page locators where available.
+- Escalate urgent, high-risk, or fact-specific matters to appropriate qualified legal assistance.
+- Minimise the collection and retention of sensitive user information.
+
+---
 
 ## 3. Target system workflow
 
 ```text
 User question
-   |
-   +--> Typed text --------------------------------------+
-   |                                                    |
-   +--> Spoken audio --> NCAIR ASR --> transcript + language identification
-                                                        |
-                                  N-ATLAS translation to English
-                                                        |
-                                      Input validation / safety checks
-                                                        |
-                                  Approved legal corpus and metadata filters
-                                                        |
-                                         Retrieval and reranking
-                                                        |
-                                      Grounded answer generation
-                                                        |
-                              Citation / provision support verification
-                                      |                 |
-                                  Supported          Unsupported
-                                      |                 |
-                         Translate answer back       Abstain, clarify,
-                            with N-ATLAS             or explain coverage gap
-                                      |
-                              Same-language response
-                                      |
-                           TTS in the response language
-                                      |
-                                     User
+    |
+    +--> Typed question ---------------------------------------+
+    |                                                          |
+    +--> Spoken question --> ASR --> transcript + language ID  |
+                                                               |
+                                      N-ATLaS translates to English
+                                                               |
+                                         Input validation / safety
+                                                               |
+                                      Approved legal-document corpus
+                                                               |
+                                            RAG retrieval / reranking
+                                                               |
+                                  N-ATLaS generates a grounded answer
+                                                               |
+                                      Citation and evidence checking
+                                           /               \
+                                      Supported         Unsupported
+                                          |                  |
+                                  Translate answer      Abstain, clarify,
+                                  with N-ATLaS          or explain the gap
+                                          |
+                                  Same-language response
+                                          |
+                                  TTS, when available
+                                          |
+                                         User
 ```
 
-This is the **target architecture**, not a claim that every component is already integrated. The implementation must record which model and version handled each stage and preserve the link between the user's original question, transcript, translated query, retrieved source passages, generated answer, citations, and translated response.
+This is the target architecture. It must not be represented as fully operational until the individual components have been integrated and tested.
 
-### Core design principles
+### Model responsibilities
 
-- **Source-first:** Legal answers must be grounded in approved source documents and identifiable provisions.
-- **Conservative corpus admission:** A file is not approved merely because it has been downloaded, extracted, or placed in a folder.
-- **Language preservation:** Keep the original user language and transcript alongside any English translation.
-- **Traceability:** Every retrieved chunk must retain document ID, source/version, jurisdiction, instrument type, section or page locator, and verification status.
-- **Abstention:** If evidence is missing, conflicting, out of date, or not sufficiently relevant, the system should say so rather than fabricate an answer.
-- **Measured claims:** Accuracy, speed, translation quality, and deployment improvements must be supported by reproducible test results.
-- **Privacy and safety:** Minimise sensitive user data, avoid unnecessary retention, and clearly communicate system limitations.
-
-## 4. Relationship to the original LegalAidGPT baseline
-
-The project uses the supplied `LegalAidGPT` repository as its baseline reference. The baseline README and evaluation artefacts describe an English-oriented application using:
-
-- Python 3.12
-- Streamlit
-- Ollama with `llama3.2:3b`
-- `nomic-embed-text` embeddings
-- ChromaDB vector storage
-- PyMuPDF for PDF text extraction
-
-The documented baseline workflow includes source registration, text extraction, chunking (approximately 1,500 characters), embeddings, ChromaDB indexing, safety/scope checks, curated or section lookup, retrieval, answer generation, and citation/grounding checks. The recorded configuration includes `TOP_K=4`, a similarity threshold of `0.62`, a 4,096-token context, a maximum of 350 new tokens, temperature `0`, and a 120-second timeout. These are **baseline-repository settings**, not guaranteed settings for the new system.
-
-The baseline evaluation report dated **10 November 2026** records 31 questions, with 22 passing (71%), and an average latency of 47 seconds for model-required questions. It also reports 92% correct source citation for questions naming an expected source, 86% correct decline/redirect behaviour, and 25% wrong refusals. These figures describe the original baseline evaluation only. They are not results for Legal-AI 2.0.
-
-## 5. Project workstreams and repository branches
-
-Work should be developed in focused branches and integrated through reviewed pull requests. The following branch names reflect the currently established workstreams; additional workstreams should be documented by the project team before branch creation.
-
-| Workstream | Suggested / established branch | Responsibility | Current evidence/status |
-|---|---|---|---|
-| Branch 1 — Legal data collection and database development | `feature/legal-data-collection` | Audit baseline documents; identify gaps; collect and register legal sources; extract and clean text; categorise documents; record provenance, legal status, schedules, corrections, and QA. | A consolidated working package exists. Important source-authenticity, extraction-reconciliation, and schedule-verification gates remain open. Not production-approved. |
-| Branch 2 — Language and translation pipeline | Create and document a dedicated feature branch | Evaluate language coverage and translation accuracy; prepare language test data; integrate N-ATLAS for query translation and answer rendering where supported. | Planned workstream; do not claim completed integration without code and test evidence. |
-| Branch 3 — Speech processing | Create and document a dedicated feature branch | Evaluate NCAIR ASR for Yoruba, Hausa, Igbo, and Nigerian Pidgin; prepare audio/transcript tests; integrate speech input and TTS output. | Planned workstream; model access, supported languages, licensing, and measured quality must be verified. |
-| Branch 4 — RAG and application integration | Create and document a dedicated feature branch | Integrate approved corpus, metadata-aware retrieval, grounded generation, citation checks, language pipeline, and safe abstention. | Target implementation; only approved legal sources may enter answer retrieval. |
-| Branch 5 — Model evaluation, optimisation and deployment | `feature/model-evaluation-optimization-deployment` | Document baseline, define evaluation protocol, test retrieval/citations/languages/speech/latency/memory, optimise, and prepare deployment guidance. | Initial research and evaluation package exists. New-system performance results are not yet established by that package. |
-
-The workstream numbering is a project coordination aid. Teams should keep the repository's actual branch names and ownership documented in pull requests and the project tracker.
-
-## 6. Branch 1 — Legal data collection and database development
-
-Branch 1 provides the legal-document foundation for the system. Its package includes source registers, cleaned text records, categorisation registers, correction records, schedule evidence, and handoff / release-gate documentation.
-
-### Main Branch 1 folder guide
-
-| Folder | Purpose |
+| Component | Intended responsibility |
 |---|---|
-| `01_Source_Registers/` | Baseline source register, extraction report, and clean-text reconciliation records. |
-| `02_Cleaned_Text/` | Text extracted from the baseline repository documents. These files retain recorded reconciliation and approval caveats. |
-| `03_Categorized_Dataset/` | Master legal-document register and additional-document collection registers. |
-| `04_QA_and_Handoff/` | Reconciliation status, closeout notes, manifests, and legal-document assembly / release-gate reports. |
-| `05_Correction_Assets/` | Document-specific OCR corrections, correction registers, extraction inventories, and QA records, including FCCPA materials. |
-| `06_Schedule_Verification/` | Schedule inventory and verification records. |
-| `07_Schedule_Transcriptions/` | Consolidated schedule text extracts and related evidence. Treat extracts according to their individual verification status. |
-| `07_RAG_and_Production_Gate/` | RAG admission and production-gate documentation. |
-| `06_NEW_SOURCE_BATCH_REVIEW/` | Review artefacts for the additional source batch. |
+| NCAIR ASR | Convert supported-language audio into text. |
+| N-ATLaS | Translate supported-language questions into English, generate answers grounded in retrieved legal passages, and translate answers back into the selected language. |
+| Embedding model | Convert legal passages and queries into vectors for semantic retrieval. The selected model and version must be documented. |
+| ChromaDB or the selected vector store | Store and retrieve indexed legal-document chunks and their metadata. |
+| RAG pipeline | Retrieve approved passages, apply metadata filters, and provide evidence to N-ATLaS. |
+| Citation/evidence verifier | Check whether cited sources and provisions are supported by the retrieved evidence. |
+| TTS provider | Convert the final response into speech for languages with a tested voice. |
 
-Folder numbering reflects the prepared Branch 1 upload package; do not infer approval from a folder's presence. Read the status and release-gate files before using any document in the RAG index.
+**Architecture rule:** N-ATLaS is the agreed central language model for the integrated system. Do not silently route the main grounded answer-generation task to a separate Ollama/LLaMA model. Any alternative model should be documented as an explicitly approved experiment, not as the default production path.
 
-### Current Branch 1 limitations and admission rules
+---
 
-The Branch 1 records explicitly preserve unresolved issues. Among them:
+## 4. Project branches and responsibilities
 
-- The original baseline source register contains 26 records, while the preserved extraction report and available clean text contain 25 records.
-- The available clean-text character counts differ from the earlier extraction report for all 25 available files; these differences require reconciliation against the exact source and extraction process.
-- The Legal Aid Act-labelled copy in the baseline material is labelled as a Bill and is not accepted as proof of the gazetted Act.
-- The VAPP Act 2015 text is identified as missing / scanned-only in the baseline records and remains excluded pending a readable authoritative source and OCR QA.
-- The FCCPC consumer regulations exposure draft is a draft, not an in-force regulation.
-- The tenant-rights starter pack is guidance material, not legislation.
-- Secondary commentary and international supporting material must not be represented as Nigerian primary legislation.
-- Some combined Act / Rules or Act / subsidiary-instrument materials require separation before ingestion.
-- Corpus-wide schedule image verification and authoritative source checks are not complete. Certain schedule candidates are quarantined or excluded, including Bill-labelled material.
-- Original authoritative PDFs and source URLs / provenance are missing for a number of baseline records.
+The project is divided into five workstreams. Each contributor should work in the branch assigned to their workstream and submit changes through a pull request.
 
-**RAG admission rule:** A document must not be marked approved for indexing until its source authenticity, legal status, jurisdiction, version, completeness, extraction quality, provenance, and relevant section/page locators have passed the documented checks. Unverified, draft, Bill-labelled, incomplete, or otherwise excluded material must remain out of production legal-answer retrieval.
-
-## 7. Branch 5 — Evaluation, optimisation and deployment
-
-Branch 5 records the original system review, known baseline limitations, proposed Legal-AI 2.0 approach, comparative analysis, evaluation metrics, question sets, experiment plan, and future-developer guidance.
-
-### Main Branch 5 folder guide
-
-| Folder | Purpose |
-|---|---|
-| `research/` | Previous-work review, limitations, Legal-AI 2.0 approach, comparison, future work, and references. |
-| `evaluation/` | Baseline results, evaluation questions, retrieval and citation test templates, latency/memory records, and evaluation reports. |
-| `experiments/` | Experiment plan and experiment log template. |
-| `documentation/` | Target architecture, testing guide, and future-developer guide. |
-
-The initial Branch 5 package defines an evaluation plan; it does not demonstrate that the proposed multilingual system has achieved a particular accuracy, latency, translation score, or deployment improvement. New-system results must be measured and reported separately from the original baseline.
-
-## 8. Evaluation framework
-
-Evaluation should be staged so failures can be traced to the relevant pipeline component.
-
-| Layer | What to evaluate | Example evidence to retain |
+| Workstream | Branch | Main responsibility |
 |---|---|---|
-| Corpus quality | Authenticity, legal status, jurisdiction, version, completeness, extraction quality, duplicate detection, section/page coverage. | Source register, source PDFs, checksums, OCR review logs, admission decisions. |
-| ASR | Word / character error, named entities, legal terms, code-switching, dialect and noise robustness, language identification. | Audio test set, reference transcripts, model/version, per-language metrics and error analysis. |
-| Translation | Meaning preservation, legal terminology, negation, dates, parties, section numbers, and answer readability. | Parallel test set, human review rubric, per-language scores, examples of critical errors. |
-| Retrieval | Recall@k, precision@k, MRR / nDCG where appropriate, correct jurisdiction and instrument selection, section-level retrieval. | Fixed query set, relevant passage labels, retrieved passage IDs, ranking outputs. |
-| Answer grounding | Factual support, completeness, uncertainty, correct abstention, no fabricated law. | Human-annotated answers, evidence links, error categories. |
-| Citation | Correct Act / instrument, section, subsection, schedule, and source version. | Citation audit sheet and source-to-answer trace. |
-| TTS | Pronunciation, intelligibility, language match, prosody, and legal names / terms. | Audio outputs, listener review, model/version and language-specific results. |
-| Performance | End-to-end latency and per-stage latency, peak memory, CPU load, model footprint, throughput. | Reproducible hardware/software configuration and benchmark logs. |
-| Safety | Out-of-scope handling, emergency / high-risk routing, privacy, prompt injection, and unsafe requests. | Red-team cases, refusal / escalation analysis, incident log. |
+| **Branch 1 — Legal Data Collection and Database Development** | `feature/legal-data-collection` | Prepare, organise, extract, clean, categorise, document, and quality-check the legal-document collection and its metadata. |
+| **Branch 2 — Language and Translation Pipeline** | `feature/multilingual` | Work on language validation, N-ATLaS loading, query translation, answer generation, answer translation, and multilingual quality testing. |
+| **Branch 3 — Speech Processing** | `speech-pipeline/abdulateef` | Work on audio processing, ASR integration and validation, language-specific speech tests, and TTS integration. |
+| **Branch 4 — RAG and Application Integration** | `feature/rag-integration` *(proposed branch; create it if it does not exist)* | Connect the approved legal corpus, embeddings, vector database, retrieval, N-ATLaS generation, citation verification, and the language/speech components. |
+| **Branch 5 — Model Evaluation, Optimisation and Deployment** | `feature/model-evaluation-optimization-deployment` | Define and run evaluations, measure quality and performance, optimise the integrated pipeline, and prepare deployment documentation. |
 
-Report results per language and per task. Include sample size, dataset split, model version, hardware, test date, metric definition, confidence interval where appropriate, and representative errors. Do not compare scores from different test sets as if they were directly comparable.
+### Branch 1 — Legal Data Collection and Database Development
 
-## 9. Data and document governance
+**Branch:** `feature/legal-data-collection`
 
-Each legal document should have, at minimum, the following metadata where available:
+Branch 1 provides the legal-document foundation for the project. Its work includes:
+- Reviewing the baseline legal-document collection.
+- Collecting and registering additional legal sources.
+- Extracting text from PDFs and other source files.
+- Cleaning and structuring extracted text.
+- Categorising documents by jurisdiction, instrument type, and subject.
+- Recording source URLs, provenance, dates, versions, and legal status.
+- Maintaining correction records, extraction inventories, schedule records, and quality-assurance evidence.
+- Preparing the dataset and handoff information for the RAG workstream.
 
-- Stable document ID and title
-- Jurisdiction and geographic applicability
-- Instrument family and document type (Act, regulation, rule, directive, judgment, bill, draft, guidance, commentary, treaty, etc.)
-- Enactment / issue date, commencement date, amendment status, and version
-- Issuing authority / court
-- Primary source URL and date accessed
-- Local source-file name and SHA-256 checksum
-- Extraction method and OCR status
-- Page, section, subsection, schedule, and paragraph locators
-- Completeness and quality-review status
-- Legal-status decision and rationale
-- RAG admission status and reviewer / review date
+**Handoff to Branch 4:** Provide the document register, cleaned text, metadata, source/provenance information, extraction and correction records, and the documented status of each document.
 
-Never silently overwrite a source PDF or a previous transcription. Preserve originals, log corrections, record who made the change and why, and regenerate checksums after authorised changes. Distinguish verbatim transcription from normalised text, OCR output, summaries, and secondary commentary.
+**Coordination note:** Branch 1's prepared work should be retained. Do not restart or duplicate its completed collection and extraction work. Branch 4 must respect the document-level verification and RAG-admission status supplied by Branch 1. A document must not enter legal-answer retrieval merely because it exists in the repository.
 
-## 10. Suggested repository layout
+### Branch 2 — Language and Translation Pipeline
 
-The exact layout may evolve as branches are integrated. A recommended top-level structure is:
+**Branch:** `feature/multilingual`
 
-```text
-Legal-AI-2.0/
-├── README.md
-├── LICENSE
-├── CITATION.cff
-├── .gitignore
-├── docs/
-│   ├── architecture/
-│   ├── data-governance/
-│   ├── evaluation/
-│   └── decisions/
-├── data/
-│   ├── README.md
-│   ├── source_registers/
-│   ├── metadata/
-│   └── samples/                 # small, approved, non-sensitive samples only
-├── src/
-│   ├── corpus/
-│   ├── asr/
-│   ├── translation/
-│   ├── retrieval/
-│   ├── generation/
-│   ├── citation_verification/
-│   └── tts/
-├── evaluation/
-│   ├── datasets/
-│   ├── metrics/
-│   ├── reports/
-│   └── experiments/
-├── tests/
-├── scripts/
-└── deployment/
-```
+Branch 2 is responsible for:
+- Loading and configuring N-ATLaS.
+- Validating supported language inputs.
+- Translating Yoruba, Hausa, Igbo, and Nigerian Pidgin text into English where the model's coverage has been verified.
+- Translating grounded English answers back into the selected language.
+- Preserving legal names, dates, negation, section numbers, citations, and other important legal details during translation.
+- Preparing parallel test examples and human-review records.
+- Connecting N-ATLaS answer generation to the legal passages supplied by Branch 4.
 
-This is a recommended target layout, not a claim that all these directories or modules already exist. Large source PDFs and model weights should not be committed casually. Use an approved storage mechanism, Git LFS where appropriate, or documented source links and checksums, while respecting copyright, licensing, privacy, and repository limits.
+**Required integration:** N-ATLaS must generate the English answer from the question and retrieved legal evidence. Translation alone is not the complete language pipeline.
 
-## 11. Development setup
+**Handoff to Branch 4:** Provide stable functions or documented interfaces for language validation, translation to English, grounded answer generation, and translation from English.
 
-The baseline repository documents Python 3.12. The integrated Legal-AI 2.0 implementation should pin and document its own tested Python and dependency versions rather than assuming all baseline dependencies remain suitable.
+### Branch 3 — Speech Processing
 
-A typical local setup for Python components is:
+**Branch:** `speech-pipeline/abdulateef`
+
+Branch 3 is responsible for:
+- Audio input handling and preprocessing.
+- Audio format and sample-rate validation.
+- NCAIR ASR integration, subject to confirmed API access and model support.
+- Testing Yoruba, Hausa, and Igbo speech recognition.
+- Investigating and validating a suitable Nigerian Pidgin ASR model.
+- Preparing audio recordings and verified reference transcripts.
+- Integrating a real TTS provider for supported languages.
+- Measuring speech recognition and speech synthesis quality.
+- Returning clear errors when a requested language or provider is unavailable.
+
+**Important current gaps to resolve:**
+- The current ASR model map contains entries for Yoruba, Hausa, Igbo, and English, but no configured Nigerian Pidgin model.
+- Listing `pcm` or Nigerian Pidgin in a supported-language configuration does not prove that Pidgin ASR works.
+- The current `app/tts.py` is a placeholder and returns `provider="not-configured"` with no generated audio.
+- A real TTS integration must return playable audio; a success label without audio is not acceptable.
+
+**Handoff to Branch 4:** Provide documented ASR and TTS interfaces, supported-language status, configuration requirements, and test evidence. Unsupported speech languages must fail clearly rather than silently use a placeholder.
+
+### Branch 4 — RAG and Application Integration
+
+**Branch:** `feature/rag-integration` *(proposed; create before development if it is not already present)*
+
+Branch 4 connects the outputs of the other workstreams into the complete legal question-answering pipeline.
+
+Responsibilities:
+- Receive the approved legal-document dataset and metadata from Branch 1.
+- Apply the document admission rules before indexing.
+- Chunk legal text while preserving document IDs and section/page locators.
+- Generate embeddings using the selected and documented embedding model.
+- Store and retrieve chunks using ChromaDB or the team's approved vector store.
+- Implement semantic retrieval and, where appropriate, keyword or hybrid retrieval.
+- Apply metadata filters for jurisdiction, instrument type, legal status, version, and admission status.
+- Send the user's translated question and retrieved legal passages to N-ATLaS.
+- Connect the Branch 2 language pipeline.
+- Connect Branch 3 speech input/output interfaces where available.
+- Verify citations and evidence support before returning an answer.
+- Abstain or explain a corpus coverage gap when evidence is insufficient.
+- Preserve traceability from original question to transcript, translation, retrieved chunks, answer, citations, and final response.
+
+**Handoff to Branch 5:** Provide a runnable integrated pipeline, setup/configuration instructions, fixed evaluation interface, representative test cases, logs, and stage-level timing information.
+
+### Branch 5 — Model Evaluation, Optimisation and Deployment
+
+**Branch:** `feature/model-evaluation-optimization-deployment`
+
+Branch 5 is responsible for measuring and improving the integrated system. It should not claim that an unimplemented component is working.
+
+Responsibilities:
+- Document the original baseline and keep its results separate from new-system results.
+- Define repeatable evaluation datasets, splits, metrics, and test procedures.
+- Evaluate ASR by language using Word Error Rate (WER) and error analysis.
+- Evaluate translation for meaning preservation and legal terminology.
+- Evaluate retrieval using Recall@k, Precision@k, MRR, or nDCG where suitable.
+- Evaluate answer grounding, completeness, citation correctness, and safe abstention.
+- Evaluate TTS intelligibility, pronunciation, and language match.
+- Measure end-to-end and per-stage latency, peak memory, CPU/GPU use, and model footprint.
+- Run regression, integration, and failure-handling tests.
+- Optimise the pipeline without weakening legal grounding or citation correctness.
+- Document reproducible setup and deployment instructions.
+
+**Architecture check:** The evaluation/integration code must use N-ATLaS for the agreed grounded answer-generation stage. Any remaining Ollama/LLaMA generation path must be removed from the default integrated route or explicitly documented as an approved comparison experiment.
+
+---
+
+## 5. Branch handoffs and integration order
+
+The workstreams depend on one another. The recommended handoff sequence is:
+
+1. **Branch 1 → Branch 4:** legal documents, cleaned text, metadata, provenance, and admission status.
+2. **Branch 2 → Branch 4:** N-ATLaS loading, language validation, translation, and grounded generation interfaces.
+3. **Branch 3 → Branch 4:** ASR/TTS interfaces, supported-language status, provider configuration, and speech test evidence.
+4. **Branch 4 → Branch 5:** integrated, runnable RAG pipeline with logs, citations, and evaluation hooks.
+5. **Branch 5 → Main:** evaluation report, optimisation results, deployment notes, and verified project status.
+
+Branches can be developed in parallel where interfaces are agreed. Integration should happen through reviewed pull requests, not by copying unrelated branch files into `main`.
+
+---
+
+## 6. Evaluation metrics and evidence
+
+The project should report results separately for each language and input mode. Include the test-set size, model/version, date, hardware, metric definition, and representative errors.
+
+| Area | Suggested evaluation | Evidence to retain |
+|---|---|---|
+| Legal corpus | Source authenticity, status, completeness, extraction quality, metadata correctness | Source register, provenance, checksums, QA records, admission decisions |
+| ASR | Word Error Rate (WER), language identification, legal-term recognition, noise robustness | Audio set, reference transcripts, model/version, per-language results |
+| Translation | Meaning preservation, legal terminology, negation, dates, citations, readability | Parallel examples, human review, per-language error analysis |
+| Retrieval | Recall@k, Precision@k, MRR, nDCG, correct source/section retrieval | Fixed queries, relevance labels, retrieved chunk IDs and rankings |
+| Answer grounding | Evidence support, completeness, uncertainty, abstention | Annotated answers, retrieved evidence, error categories |
+| Citation verification | Correct title, section, subsection, schedule, page, and version | Citation audit and source-to-answer trace |
+| TTS | Intelligibility, pronunciation, language match, legal-name pronunciation | Audio outputs, listener review, provider/model/version |
+| Performance | End-to-end and per-stage latency, peak memory, throughput | Reproducible benchmark logs and hardware/software details |
+| Safety | Unsupported questions, prompt injection, privacy, high-risk routing | Test cases, outcomes, incident/error log |
+
+Do not present baseline results as Legal-AI 2.0 results. Do not report a language as validated without language-specific test evidence.
+
+---
+
+## 7. Repository collaboration and pull-request rules
+
+1. Keep `main` as the shared integration branch.
+2. Do not do routine feature development directly on `main`.
+3. Before editing, switch to the branch assigned to the workstream.
+4. Pull or merge the latest relevant `main` changes into the working branch before submitting, resolving conflicts carefully.
+5. Keep commits focused and use descriptive commit messages.
+6. Do not commit API keys, access tokens, passwords, private audio, or sensitive user data.
+7. Do not commit large model weights or large source PDFs without team agreement. Use documented source links, checksums, or an approved storage method.
+8. Include tests or reproducible evidence for new functionality.
+9. Open a pull request from the feature branch into `main`.
+10. Describe what changed, how it was tested, known limitations, configuration changes, and any new dependencies.
+11. Request review from the relevant workstream lead.
+12. Merge only after the changes have been reviewed and the required checks pass.
+
+### Suggested pull-request checklist
+
+- [ ] Correct feature branch selected.
+- [ ] Scope and affected components described.
+- [ ] No secrets or private data committed.
+- [ ] Dependencies and environment variables documented.
+- [ ] Tests or reproducible evidence included.
+- [ ] Existing interfaces and other branches considered.
+- [ ] Known limitations stated honestly.
+- [ ] README or technical documentation updated where needed.
+- [ ] Reviewer approval obtained before merge.
+
+---
+
+## 8. Setup and configuration
+
+The integrated repository should maintain a tested Python version and pinned dependencies in a `requirements.txt`, `pyproject.toml`, or equivalent lock file.
+
+A typical local setup is:
 
 ```bash
-# Clone the repository
-git clone <YOUR_REPOSITORY_URL>
-cd Legal-AI-2.0
+git clone https://github.com/Salma-Yusuf/Legal-A.I-2.0.git
+cd Legal-A.I-2.0
 
-# Create and activate a virtual environment
 python -m venv .venv
 
 # Windows PowerShell
@@ -249,105 +283,89 @@ python -m venv .venv
 
 # macOS / Linux
 source .venv/bin/activate
+```
 
-# Install the dependencies after the project provides a pinned file
+Install dependencies only after the project has provided and maintained its dependency file:
+
+```bash
 pip install -r requirements.txt
 ```
 
-Do not run the final two steps until the repository contains a maintained `requirements.txt` or equivalent lock file. Model services such as Ollama, NCAIR ASR, and N-ATLAS may have separate installation, access, licence, hardware, or API requirements. Document these separately and never commit API keys or credentials.
+### Environment variables
 
-## 12. Configuration and secrets
+Use a local `.env` file for secrets and service configuration. Commit an `.env.example` containing placeholder values only.
 
-- Keep secrets in environment variables or an approved secrets manager.
-- Provide `.env.example` with placeholder variable names only.
-- Add `.env`, credentials, access tokens, private user audio, and private case information to `.gitignore`.
-- Record model identifiers, versions, language settings, and inference parameters in experiment logs.
-- Do not hard-code private keys or personal data in notebooks, source code, test fixtures, or commit messages.
+Depending on the selected integrations, configuration may include:
 
-## 13. Testing and quality assurance
+```dotenv
+# Hugging Face / N-ATLaS access
+HF_TOKEN=
 
-Before a pull request is merged:
+# NCAIR ASR service (if using an authenticated service)
+NCAIR_API_BASE_URL=
+NCAIR_API_KEY=
 
-1. Run formatting, linting, static checks, and unit tests relevant to the changed module.
-2. Run integration tests for the affected pipeline stages.
-3. Confirm that all legal answers used in tests can be traced to source passages and exact legal locators.
-4. Verify that draft, Bill-labelled, incomplete, or unapproved documents are excluded from the approved retrieval index.
-5. Test unsupported-language, low-confidence ASR, ambiguous query, missing-source, conflicting-source, and out-of-scope cases.
-6. Record per-language results and representative errors.
-7. Update documentation, data registers, model cards / configuration notes, and experiment logs.
-8. Do not mark a feature complete based only on successful code execution; attach test evidence.
+# RAG / vector store
+CHROMA_PERSIST_DIRECTORY=
 
-## 14. Git and contribution workflow
+# Optional separate Pidgin ASR service, only after validation
+PIDGIN_ASR_SERVICE_URL=
 
-Use feature branches rather than committing experimental work directly to `main`.
-
-```bash
-git checkout main
-git pull origin main
-git checkout -b feature/<short-workstream-name>
-
-# Make changes, test, and review
-git add <files>
-git commit -m "Describe the change clearly"
-git push -u origin feature/<short-workstream-name>
+# TTS service, only after a provider is selected and tested
+TTS_SERVICE_URL=
 ```
 
-Then open a pull request into `main`. A pull request should include:
-
-- Purpose and scope of the change
-- Related workstream / issue
-- Files and datasets added or changed
-- Tests run and their results
-- Data provenance and licence notes for new sources
-- Known limitations and unresolved questions
-- Screenshots or sample outputs only where useful and safe
-
-Do not upload a large ZIP archive as the repository's only representation of a workstream. Extract it and preserve its folder structure. GitHub's browser upload has per-file size restrictions; use an appropriate Git workflow or Git LFS for permitted large files. Do not split archives into arbitrary fragments unless the team has a documented reconstruction procedure.
-
-## 15. Known limitations and risks
-
-- The original baseline is English-oriented and has documented accuracy, refusal, and latency limitations.
-- The proposed multilingual pipeline depends on verified language coverage and availability of NCAIR ASR and N-ATLAS resources.
-- Translation errors in legal terminology, negation, dates, parties, and section references can materially change meaning.
-- Speech performance may vary by dialect, accent, background noise, and code-switching.
-- The legal corpus still has provenance, source-authenticity, extraction reconciliation, completeness, and schedule-verification gaps.
-- OCR and text-layer extraction can omit, merge, or misread legal provisions and tables.
-- Laws may be amended, repealed, commenced at a later date, or apply only in particular jurisdictions.
-- CPU / edge deployment may constrain model size, memory, throughput, and response time.
-- A high retrieval score does not by itself prove legal correctness; human legal review remains necessary for high-impact use.
-
-## 16. Roadmap
-
-1. Complete source acquisition, provenance checks, document reconciliation, and legal-status review for Branch 1.
-2. Establish a controlled, approved corpus and metadata schema before exposing documents to RAG.
-3. Build representative Yoruba, Hausa, Igbo, and Nigerian Pidgin evaluation sets, including legal terminology and code-switching.
-4. Evaluate candidate NCAIR ASR and N-ATLAS models and record licensing, supported languages, and reproducible results.
-5. Integrate text-first multilingual retrieval and citation verification before adding speech interaction end to end.
-6. Add ASR and TTS with per-language human evaluation.
-7. Run end-to-end legal grounding, safety, latency, and memory benchmarks.
-8. Optimise for CPU / edge deployment based on measured bottlenecks.
-9. Conduct legal-domain review, privacy/security review, and a documented release gate before any real-world deployment.
-
-## 17. Responsible use and disclaimer
-
-This repository is for research and development. It does not provide legal representation or guarantee that every source is current, complete, or applicable to a user's circumstances. Users should verify important matters against official current sources and consult qualified legal professionals where needed. The system must disclose uncertainty and must not fabricate authorities or citations.
-
-## 18. Project status summary
-
-| Area | Status reflected by current project records |
-|---|---|
-| Original LegalAidGPT baseline review | Documented from the supplied baseline repository and its evaluation report. |
-| Branch 1 legal data work | Consolidated working package with registers, cleaned text, corrections, and QA evidence; several source and verification gates remain open. |
-| Branch 5 evaluation research | Initial research and evaluation framework prepared; no new-system performance claim established. |
-| Yoruba / Hausa / Igbo / Nigerian Pidgin support | Target requirement; implementation and quality must be demonstrated per language. |
-| NCAIR ASR integration | Target requirement; availability, coverage, and measured performance must be verified. |
-| N-ATLAS translation integration | Target requirement; integration and legal translation quality must be verified. |
-| TTS | Target requirement; language and voice quality must be tested. |
-| Integrated multilingual RAG | Target architecture; operational status requires implementation and test evidence. |
-| Production deployment | Not approved by the current Branch 1 / Branch 5 records. |
+These are configuration placeholders, not proof that the services are available. Follow the actual provider's API contract and authentication instructions. Never commit a populated `.env` file.
 
 ---
 
-## Acknowledgement
+## 9. Current implementation status
 
-This project builds on the supplied LegalAidGPT baseline repository and the work of contributors across legal data collection, language processing, speech processing, retrieval, evaluation, and deployment. Please add contributor names, affiliations, funding acknowledgements, and formal citations only when confirmed by the project team.
+The table below distinguishes existing repository work from features that still require integration or validation.
+
+| Area | Current repository position | What is needed before it can be called complete |
+|---|---|---|
+| Branch 1 legal-data work | Prepared work exists in `feature/legal-data-collection`; retain its deliverables. | Branch 4 must respect the document-level verification and admission status before indexing. |
+| Branch 2 N-ATLaS | `feature/multilingual` contains N-ATLaS loading, translation functions, and a multilingual pipeline that calls N-ATLaS for answer generation. | Integrate with the real RAG retrieval output; test supported languages and preserve legal citations and meaning. |
+| Branch 3 ASR | `speech-pipeline/abdulateef` contains an ASR adapter and routing scaffolding. | Confirm the real NCAIR API contract, credentials, model availability, and per-language accuracy. Pidgin model configuration and validation are missing. |
+| Branch 3 TTS | A TTS adapter placeholder exists. | Select and connect a real provider; return playable audio and validate voice quality by language. |
+| Branch 4 RAG | A dedicated branch is not present in the current branch list. | Create the branch and implement the approved-corpus retrieval and integration pipeline. |
+| Branch 5 evaluation | Research, evaluation, optimisation, and deployment materials exist. | Run reproducible tests against the integrated new system and resolve the default Ollama versus N-ATLaS generation inconsistency. |
+
+### Existing branch names
+
+The repository currently lists these branches:
+
+- `main`
+- `feature/legal-data-collection`
+- `feature/multilingual`
+- `speech-pipeline/abdulateef`
+- `feature/model-evaluation-optimization-deployment`
+- `demo-fast`
+
+`feature/rag-integration` is a proposed name for Branch 4; create it from the current `main` branch if the team adopts it and it does not already exist. `demo-fast` is not a substitute for one of the five formal workstreams unless the team explicitly assigns it that role.
+
+---
+
+## 10. Definition of completion
+
+The project is ready for final demonstration only when:
+
+- The legal corpus supplied to RAG has documented admission status and source traceability.
+- The RAG pipeline retrieves relevant approved provisions and preserves their locators.
+- N-ATLaS performs the agreed translation and grounded answer-generation tasks.
+- Answers are checked against retrieved evidence and unsupported questions are handled safely.
+- Each claimed ASR language has a validated model and measured results.
+- Pidgin voice input is either validated with evidence or clearly marked unavailable.
+- TTS returns actual playable audio for every language claimed as supported.
+- The integrated system has reproducible tests and evaluation results.
+- Performance results include the hardware and configuration used.
+- Setup, limitations, model versions, and deployment instructions are documented.
+
+**A working demonstration must distinguish completed features, partially integrated features, and planned features.** Do not use mock responses, placeholder adapters, or simulated benchmark output as evidence that a real external model or service is operational.
+
+---
+
+## 11. Project principle
+
+The goal is not simply to make a chatbot answer questions in Nigerian languages. The goal is to build a **traceable, multilingual Nigerian legal-information system** that retrieves relevant legal evidence, explains it clearly, preserves citations, acknowledges uncertainty, and communicates its limitations honestly.
