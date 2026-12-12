@@ -1,1 +1,6 @@
-{"text":"a cikin mutanen wa ya yi wa yarinyar fyaɗe","language":"ha","duration":3.66,"model":"omniasr-ctc-1b"}
+{
+  "text": "a cikin mutanen wa ya yi wa yarinyar fyaɗe",
+  "language": "ha",
+  "duration": 3.66,
+  "model": "omniasr-ctc-1b"
+}
