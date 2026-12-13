@@ -181,7 +181,52 @@ check and citation runs once, in English, where they were built and tested.
 
 ---
 
-## 4. Current status at a glance
+## 4. Deployment & infrastructure (how it's hosted)
+
+The system is split in two, by **what needs a GPU**:
+
+**A. Local — the English core (runs on a laptop)**
+The **Streamlit app**, **Ollama** (`llama3.2:3b` + `nomic-embed-text`), and **ChromaDB** all run locally. So
+**English Q&A, retrieval, citations, guardrails and the glossary work fully offline** — no cloud, no API keys.
+
+**B. Remote GPU service — the Nigerian-language models**
+N-ATLaS (8B translation), NCAIR Whisper (ASR) and MMS-TTS are **too large for a laptop**, so they run on a
+**Lightning AI GPU Studio (NVIDIA T4, 16 GB)** as one FastAPI service exposing OpenAI-compatible endpoints:
+
+| Endpoint | Model | Used for |
+|---|---|---|
+| `/v1/chat/completions` | N-ATLaS 8B (Awarri / NCAIR) | translation (question in / answer out) |
+| `/v1/audio/transcriptions` | NCAIR Whisper (per language) | speech → text (ASR) |
+| `/v1/audio/speech` | Meta MMS-TTS (VITS) | text → speech (TTS) |
+
+```
+  Laptop (local)                        Lightning GPU Studio (T4)
+  ┌──────────────────────┐   HTTPS      ┌───────────────────────────────┐
+  │ Streamlit UI         │  tunnel      │ serve_all.py (FastAPI)        │
+  │ Ollama (3B + embed)  │ ───────────► │  /v1/chat/completions N-ATLaS │
+  │ ChromaDB (corpus)    │ ◄─────────── │  /v1/audio/transcriptions ASR │
+  │  = English RAG core   │  cloudflared │  /v1/audio/speech  MMS-TTS    │
+  └──────────────────────┘              └───────────────────────────────┘
+```
+
+- The service is exposed to the internet with a **Cloudflare quick tunnel** (`cloudflared`) → a public HTTPS URL.
+  The app calls it over HTTP; the URL lives in a gitignored `.env` (`NATLAS_BASE_URL`), and three **feature flags**
+  (`MULTILINGUAL_ENABLED`, `ASR_ENABLED`, `TTS_ENABLED`) switch each capability — so the English core keeps working
+  even when the GPU service is down.
+- **One tunnel serves everything** — chat, ASR and TTS share the same URL (via [deployment/serve_all.py](../deployment/serve_all.py)).
+
+**Key deployment decisions (worth saying out loud):**
+- **Why a remote GPU, not local?** N-ATLaS is 8B with CUDA-only 4-bit quantisation — it can't run on an
+  Apple-Silicon laptop. Hosting it on a GPU and calling over HTTP keeps the laptop a thin client.
+- **TTS is MMS-TTS, not Chatterbox.** Chatterbox-Hausa pins `transformers==5.2.0`, which conflicts with N-ATLaS's
+  `4.57`, and a Lightning Studio allows only **one** environment — so they can't coexist. **Meta MMS-TTS** is built
+  into `transformers`, shares N-ATLaS's environment, and runs in the **same process/port/tunnel**.
+
+**Honest caveat:** the Cloudflare **quick tunnel is temporary** — the URL changes on restart and dies when the
+Studio sleeps. Great for a demo, **not production**. A production build would use a named tunnel or a managed
+endpoint (Lightning deployment / HF Inference Endpoint / Modal). The single T4's memory is the main constraint.
+
+## 5. Current status at a glance
 
 | Capability | Status |
 |---|---|
@@ -195,7 +240,7 @@ check and citation runs once, in English, where they were built and tested.
 | Fresh whole-system evaluation numbers | 🟡 To be run |
 | Production deployment | ❌ Not certified |
 
-## 5. Demo script (suggested 5-minute flow)
+## 6. Demo script (suggested 5-minute flow)
 
 1. **English, grounded** — ask *"What must police tell me when they arrest me?"* → show the structured answer and
    the **source card** (ACJA 2015, s.6). Point out the **confidence** badge.
@@ -207,7 +252,7 @@ check and citation runs once, in English, where they were built and tested.
 5. **Voice** (if services up) — speak a Hausa question (ASR) and press **Listen** on the answer (TTS).
 6. **Analytics page** — show usage/timing charts (no question text stored — privacy by design).
 
-## 6. Honest limitations (say these — they build trust)
+## 7. Honest limitations (say these — they build trust)
 
 - **Small local model** (3B) → ~40–120 s answers on a laptop, and it sometimes **over-refuses** (25% wrong-refusal).
 - **N-ATLaS Yorùbá** is weaker than Hausa; **Igbo** translation/TTS is unreliable.
@@ -215,7 +260,7 @@ check and citation runs once, in English, where they were built and tested.
 - Automatic eval **can't verify legal correctness** — human legal review is still required.
 - **Not production-certified**; this is a research/demo build.
 
-## 7. Credits
+## 8. Credits
 
 | Area | Contributors |
 |---|---|
