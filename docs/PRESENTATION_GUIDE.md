@@ -68,9 +68,19 @@ check and citation runs once, in English, where they were built and tested.
   employment, legal_assistance, data_protection, insurance, all_areas). The retriever filters by these areas.
 - **Status:** ✅ Working corpus (**4,519 indexed chunks**). ⚠️ Some source-authenticity / schedule-verification
   gates remain open — *not production-certified*, but demo-ready.
-- **Integration added this cycle:** 6 act **schedules** promoted into the corpus, and two new areas —
-  **Data protection** (NDP Act/GAID) and **Insurance** (NIIRA) — wired end-to-end (register → retrieval filter
-  → classifier → UI topic picker).
+- **Documents added this cycle (9 new legal texts):**
+  1. Constitution of Nigeria (Fifth Alteration) 2023 — Schedules
+  2. Labour Act (Cap L1) — Schedule
+  3. Employees' Compensation Act 2010 — Schedules
+  4. Marriage Act (Cap M6) — Schedules
+  5. Legal Aid Act 2011 — Schedules
+  6. Police Act 2020 — Schedules
+  7. Nigeria Data Protection Act 2023 — Schedule
+  8. NDP General Application and Implementation Directive 2025 — Schedules
+  9. Nigerian Insurance Industry Reform Act 2025 — Schedules
+- **Source register update:** grew from **24 → 33 entries** (the nine documents above). Documents 7–9 introduced
+  two **new problem areas** — **Data protection** and **Insurance** — wired end-to-end through the system
+  (register → retrieval filter → classifier → UI topic picker).
 - **Talking points:** "Grounded" only means something if the corpus is trustworthy — hence the provenance trail
   and the register-driven admission gate. We never let the model answer from documents that aren't admitted.
 
