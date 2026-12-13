@@ -1,9 +1,18 @@
 """Plain-English glossary of common legal terms (instant answers, no model needed).
 
-DRAFT: written for the project from general legal knowledge. Have a lawyer or your
-supervisor review the wording before you present it as verified.
+Two sources are merged:
+  * A small set of hand-written, plain-English entries (with examples and aliases).
+  * 361 terms extracted from the source legal documents (data/legal_glossary.json),
+    each cited back to the Act it was defined in.
+The hand-written entries win on any conflict.
+
+DRAFT: wording should be reviewed by a lawyer or supervisor before being presented
+as verified.
 """
+import csv
+import json
 import re
+from pathlib import Path
 
 DISCLAIMER = "This is general legal information, not legal advice. Please consult a qualified lawyer."
 GLOSSARY_TITLE = "Legal-AI plain-English glossary"
@@ -94,11 +103,59 @@ ENTRIES = [
        "", ()),
 ]
 
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _norm(text):
+    """Normalise a term the same way questions are normalised, so lookups match."""
+    t = re.sub(r"[^a-z0-9'\- ]+", " ", text.lower().replace("’", "'"))
+    return re.sub(r"\s+", " ", t).strip()
+
+
 INDEX = {}
 for _entry in ENTRIES:
-    INDEX[_entry["name"]] = _entry
+    INDEX[_norm(_entry["name"])] = _entry
     for _alias in _entry["aliases"]:
-        INDEX[_alias] = _entry
+        INDEX[_norm(_alias)] = _entry
+
+
+def _doc_titles():
+    """Map a source filename stem (doc_id) to its full Act title, from the register."""
+    titles = {}
+    try:
+        with open(ROOT / "data" / "source_register.csv", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                titles[row["doc_id"]] = row["title"]
+    except (OSError, KeyError):
+        pass
+    return titles
+
+
+def _load_extracted(path=ROOT / "data" / "legal_glossary.json"):
+    """Merge in the terms extracted from the legal documents. Hand-written entries
+    already in the index are kept untouched (they win on any conflict)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return
+    entries = data["entries"] if isinstance(data, dict) else data
+    titles = _doc_titles()
+    for item in entries:
+        term = (item.get("term") or "").strip()
+        meaning = (item.get("meaning") or "").strip()
+        key = _norm(term)
+        if not key or not meaning or key in INDEX:          # curated / earlier entry wins
+            continue
+        stem = (item.get("document") or "").removesuffix(".txt")
+        doc_title = titles.get(stem) or stem.replace("_", " ").title() or GLOSSARY_TITLE
+        entry = {"name": term, "meaning": meaning, "example": "", "aliases": (),
+                 "source": (doc_title, "defined term")}
+        INDEX[key] = entry
+        ENTRIES.append(entry)
+
+
+_load_extracted()
 
 # Only whole questions that ask what a term means, such as "What does bail mean?".
 PATTERN = re.compile(
@@ -111,10 +168,8 @@ PATTERN = re.compile(
 
 def lookup_term(question):
     """Return the glossary entry if the question asks what a listed term means, else None."""
-    q = re.sub(r"[^a-z0-9'\- ]+", " ", question.lower().replace("\u2019", "'"))
-    q = re.sub(r"\s+", " ", q).strip()
-    m = PATTERN.match(q)
-    return INDEX.get(m.group("term").strip()) if m else None
+    m = PATTERN.match(_norm(question))
+    return INDEX.get(_norm(m.group("term"))) if m else None
 
 
 def format_answer(entry):

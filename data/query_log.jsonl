@@ -46,3 +46,12 @@
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-13T01:04:56+00:00"}
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": false, "refused": false, "ts": "2026-12-13T01:08:05+00:00"}
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-13T01:08:31+00:00"}
+{"topic": "all", "retrieval_ms": 1144, "generation_ms": 52986, "grounded": true, "refused": false, "ts": "2026-12-13T19:06:47+00:00"}
+{"topic": "all", "retrieval_ms": 5102, "generation_ms": 67166, "grounded": true, "refused": false, "ts": "2026-12-13T19:13:49+00:00"}
+{"topic": "all", "retrieval_ms": 4401, "generation_ms": 64543, "grounded": true, "refused": false, "ts": "2026-12-13T19:50:26+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-13T19:52:56+00:00"}
+{"topic": "all", "retrieval_ms": 2121, "generation_ms": 1, "grounded": false, "refused": false, "ts": "2026-12-13T19:56:05+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": false, "refused": false, "ts": "2026-12-13T19:56:32+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": false, "refused": false, "ts": "2026-12-13T20:02:58+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-13T20:03:31+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": false, "refused": false, "ts": "2026-12-13T20:08:18+00:00"}

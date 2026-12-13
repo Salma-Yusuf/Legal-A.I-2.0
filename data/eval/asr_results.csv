@@ -1,0 +1,6 @@
+clip,language,reference,hypothesis,wer,cer,seconds,status,audio_condition,speaker_id
+yo_001.flac,yo,Báwo ni,"awọn iyantimọ nipa awọn kemika, pepe bii wura, fadaka, ati kọpa atijọ, toripe alerinwọn ni iṣẹda ni ipo adayeba awọn kodẹleju lati wo wọn jada lati inu ilẹ pẹlu irinṣẹ atilẹba",15.0,23.571428571428573,9.3,ok,clean,speaker_01
+yo_002.flac,yo,Mo fẹ́ ra ìwé,àwọn ará ìrànà olókọ́kọ bẹ̀rẹ̃ sí ní ṣe ewúré níbi ọdún 1500 sẹ́yìn ní o ké sáá gúrọ́sì,5.5,6.5,2.4,ok,clean,speaker_01
+ha_001.flac,ha,Ina kwana,"an kwatanta faretin gine-ginen da ke yin sararin samaniya, hunkunk, da ginshiƙi mai wulƙiya wanda aka bayyana ta gaban ruwan victoria habu.",11.0,14.11111111111111,5.1,ok,clean,speaker_02
+ha_002.flac,ha,Yau rana ce mai kyau,dalibai sun bincike tushen motsi da kuzari yayin zaman dakin gwaje-gwaje na kimiyyar lissafi.,2.8,3.9,20.7,ok,clean,speaker_02
+ig_001.flac,ig,Kedu ka ị mere,a kara rosby na adi obere karia karụmarụ na adikwa obere nke gbagbando n'ekwanye ugwu nye ụmụ ntụgharị nke ihe ndọta.,5.25,7.5,5.1,ok,clean,speaker_03
