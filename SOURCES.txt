@@ -1,0 +1,14 @@
+Project Guide (uploaded PDF, pp. 1–4): Legal-AI 2.0 Project Guide. Describes the intended product, team workstreams, nine schedule/document additions, 31-question baseline evaluation, deployment split, demo status and limitations.
+Legal-AI 2.0 repository: https://github.com/Salma-Yusuf/Legal-A.I-2.0
+Original LegalAidGPT repository: https://github.com/lxffyhatescodes/LegalAidGPT
+Legal-AI 2.0 README: https://github.com/Salma-Yusuf/Legal-A.I-2.0/blob/main/README.md
+Legal-AI 2.0 Branch 1: https://github.com/Salma-Yusuf/Legal-A.I-2.0/tree/feature/legal-data-collection
+Legal-AI 2.0 Branch 5: https://github.com/Salma-Yusuf/Legal-A.I-2.0/tree/feature/model-evaluation-optimization-deployment
+Original evaluation report: https://github.com/lxffyhatescodes/LegalAidGPT/blob/main/data/eval/eval_report.md
+Legal-AI 2.0 schedule verification report: https://github.com/Salma-Yusuf/Legal-A.I-2.0/blob/main/docs/data-provenance/LEGAL_AI_2_0_MASTER_SCHEDULE_VERIFICATION_REPORT.md
+Legal-AI 2.0 source register: https://github.com/Salma-Yusuf/Legal-A.I-2.0/blob/main/data/source_register.csv
+N-ATLaS model card: https://huggingface.co/NCAIR1/N-ATLaS
+N-ATLaS official portal: https://n-atlas.ncair.nitda.gov.ng/
+NCAIR ASR model/API overview: https://asr.naijallm.com/
+Magesh et al. (2025), Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools: https://doi.org/10.1111/jels.12413
+Nigeria Data Protection Act 2023: https://cert.gov.ng/ngcert/resources/Nigeria_Data_Protection_Act_2023.pdf
