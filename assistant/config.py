@@ -85,6 +85,10 @@ NATLAS_BASE_URL = os.getenv("NATLAS_BASE_URL", "").rstrip("/")   # e.g. https://
 NATLAS_API_KEY = os.getenv("NATLAS_API_KEY", "")
 NATLAS_MODEL = os.getenv("NATLAS_MODEL", "NCAIR1/N-ATLaS")
 NATLAS_ATTRIBUTION = "Powered by Awarri"   # required by the N-ATLaS terms wherever its output shows
+# Text-to-speech (Chatterbox Hausa via /v1/audio/speech). Defaults to the same N-ATLaS URL
+# (serve_all.py exposes TTS on the same port), or set TTS_BASE_URL for a separate service.
+TTS_ENABLED = os.getenv("TTS_ENABLED", "false").strip().lower() in ("1", "true", "yes")
+TTS_BASE_URL = os.getenv("TTS_BASE_URL", "").rstrip("/")
 # UI label -> language code sent to N-ATLaS ("auto" = detect from the question)
 LANGUAGES = {
     "Auto-detect": "auto",

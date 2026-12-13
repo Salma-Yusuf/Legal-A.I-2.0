@@ -1,0 +1,32 @@
+"""Text-to-speech client — Chatterbox Hausa via /v1/audio/speech.
+
+Calls the TTS endpoint (served by serve_all.py on the N-ATLaS port, or a separate
+TTS_BASE_URL). Returns WAV audio bytes for the UI to play. Hausa voice only.
+"""
+import requests
+
+from assistant import config
+
+
+class TtsUnavailable(RuntimeError):
+    """TTS is not configured, or the request failed."""
+
+
+def synthesize(text: str, language: str = "ha") -> bytes:
+    """Turn `text` into spoken WAV audio. Returns the audio bytes."""
+    base = config.TTS_BASE_URL or config.NATLAS_BASE_URL
+    if not base:
+        raise TtsUnavailable("no TTS endpoint configured")
+    if not text or not text.strip():
+        raise TtsUnavailable("empty text")
+    url = base.rstrip("/") + "/audio/speech"
+    headers = {"Content-Type": "application/json"}
+    if config.NATLAS_API_KEY:
+        headers["Authorization"] = f"Bearer {config.NATLAS_API_KEY}"
+    try:
+        resp = requests.post(url, json={"input": text, "language": language},
+                             headers=headers, timeout=config.REQUEST_TIMEOUT_S)
+        resp.raise_for_status()
+        return resp.content
+    except requests.RequestException as exc:
+        raise TtsUnavailable(f"TTS request failed: {exc}") from exc

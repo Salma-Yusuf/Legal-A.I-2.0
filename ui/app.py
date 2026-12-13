@@ -159,6 +159,20 @@ def show_answer(m: dict, stream: bool = False) -> None:
     elif not m.get("grounded", True):
         show_notice("No matching source was found, so no answer was generated from the law.", "info")
 
+    # Read the answer aloud (Chatterbox Hausa voice). Only when TTS is enabled.
+    if config.TTS_ENABLED and m.get("grounded") and (m.get("content") or "").strip():
+        import hashlib
+        _akey = "tts_" + hashlib.md5(m["content"].encode("utf-8")).hexdigest()[:10]
+        if st.button("Listen", key=_akey + "_btn", help="Read the answer aloud (Hausa voice)"):
+            from assistant import tts
+            try:
+                with st.spinner("Reading it aloud…"):
+                    st.session_state[_akey] = tts.synthesize(m["content"], m.get("language") or "ha")
+            except tts.TtsUnavailable as exc:
+                show_notice(f"Audio is unavailable right now ({exc}).", "warn")
+        if st.session_state.get(_akey):
+            st.audio(st.session_state[_akey], format="audio/wav")
+
 
 # 5. SIDEBAR (TOP PART)
 #    The recent chats are filled in later,
@@ -208,6 +222,7 @@ def answer_question(question: str) -> None:
             "warnings": result["warnings"],
             "urgent": result.get("urgent", False),
             "confidence": result.get("confidence"),
+            "language": result.get("language"),
         }
         show_answer(answer, stream=True)
     messages.append(answer)
