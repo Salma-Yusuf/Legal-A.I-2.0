@@ -163,11 +163,11 @@ def show_answer(m: dict, stream: bool = False) -> None:
     if config.TTS_ENABLED and m.get("grounded") and (m.get("content") or "").strip():
         import hashlib
         _akey = "tts_" + hashlib.md5(m["content"].encode("utf-8")).hexdigest()[:10]
-        if st.button("Listen", key=_akey + "_btn", help="Read the answer aloud (Hausa voice)"):
+        if st.button("Listen", key=_akey + "_btn", help="Read the answer aloud"):
             from assistant import tts
             try:
                 with st.spinner("Reading it aloud…"):
-                    st.session_state[_akey] = tts.synthesize(m["content"], m.get("language") or "ha")
+                    st.session_state[_akey] = tts.synthesize(m["content"], m.get("language") or "english")
             except tts.TtsUnavailable as exc:
                 show_notice(f"Audio is unavailable right now ({exc}).", "warn")
         if st.session_state.get(_akey):

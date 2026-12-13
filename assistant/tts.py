@@ -1,7 +1,8 @@
-"""Text-to-speech client — Chatterbox Hausa via /v1/audio/speech.
+"""Text-to-speech client — MMS-TTS via /v1/audio/speech.
 
 Calls the TTS endpoint (served by serve_all.py on the N-ATLaS port, or a separate
-TTS_BASE_URL). Returns WAV audio bytes for the UI to play. Hausa voice only.
+TTS_BASE_URL). Returns WAV audio bytes for the UI to play. Supports Hausa / Yoruba
+/ Igbo / English (the language is passed through).
 """
 import requests
 
@@ -12,7 +13,7 @@ class TtsUnavailable(RuntimeError):
     """TTS is not configured, or the request failed."""
 
 
-def synthesize(text: str, language: str = "ha") -> bytes:
+def synthesize(text: str, language: str = "english") -> bytes:
     """Turn `text` into spoken WAV audio. Returns the audio bytes."""
     base = config.TTS_BASE_URL or config.NATLAS_BASE_URL
     if not base:
