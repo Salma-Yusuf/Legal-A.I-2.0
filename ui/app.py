@@ -233,7 +233,7 @@ def answer_question(question: str) -> None:
 # its choice persists in session_state, so we can read it before rendering it).
 _show_lang = config.MULTILINGUAL_ENABLED and len(config.LANGUAGES) > 1
 _show_mic = config.ASR_ENABLED and config.NATLAS_BASE_URL
-language_code = config.LANGUAGES.get(st.session_state.get("langpills") or list(config.LANGUAGES)[0],
+language_code = config.LANGUAGES.get(st.session_state.get("langpills") or "English",
                                      "english") if _show_lang else "english"
 
 # A sample card, a voice transcript, or a typed/sent question arrives via "pending".
@@ -279,7 +279,7 @@ def _flag_submit():
 with st.container(key="inputbar"):
     if _show_lang:
         st.columns([1, 3, 1])[1].pills("Language", list(config.LANGUAGES),
-            default=list(config.LANGUAGES)[0], key="langpills", label_visibility="collapsed")
+            default="English", key="langpills", label_visibility="collapsed")
     _nonce = st.session_state.get("qnonce", 0)
     _qkey = f"qbox_{_nonce}"
     _row = st.columns([6, 1, 1] if _show_mic else [7, 1], vertical_alignment="center")

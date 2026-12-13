@@ -81,6 +81,20 @@ section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-prim
 [data-testid="stBottom"]::after {content: var(--disclaimer); display: block; text-align: center;
     font-size: .76rem; color: var(--muted); padding: .55rem 1rem .8rem;}
 
+/* ---------- "Listen" button under an answer -> small pill (not the big card style) ---------- */
+[data-testid="stChatMessage"] .stButton button {
+    min-height: 0 !important; height: auto !important; width: auto !important;
+    padding: .3rem 1rem !important; margin-top: .4rem; border-radius: 999px !important;
+    background: var(--surface) !important; border: 1px solid var(--line) !important; box-shadow: none !important;
+    display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    transition: border-color .15s, color .15s;}
+[data-testid="stChatMessage"] .stButton button::after {display: none !important;}
+[data-testid="stChatMessage"] .stButton button p {text-align: center !important; font-size: .82rem !important;
+    font-weight: 600 !important; color: var(--muted) !important; line-height: 1 !important;}
+[data-testid="stChatMessage"] .stButton button:hover {background: var(--surface) !important;
+    border-color: var(--green) !important; transform: none !important; box-shadow: none !important;}
+[data-testid="stChatMessage"] .stButton button:hover p {color: var(--green) !important;}
+
 /* ---------- sources and notices ---------- */
 .src-label {font-weight: 700; font-size: .92rem; margin: 1.1rem 0 .45rem; color: var(--ink);}
 .src-label .count {display: inline-block; min-width: 1.4rem; text-align: center; margin-left: .4rem; padding: 0 .45rem;

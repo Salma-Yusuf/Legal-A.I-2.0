@@ -27,7 +27,13 @@ def synthesize(text: str, language: str = "english") -> bytes:
     try:
         resp = requests.post(url, json={"input": text, "language": language},
                              headers=headers, timeout=config.REQUEST_TIMEOUT_S)
-        resp.raise_for_status()
-        return resp.content
     except requests.RequestException as exc:
         raise TtsUnavailable(f"TTS request failed: {exc}") from exc
+    if resp.status_code >= 400:
+        detail = f"HTTP {resp.status_code}"
+        try:
+            detail = resp.json().get("detail", detail)      # surface the server message (e.g. "not available for igbo")
+        except ValueError:
+            pass
+        raise TtsUnavailable(detail)
+    return resp.content

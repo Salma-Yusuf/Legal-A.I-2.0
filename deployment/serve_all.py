@@ -23,11 +23,10 @@ from pydantic import BaseModel
 
 from natlas_engine_lightning import app   # reuse the N-ATLaS FastAPI app (chat + ASR)
 
-# language name/code -> Meta MMS-TTS model id
+# language name/code -> Meta MMS-TTS model id (Igbo intentionally omitted: no reliable model)
 MMS_MODELS = {
     "hausa": "facebook/mms-tts-hau", "ha": "facebook/mms-tts-hau",
     "yoruba": "facebook/mms-tts-yor", "yo": "facebook/mms-tts-yor",
-    "igbo": "facebook/mms-tts-ibo", "ig": "facebook/mms-tts-ibo",
     "english": "facebook/mms-tts-eng", "en": "facebook/mms-tts-eng",
 }
 _CACHE = {}   # model_id -> (model, tokenizer, device)
@@ -45,7 +44,10 @@ def _get(model_id: str):
 
 
 def _synthesize(text: str, language: str) -> bytes:
-    model_id = MMS_MODELS.get((language or "hausa").strip().lower(), "facebook/mms-tts-hau")
+    lang = (language or "english").strip().lower()
+    model_id = MMS_MODELS.get(lang)
+    if model_id is None:
+        raise ValueError(f"Text-to-speech is not available for {lang}.")
     model, tok, device = _get(model_id)
     inputs = tok(text, return_tensors="pt").to(device)
     with torch.no_grad():
@@ -67,5 +69,7 @@ def speech(req: SpeechReq):
         raise HTTPException(status_code=400, detail="empty input")
     try:
         return Response(content=_synthesize(req.input, req.language), media_type="audio/wav")
+    except ValueError as ve:                       # unsupported language (e.g. Igbo)
+        raise HTTPException(status_code=400, detail=str(ve))
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"TTS failed: {exc}")
