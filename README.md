@@ -235,6 +235,16 @@ The project should report results separately for each language and input mode. I
 
 Do not present baseline results as Legal-AI 2.0 results. Do not report a language as validated without language-specific test evidence.
 
+**Speech metrics (ASR and TTS).** The speech features have their own runnable evaluation, documented in
+[docs/SPEECH_EVAL.md](docs/SPEECH_EVAL.md):
+
+- **ASR** is scored by **Word Error Rate (WER)** and **Character Error Rate (CER)** against the reference
+  transcripts in `data/test_sets/manifest.csv` — run `python scripts/evaluate_asr.py` (writes
+  `data/eval/asr_report.md`). Lower is better; CER is the fairer number for diacritic-heavy languages.
+- **TTS** is scored by **Mean Opinion Score (MOS)** from a short human listening test — generate samples
+  with `python scripts/generate_tts_samples.py`, collect 1–5 ratings, then `python scripts/score_mos.py`
+  (writes `data/eval/mos_report.md`). Higher is better.
+
 ---
 
 ## 7. Repository collaboration and pull-request rules

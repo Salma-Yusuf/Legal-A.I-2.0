@@ -1,49 +1,51 @@
-# Legal-AI 2.0 — Simple Guide
+# Legal-AI 2.0 — Project Guide
 
-**What it is:** a helper that answers questions about **Nigerian law** in plain, easy words.
-You can **type or talk** to it in **English, Hausa, or Yorùbá**. It only uses **real laws**, it always
-**shows where it found the answer**, and it says **"I'm not sure"** instead of guessing.
+**What it is:** a helper that answers everyday questions about **Nigerian law** in plain language. People can
+**type or speak** their question in **English, Hausa or Yorùbá**, and get an answer that is built from **real
+Nigerian laws**, shows **exactly which law and section** it came from, and honestly says **"I'm not sure"** when
+the law isn't there.
 
-This guide explains, in simple words, **what each team built** and **how it all works together** — so anyone
-can understand it and present their part.
-
----
-
-## 1. The big idea (in one picture)
-
-Think of it as a **very careful librarian** who knows the law:
-
-1. You **ask a question** — by typing or by speaking.
-2. It looks through a shelf of **real Nigerian law books** to find the right pages.
-3. It **reads those pages** and explains them in **simple words**.
-4. It **shows you which law and section** it used — so you can trust the answer.
-5. If the answer **isn't in the books**, it **says so** instead of making something up.
-6. It can also **translate** your question (Hausa / Yorùbá) and **read the answer out loud**.
-
-```
-   You ask  ─►  It finds the right law  ─►  It explains it simply  ─►  It shows the exact law + section
-  (type or speak)     (searches its                (short, plain              (so you can check it)
-                        law library)                 answer)
-```
-
-The most important rule: **it only talks about real law it can point to. No guessing.**
+This guide explains **what each team built**, **how it works**, and **how we put it online** — written so a
+non-technical reader can follow the technical ideas behind it.
 
 ---
 
-## 2. The teams, explained simply
+## 1. The core idea (why this is different)
 
-Five teams each built one part. Put together, they make the whole helper.
+Most chatbots answer **from memory**, which means they can sound confident while making things up — a serious
+problem for legal questions. Legal-AI 2.0 is built to avoid that.
 
-### Team 1 — The Law Library
-*They collected the real laws.*
+For every question, it works in this order:
 
-- Gathered and cleaned about **30 Nigerian law documents** — the Constitution, and laws about arrest, work,
-  marriage, tenants, consumers, and more.
-- Made a **list of every law** the helper is allowed to use, with notes on **where each one came from**, so the
-  helper only ever uses **trusted** laws.
-- This round they **added 9 new law documents** (below) and **2 new topics**: **data protection** and **insurance**.
+1. It **searches a library of real Nigerian laws** and pulls out the passages most relevant to the question.
+2. It asks a small AI to **write an answer using only those passages** — not from memory.
+3. It **double-checks** that the answer matches the law it found, and attaches the exact **Act and section** as
+   a source.
+4. If it can't find anything relevant, it **says so** rather than guessing.
 
-**The 9 new documents added:**
+Because the answer is built from real law the system actually found, it can always **show its sources** and
+rarely invents anything. (The technical name for this approach is *retrieval-augmented generation*, or **RAG**.)
+
+To make the search smart, each law passage is turned into a kind of **numerical "fingerprint"**, so the system
+can find passages that **mean** the same thing as your question — not just ones that share the same words.
+
+---
+
+## 2. What each team built
+
+Five teams each owned one part. Together they make the whole system. (Names are left out on purpose.)
+
+### Team 1 — Legal data and the law library
+
+*They decided which laws the system is allowed to use, and prepared them.*
+
+They collected, cleaned and organised about **30 Nigerian legal documents** — the Constitution and laws covering
+arrest, employment, marriage, tenancy, consumers and more. Crucially, they built a **register** that lists every
+document the system is allowed to cite, along with a note of **where each came from**. This register acts as a
+**gatekeeper**: the system will only ever answer from documents on the approved list, which is what makes
+"grounded" answers trustworthy.
+
+This cycle they **added 9 new legal documents** and introduced **two new topics — data protection and insurance**:
 
 1. Constitution of Nigeria (Fifth Alteration) 2023 — Schedules
 2. Labour Act (Cap L1) — Schedule
@@ -55,142 +57,163 @@ Five teams each built one part. Put together, they make the whole helper.
 8. NDP General Application and Implementation Directive 2025 — Schedules
 9. Nigerian Insurance Industry Reform Act 2025 — Schedules
 
-> The "allowed laws" list grew from **24 to 33** documents. The last three added the new **data protection** and
-> **insurance** topics.
+The approved-documents register grew from **24 to 33** entries, and documents 7–9 added the new **data protection**
+and **insurance** topics, wired all the way through the system.
 
-### Team 2 — The Brain (the main part)
-*They built the part that finds answers and talks to you.*
+### Team 2 — The answering engine and the app (the core)
 
-- When you ask, it **finds the right law pages**, then a small AI **writes a simple answer using only those pages** —
-  not from memory, so it can't make things up.
-- It **double-checks** that the answer really matches the law, and **blocks unsafe things** (like promising "you
-  will win your case").
-- Every answer comes with **source cards** showing the exact **law and section**.
-- Quick shortcuts: a **dictionary** of common legal words (like "bail") answers in about **one second**.
-- They also built the **screen you see and use** — the chat.
+*They built the part that actually finds answers and the screen people use.*
 
-### Team 3 — The Translator
-*They make it work in Nigerian languages.*
+This is the heart of the system. When a question comes in, it finds the right law passages, has a small local AI
+**draft an answer using only those passages**, and then **verifies** that answer in two ways: it checks the
+answer's claims against the passages it cited, and it applies **safety rules** that block risky behaviour — such
+as predicting "you will win your case" or repeating sensitive personal details. If the match is too weak, the
+system **declines to answer** rather than risk being wrong.
 
-- Uses a **Nigerian AI called N-ATLaS** to translate.
-- The clever trick: it **translates your question into English**, lets the Brain find the answer the normal way,
-  then **translates the answer back** into your language. That way all the safety checks still work.
-- Works well in **Hausa**; **Yorùbá** is okay but weaker; **Igbo** isn't reliable yet.
+They also built **instant shortcuts**: a small **dictionary of common legal terms** (like "bail") answers in about
+a second without needing the AI at all. And they built the **chat screen** itself — where people ask questions,
+read answers, see the source cards, and use the language and voice controls.
 
-### Team 4 — The Voice
-*They let you talk to it and hear it talk back.*
+The guiding principle is simple: **cite the law or say nothing.**
 
-- **Listening:** you can **speak** your question and it turns your voice into words.
-- **Speaking:** press **"Listen"** and it **reads the answer out loud** (Hausa, Yorùbá, English).
+### Team 3 — Nigerian-language translation
 
-### Team 5 — The Testers
-*They check how good it is.*
+*They make the system work in Hausa and Yorùbá.*
 
-- Gave the helper a **test of 31 questions** and counted how often it did the right thing.
-- Results: it answered correctly **about 7 out of 10 times**, and when it needed to name a law, it picked the
-  **right one about 9 out of 10 times**. It also knows when to say **"I'm not sure."**
+They connected a **Nigerian AI model (N-ATLaS)** that translates between English and Nigerian languages. The
+clever design choice is this: rather than letting that model answer legal questions directly (which would skip all
+the careful checks above), the system **translates the question into English, runs the normal trusted process,
+then translates the answer back** into the person's language. The legal sources stay in English so nothing is lost
+in translation. It can also **detect the language automatically** when someone types. It works best in **Hausa**;
+**Yorùbá** is usable but weaker; **Igbo** is not reliable yet.
 
----
+### Team 4 — Voice (speaking and listening)
 
-## 3. How we put it on the internet
+*They let people talk to the system and hear it talk back.*
 
-Some parts are **small** and run on a **laptop**. The translator and the voice are **big** and need a **powerful
-computer with a special chip (a GPU)** — so those run on a **rented cloud computer**, and the laptop talks to them
-over the internet.
+For **listening**, a person can **speak** their question and the system turns the recording into text using
+Nigerian speech models (a different model is used for each language). For **speaking**, a **"Listen"** button sends
+the answer to a text-to-speech model that **reads it aloud** in Hausa, Yorùbá or English. Voice matters because it
+makes the tool usable by people who can't easily read or type — the main accessibility goal.
 
-```
-   LAPTOP (small parts)                 CLOUD COMPUTER with a GPU (big parts)
-   ┌───────────────────────┐  internet  ┌──────────────────────────────────┐
-   │  the screen (chat)     │ ─────────► │  the Translator (N-ATLaS)        │
-   │  the English Brain     │ ◄───────── │  the Listening (speech → words)  │
-   │  the law library       │            │  the Speaking (words → voice)    │
-   └───────────────────────┘            └──────────────────────────────────┘
-```
+### Team 5 — Testing and evaluation
 
-- The English part works **on its own**, even with no internet.
-- The Nigerian-language and voice parts need the **cloud computer** switched on.
-- Each extra feature has an **on/off switch**, so if the cloud computer is off, the English part still works fine.
+*They measured how good the system is.*
 
-> **Note (honest):** right now the cloud link is a **temporary one** — good for showing the demo, but it would need
-> a more permanent setup before real people use it every day.
+They built a **test** of 31 questions and measured how often the system did the right thing. The headline results:
 
----
-
-## 4. What works now, and what's still coming
-
-| Part | How it's going |
+| What we measured | Result |
 |---|---|
-| Answering English law questions (with sources) | ✅ Working — this is the live demo |
-| Saying "I'm not sure" instead of guessing | ✅ Working |
-| The law library (now with data protection + insurance) | ✅ Working |
-| Answering in Hausa / Yorùbá (text) | ✅ Working (needs the cloud computer on) |
-| Guessing your language automatically (typing) | ✅ Working |
-| Listening to your voice | ✅ Working |
-| Reading answers out loud (Hausa / Yorùbá / English) | 🟡 Built, waiting for the cloud computer |
+| Overall questions handled correctly | about **7 in 10 (71%)** |
+| Named the correct law when one was expected | about **9 in 10 (92%)** |
+| Correctly declined or redirected unsafe / off-topic questions | about **86%** |
+| Followed the clear answer structure | **100%** |
+| Typical time for an AI-written answer | around **47 seconds** |
+
+Importantly, these checks test **behaviour** (did it cite a source? did it refuse the right things?) — they can't
+judge whether the **law itself is explained perfectly**, which still needs a human lawyer.
+
+---
+
+## 3. How we put it online
+
+The system is split in two, according to **how much computing power each part needs**.
+
+**The English part is small**, so it runs **on a laptop**: the chat screen, the law library, and the small AI that
+drafts answers all live there. This means English questions, searching, sources and safety checks work **even with
+no internet**.
+
+**The Nigerian-language and voice parts are large.** The translation model has 8 billion settings and needs a
+special **graphics processor (GPU)** — far more than a laptop has. So those models run on a **rented cloud computer
+with a GPU**, bundled together into one small web service. The laptop talks to that service **over the internet**.
+
+In plain terms: the laptop does the English thinking; a cloud computer does the Nigerian-language and voice work;
+they talk to each other across the internet. Each online feature has an **on/off switch**, so if the cloud computer
+is turned off, the English part keeps working normally.
+
+**Two technical decisions worth mentioning:**
+
+- **Why a cloud GPU, not the laptop?** The translation model simply can't run on an ordinary laptop — it needs the
+  specialised hardware. Hosting it in the cloud and calling it over the internet keeps the laptop a light client.
+- **Why we changed the voice model.** Our first choice of voice model required a different version of a key
+  software library than the translation model did, and our cloud computer only allows **one shared setup** — so the
+  two couldn't live together. We switched to a voice model that uses the **same software** as the translator, which
+  let everything run side by side.
+
+**One honest caveat:** the current link to the cloud computer is a **temporary one**. It's perfect for showing the
+demo, but its address changes and it stops when the cloud computer sleeps — a real, always-on service would need a
+permanent setup.
+
+---
+
+## 4. Where the project stands
+
+| Capability | Status |
+|---|---|
+| English answers with real sources, and safe "I'm not sure" | ✅ Working — this is the live demo |
+| The law library (now including data protection and insurance) | ✅ Working |
+| Answering in Hausa / Yorùbá by text | ✅ Working (needs the cloud computer on) |
+| Automatically detecting a typed language | ✅ Working |
+| Listening to spoken questions | ✅ Working |
+| Reading answers aloud (Hausa / Yorùbá / English) | 🟡 Built, waiting for the cloud computer |
 | Igbo translation and voice | ⚠️ Not reliable yet |
-| A permanent, real-world setup | ❌ Not ready — this is a demo |
+| A permanent, real-world deployment | ❌ Not ready — this is a demo/research build |
 
 ---
 
-## 5. How to show it (a 5-minute demo)
+## 5. A five-minute demo
 
-1. **Ask an English question** — *"What must police tell me when they arrest me?"* → show the answer and the
-   **source card** (the real law it used).
-2. **Show it being careful** — ask something silly (*"best jollof recipe?"*) → it politely says no. Ask a legal
-   topic it doesn't have → it says *"I couldn't find this in the law."*
-3. **Quick word answer** — type *"what does bail mean?"* → it answers in about a second.
-4. **Nigerian language** — pick **Hausa**, ask a Hausa question → it answers **in Hausa**, with the English sources.
-5. **Voice** (if the cloud computer is on) — **speak** a question, then press **Listen** to hear the answer.
-6. **The charts page** — show simple usage charts. (It never saves what people typed — privacy by design.)
+1. **An English question** — *"What must police tell me when they arrest me?"* — then point to the **source card**
+   showing the exact law it used.
+2. **Being careful** — ask something off-topic (*"best jollof recipe?"*) and it politely declines; ask a legal area
+   it doesn't have and it answers *"I couldn't find this in the law."*
+3. **An instant answer** — type *"what does bail mean?"* and it replies in about a second.
+4. **A Nigerian language** — switch to **Hausa**, ask a Hausa question, and it answers **in Hausa**, with the
+   English sources still shown.
+5. **Voice** (if the cloud computer is on) — **speak** a question, then press **Listen** to hear the answer read
+   aloud.
+6. **The analytics page** — show simple usage and timing charts. (It never stores what people typed — privacy by
+   design.)
 
 ---
 
-## 6. What it still can't do — and why (being honest)
+## 6. Honest limitations — and why
 
-Each limit comes with the reason behind it:
-
-- **Answers can be slow (up to about 2 minutes), and it's sometimes too careful.**
-  *Why:* the "brain" is a **small AI running on a laptop**, not a big cloud one — so it thinks slowly, and its
-  safety rules are strict, so now and then it says *"I'm not sure"* when it could have answered.
+- **Answers can be slow (up to about two minutes), and it is sometimes over-cautious.**
+  *Why:* the answering AI is a **small model running on a laptop**, not a powerful cloud model, so it thinks slowly;
+  and its safety rules are strict, so now and then it declines a question it could have answered.
 
 - **Yorùbá is weaker than Hausa, and Igbo isn't reliable yet.**
-  *Why:* the Nigerian translation AI (**N-ATLaS**) learned from **much more Hausa** than Yorùbá or Igbo, and there
-  isn't a good open **Igbo voice** model yet.
+  *Why:* the Nigerian translation model was trained on **far more Hausa** than Yorùbá or Igbo, and there isn't yet a
+  solid open model for Igbo voice.
 
-- **The Nigerian-language and voice parts only work when the cloud computer is on.**
-  *Why:* those models are **too big to run on a laptop**, so they live on a **rented cloud computer**. If it's
-  switched off, those features pause — but the English part still works on its own.
+- **The Nigerian-language and voice features only work while the cloud computer is on.**
+  *Why:* those models are **too large for a laptop**, so they live on a rented cloud GPU; if it's off, those
+  features pause (English keeps working).
 
-- **The internet link to the cloud computer is temporary.**
-  *Why:* we use a **free, temporary link** to reach it; its address changes and it stops when the cloud computer
-  sleeps — fine for a demo, but it needs a permanent setup for real daily use.
+- **The link to the cloud computer is temporary.**
+  *Why:* we use a **free, temporary internet link**; its address changes and it stops when the machine sleeps —
+  fine for a demo, but not for everyday use.
 
-- **We couldn't run every model at the same time.**
-  *Why:* we had **one cloud computer with limited memory**, so some models didn't fit together — we had to pick a
-  **lighter voice model** that shares the space.
+- **We couldn't run every model at once.**
+  *Why:* we had **one cloud computer with limited memory**, so some models didn't fit together and we chose a
+  lighter voice model that shares the space.
 
-- **The test scores are a rough snapshot, not a promise.**
-  *Why:* the test used only **31 questions written by the team**, so it gives a general idea, not a guarantee.
+- **The test scores are a snapshot, not a guarantee.**
+  *Why:* the test used only **31 questions written by the team**, which gives a general sense rather than a promise.
 
-- **The automatic test can't check whether the law is explained correctly.**
-  *Why:* it only checks **behaviour** (did it show a source? did it refuse the right things?). Deciding whether the
-  **law itself is right** needs a **real lawyer**.
+- **The automatic test can't confirm the law is explained correctly.**
+  *Why:* it only checks **behaviour** (sources cited, right refusals); judging legal correctness needs a **real
+  lawyer**.
 
-- **This is a school/demo project, not a finished product.**
-  *Why:* parts still need **checking the sources are genuine, a permanent setup, and legal review** before anyone
-  should rely on it for real legal advice.
+- **This is a research/demo build, not a finished product.**
+  *Why:* parts still need **source verification, a permanent setup, and legal review** before anyone should rely on
+  it for actual legal advice.
 
 ---
 
-## 7. The teams at a glance
+## 7. Tools we built on
 
-| Team | What they made |
-|---|---|
-| Team 1 — Law Library | Collected and cleaned the real Nigerian laws |
-| Team 2 — The Brain | Finds answers from the law, checks them, and built the screen |
-| Team 3 — Translator | Makes it work in Hausa and Yorùbá |
-| Team 4 — Voice | Lets you talk to it and hear it talk back |
-| Team 5 — Testers | Measured how well it works |
-
-*Built using free, open tools and Nigerian AI models (N-ATLaS for translation, NCAIR for listening, and open
-text-to-speech for the voice).*
+Free and open software and Nigerian AI models: a local small language model and search database for the English
+engine, a Nigerian translation model (**N-ATLaS**, by Awarri / NCAIR), Nigerian speech-recognition models (NCAIR),
+an open text-to-speech model for the voice, and a standard web framework for the chat screen.
