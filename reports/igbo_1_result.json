@@ -1,1 +1,6 @@
-{"text":"ee m riri ọkpa ka afọ jum","language":"ha","duration":3.66,"model":"omniasr-ctc-1b"}
+{
+  "text": "ee m riri ọkpa ka afọ jum",
+  "language": "ha",
+  "duration": 3.66,
+  "model": "omniasr-ctc-1b"
+}

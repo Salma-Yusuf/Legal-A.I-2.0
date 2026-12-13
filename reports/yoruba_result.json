@@ -1,1 +1,6 @@
-{"text":"niyẹ ṣẹ́ orin kan ni goje ní àwojọ awusá","language":"ha","duration":3.6,"model":"omniasr-ctc-1b"}
+{
+  "text": "niyẹ ṣẹ́ orin kan ni goje ní àwojọ awusá",
+  "language": "ha",
+  "duration": 3.6,
+  "model": "omniasr-ctc-1b"
+}
