@@ -20,9 +20,11 @@ def ask_in_language(question, language="english", history=None, filters=None):
 
     from assistant import translate
 
-    # Auto-detect: figure out the language from the question text itself.
+    # Auto-detect (typed text only): local GlotLID detector first — instant and
+    # works offline — falling back to N-ATLaS, then English, if it can't tell.
     if lang == "auto":
-        lang = translate.detect_language(question)
+        from assistant import language_detect
+        lang = language_detect.detect(question) or translate.detect_language(question)
 
     # English -> the normal pipeline, unchanged (no translation round-trips).
     if lang == "english":
