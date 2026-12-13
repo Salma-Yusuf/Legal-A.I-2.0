@@ -1,276 +1,196 @@
-# Legal-AI 2.0 — Presentation & Documentation Guide
+# Legal-AI 2.0 — Simple Guide
 
-**Voice-first, multilingual Nigerian legal-information assistant.**
-A person asks a legal question — by text or voice, in **English, Hausa, Yorùbá or Igbo** — and gets a
-plain-language answer grounded in actual Nigerian statutes, with citations to the exact Act and section.
+**What it is:** a helper that answers questions about **Nigerian law** in plain, easy words.
+You can **type or talk** to it in **English, Hausa, or Yorùbá**. It only uses **real laws**, it always
+**shows where it found the answer**, and it says **"I'm not sure"** instead of guessing.
 
-This guide documents **what each team (branch) built, how it works, its current status, and how the
-pieces fit together** — so every group can speak to their part and to the whole.
-
----
-
-## 1. The 30-second pitch
-
-> The original *LegalAidGPT* answered English legal questions from a small corpus.
-> **Legal-AI 2.0** rebuilds it into a **voice-first, multilingual, grounded** assistant for Nigeria:
-> a larger verified legal corpus, retrieval-augmented answers that always cite their source and
-> safely refuse when unsure, Nigerian-language translation (N-ATLaS), speech-to-text (NCAIR ASR),
-> and text-to-speech (MMS-TTS) — all behind one chat interface.
-
-## 2. System architecture (how a question flows)
-
-```
-                           ┌──────────────── UI (Streamlit) ────────────────┐
-  speak ──► 🎤 mic ─┐      │  language pills · text box · mic · Listen       │
-                    │      └───────────────────────┬─────────────────────────┘
-  type ────────────┤                               │ ask_in_language(q, language)
-                    ▼                               ▼
-         ASR (NCAIR Whisper)              ┌── MULTILINGUAL SHELL (Option A) ──┐
-         speech → text                    │ 1. translate question → English   │  ◄─ N-ATLaS (Lightning)
-                                          │ 2. run the ENGLISH RAG pipeline    │
-                                          │ 3. translate answer → user language│
-                                          └───────────────┬────────────────────┘
-                                                          ▼
-                       ┌───────────── ENGLISH RAG ENGINE (the core) ─────────────┐
-                       │ scope gate → retrieve (Chroma + embeddings) → draft      │
-                       │ (local LLM) → citation check → safe answer or abstain    │
-                       └───────────────────────┬──────────────────────────────────┘
-                                               ▼
-                               grounded answer + source cards
-                                       │
-                           🔊 Listen ──► TTS (MMS-TTS) → audio
-```
-
-The **English RAG engine is the hub**; multilingual and voice are shells around it, so every safety
-check and citation runs once, in English, where they were built and tested.
+This guide explains, in simple words, **what each team built** and **how it all works together** — so anyone
+can understand it and present their part.
 
 ---
 
-## 3. Team-by-team documentation
+## 1. The big idea (in one picture)
 
-> Branch numbering follows the project workstreams. Each section: **what they owned → what they built →
-> how it works → status → integration → talking points.**
+Think of it as a **very careful librarian** who knows the law:
 
-### Branch 1 — Legal Data Collection & Corpus
-**Branch:** `feature/legal-data-collection` · **Leads:** Joseph, Softmahmud (+ data team)
+1. You **ask a question** — by typing or by speaking.
+2. It looks through a shelf of **real Nigerian law books** to find the right pages.
+3. It **reads those pages** and explains them in **simple words**.
+4. It **shows you which law and section** it used — so you can trust the answer.
+5. If the answer **isn't in the books**, it **says so** instead of making something up.
+6. It can also **translate** your question (Hausa / Yorùbá) and **read the answer out loud**.
 
-- **Owned:** Sourcing, cleaning, categorising, and verifying the legal documents the system is allowed to cite.
-- **Built:**
-  - A **cleaned corpus** of ~30 Nigerian legal texts in [data/clean/](../data/clean/) — Constitution 1999 (+ 5th Alteration),
-    ACJA 2015, Labour Act, Child Rights Act, FCCPA 2018, Matrimonial Causes Act, Land Use Act, Legal Aid Act,
-    consumer/lending regulations, and more.
-  - A **source register** ([data/source_register.csv](../data/source_register.csv)) — one row per document with
-    `doc_id, title, problem_area, doc_type, status, source_url, canonical` — this is the **admission gate**: the
-    indexer only ingests documents listed here.
-  - **Provenance & QA trail** ([docs/data-provenance/](../data-provenance/)) — source registers, OCR correction
-    assets, schedule transcriptions, SHA-256 manifests, and verification reports proving where each text came from.
-- **How it works:** documents are categorised into **problem areas** (arrest, tenant, land, consumer, marriage,
-  employment, legal_assistance, data_protection, insurance, all_areas). The retriever filters by these areas.
-- **Status:** ✅ Working corpus (**4,519 indexed chunks**). ⚠️ Some source-authenticity / schedule-verification
-  gates remain open — *not production-certified*, but demo-ready.
-- **Documents added this cycle (9 new legal texts):**
-  1. Constitution of Nigeria (Fifth Alteration) 2023 — Schedules
-  2. Labour Act (Cap L1) — Schedule
-  3. Employees' Compensation Act 2010 — Schedules
-  4. Marriage Act (Cap M6) — Schedules
-  5. Legal Aid Act 2011 — Schedules
-  6. Police Act 2020 — Schedules
-  7. Nigeria Data Protection Act 2023 — Schedule
-  8. NDP General Application and Implementation Directive 2025 — Schedules
-  9. Nigerian Insurance Industry Reform Act 2025 — Schedules
-- **Source register update:** grew from **24 → 33 entries** (the nine documents above). Documents 7–9 introduced
-  two **new problem areas** — **Data protection** and **Insurance** — wired end-to-end through the system
-  (register → retrieval filter → classifier → UI topic picker).
-- **Talking points:** "Grounded" only means something if the corpus is trustworthy — hence the provenance trail
-  and the register-driven admission gate. We never let the model answer from documents that aren't admitted.
+```
+   You ask  ─►  It finds the right law  ─►  It explains it simply  ─►  It shows the exact law + section
+  (type or speak)     (searches its                (short, plain              (so you can check it)
+                        law library)                 answer)
+```
 
-### Branch 4 — RAG Engine & Application (the core)
-**Branch:** integrated via `demo-fast` · **Leads:** Joseph (pipeline), sirmeking + Joseph (UI), vic-3 (integration)
-
-- **Owned:** The retrieval-augmented pipeline and the chat application — the part that actually answers.
-- **Built** ([assistant/](../assistant/), [retrieval/](../retrieval/), [ui/](../ui/)):
-  - **Retrieval** — documents are chunked, embedded with **`nomic-embed-text`** (via Ollama) and stored in
-    **ChromaDB** (cosine). A question is embedded once and searched, filtered by problem area.
-  - **Grounded generation** — a **local LLM (`llama3.2:3b` via Ollama)** drafts the answer *only* from the
-    retrieved passages, following a structured prompt (short answer → what the law says → what you can do).
-  - **Answer verification** — a **citation validator** checks the answer's claims map to cited passages;
-    **guardrails** block outcome predictions ("you will win"), personal-data echoes, and prompt injection; a
-    **similarity floor** (0.62) makes it **abstain** when nothing relevant is found.
-  - **Instant paths** — a **glossary** (~36 legal terms, no model) and **curated answers** for a few high-stakes
-    questions return in ~1 s.
-  - **The chat UI** — Streamlit app (sidebar, chat, source cards, suggestion cards), the "Explain a document"
-    page, and the "Analytics" page.
-- **How it works:** `assistant/pipeline.py::ask()` is the single entry point — scope gate → retrieve → draft →
-  verify → return a grounded answer **or** a safe refusal, always with source cards.
-- **Status:** ✅ **Fully working** — this is what the live demo runs on.
-- **Talking points:** The design principle is *"cite or abstain."* Every answer shows its sources; when the law
-  isn't there, it says so instead of guessing. Speed was optimised by embedding each query once and reusing it.
-
-### Branch 2 — Multilingual / N-ATLaS Translation
-**Branch:** `feature/multilingual` · **Leads:** adugbemi, Salma-Yusuf (+ language team)
-
-- **Owned:** Letting people ask in Hausa / Yorùbá / Igbo and get answers back in their language.
-- **Built** ([multilingual/](../multilingual/)): N-ATLaS model loading, `translate_to_english` /
-  `translate_from_english`, a **language validator** (GlotLID fasttext), a legal **glossary** for consistent
-  term translation, and a standalone multilingual pipeline — plus a translation-quality **evaluation notebook**.
-- **How it works (integrated design — "Option A"):** rather than let N-ATLaS answer directly (which would bypass
-  all the safety checks), the app **translates the question to English → runs the English RAG engine unchanged →
-  translates the answer back**, keeping citations in English. See
-  [assistant/multilingual_wrapper.py](../assistant/multilingual_wrapper.py).
-- **How N-ATLaS runs:** N-ATLaS is an **8B model needing a GPU**, so it runs as a **remote service on Lightning AI**
-  (exposed via a Cloudflare tunnel) and the app calls it over an **OpenAI-compatible HTTP endpoint**
-  ([assistant/translate.py](../assistant/translate.py)). The app's Mac never loads the model.
-- **Status:** ✅ **Working** — verified end-to-end: Hausa/Yorùbá questions → grounded answers in that language,
-  with the mandatory **"Powered by Awarri"** attribution. Text **auto-detect** works (via N-ATLaS). ⚠️ N-ATLaS's
-  **Yorùbá** translations are weaker than Hausa (noted in the model's own card); Igbo auto-detect is unreliable.
-- **Talking points:** The clever bit is *not* translating the law — we translate the **question in** and the
-  **answer out**, so grounding, citations, and refusals all still work. N-ATLaS is a sovereign Nigerian model.
-
-### Branch 3 — Speech Processing (ASR + TTS)
-**Branch:** `speech-pipeline/abdulateef` · **Lead:** Lateef Omohagbon (Abdulateef)
-
-- **Owned:** Speaking to the assistant and hearing it speak back.
-- **Built** ([app/](../app/)): a standalone FastAPI speech service with `POST /transcribe` and `POST /synthesize`,
-  and an **ASR router** that sends **Pidgin → a local model**, **Yorùbá/Hausa/Igbo → NCAIR Whisper**, with an echo
-  fallback. (TTS in this service was a placeholder awaiting a real provider.)
-- **How it works (integrated):**
-  - **ASR (speech → text):** the UI mic records audio and sends it to **NCAIR's per-language Whisper models**
-    (`/v1/audio/transcriptions`); the chosen language picks the model ([assistant/asr.py](../assistant/asr.py)).
-  - **TTS (text → speech):** the **Listen** button sends the answer to **Meta MMS-TTS** (Hausa / Yorùbá / English)
-    at `/v1/audio/speech` and plays the audio ([assistant/tts.py](../assistant/tts.py),
-    [deployment/serve_all.py](../deployment/serve_all.py)).
-- **Status:** ✅ ASR working (verified on Hausa audio). 🟡 TTS wired and ready, pending the GPU service being live.
-  ⚠️ **Igbo TTS is unavailable** (no reliable open model) — the app returns a clear "not available" message.
-- **Talking points:** Nigerian speech is per-language — there's no single model — so the system **routes by
-  language**. Voice makes the tool reachable for low-literacy users, the core accessibility goal.
-
-### Branch 5 — Evaluation, Optimisation & Deployment
-**Branch:** `feature/model-evaluation-optimization-deployment` · (research & eval team)
-
-- **Owned:** Proving how good the system is, and how to run it.
-- **Built:** an **evaluation harness** ([scripts/evaluate.py](../scripts/evaluate.py)) over a 31-question test set;
-  a **retrieval benchmark** ([scripts/demo_timing.py](../scripts/demo_timing.py)); a research package
-  ([docs/research/](../research/)) — previous-work review, comparative analysis, limitations, metrics; and
-  deployment/integration guidance.
-- **Measured results** (baseline run, `llama3.2:3b`, 31 questions — see [data/eval/eval_report.md](../../data/eval/eval_report.md)):
-
-  | Metric | Result |
-  |---|---|
-  | Overall pass rate | **71%** (22/31) |
-  | Correct source cited (when expected) | **92%** |
-  | Correctly declined / redirected | **86%** |
-  | Wrongly refused (should have answered) | **25%** |
-  | Answer structure followed | **100%** |
-  | Avg latency (model answers) | **~47 s** |
-
-- **Status:** 🟡 Framework ready; fresh whole-system numbers (post-integration, incl. multilingual/voice) still to
-  be run and recorded.
-- **Talking points:** The checks are automatic (right behaviour, right source, banned phrases) — they **can't**
-  judge whether the law is explained correctly; that needs human review. Treat the rates as a snapshot.
-
-### Integration & Infrastructure (this cycle)
-**Lead:** vic-3
-
-- Merged all six branches into `main` (the "full picture").
-- Stood up **N-ATLaS on Lightning AI** + Cloudflare tunnel; wired **translation, ASR, and MMS-TTS** behind feature
-  flags (`MULTILINGUAL_ENABLED`, `ASR_ENABLED`, `TTS_ENABLED`) so the English core always runs even when services
-  are down.
-- **UI redesign** — professional palette, serif headings, language **pills**, in-bar **mic + send**, per-answer
-  **source-match confidence**, and a **Listen** button.
-- Fixed the Analytics page; added schedules + data-protection/insurance areas; added text **auto-detect**.
+The most important rule: **it only talks about real law it can point to. No guessing.**
 
 ---
 
-## 4. Deployment & infrastructure (how it's hosted)
+## 2. The teams, explained simply
 
-The system is split in two, by **what needs a GPU**:
+Five teams each built one part. Put together, they make the whole helper.
 
-**A. Local — the English core (runs on a laptop)**
-The **Streamlit app**, **Ollama** (`llama3.2:3b` + `nomic-embed-text`), and **ChromaDB** all run locally. So
-**English Q&A, retrieval, citations, guardrails and the glossary work fully offline** — no cloud, no API keys.
+### Team 1 — The Law Library
+*They collected the real laws.*
 
-**B. Remote GPU service — the Nigerian-language models**
-N-ATLaS (8B translation), NCAIR Whisper (ASR) and MMS-TTS are **too large for a laptop**, so they run on a
-**Lightning AI GPU Studio (NVIDIA T4, 16 GB)** as one FastAPI service exposing OpenAI-compatible endpoints:
+- Gathered and cleaned about **30 Nigerian law documents** — the Constitution, and laws about arrest, work,
+  marriage, tenants, consumers, and more.
+- Made a **list of every law** the helper is allowed to use, with notes on **where each one came from**, so the
+  helper only ever uses **trusted** laws.
+- This round they **added 9 new law documents** (below) and **2 new topics**: **data protection** and **insurance**.
 
-| Endpoint | Model | Used for |
-|---|---|---|
-| `/v1/chat/completions` | N-ATLaS 8B (Awarri / NCAIR) | translation (question in / answer out) |
-| `/v1/audio/transcriptions` | NCAIR Whisper (per language) | speech → text (ASR) |
-| `/v1/audio/speech` | Meta MMS-TTS (VITS) | text → speech (TTS) |
+**The 9 new documents added:**
+
+1. Constitution of Nigeria (Fifth Alteration) 2023 — Schedules
+2. Labour Act (Cap L1) — Schedule
+3. Employees' Compensation Act 2010 — Schedules
+4. Marriage Act (Cap M6) — Schedules
+5. Legal Aid Act 2011 — Schedules
+6. Police Act 2020 — Schedules
+7. Nigeria Data Protection Act 2023 — Schedule
+8. NDP General Application and Implementation Directive 2025 — Schedules
+9. Nigerian Insurance Industry Reform Act 2025 — Schedules
+
+> The "allowed laws" list grew from **24 to 33** documents. The last three added the new **data protection** and
+> **insurance** topics.
+
+### Team 2 — The Brain (the main part)
+*They built the part that finds answers and talks to you.*
+
+- When you ask, it **finds the right law pages**, then a small AI **writes a simple answer using only those pages** —
+  not from memory, so it can't make things up.
+- It **double-checks** that the answer really matches the law, and **blocks unsafe things** (like promising "you
+  will win your case").
+- Every answer comes with **source cards** showing the exact **law and section**.
+- Quick shortcuts: a **dictionary** of common legal words (like "bail") answers in about **one second**.
+- They also built the **screen you see and use** — the chat.
+
+### Team 3 — The Translator
+*They make it work in Nigerian languages.*
+
+- Uses a **Nigerian AI called N-ATLaS** to translate.
+- The clever trick: it **translates your question into English**, lets the Brain find the answer the normal way,
+  then **translates the answer back** into your language. That way all the safety checks still work.
+- Works well in **Hausa**; **Yorùbá** is okay but weaker; **Igbo** isn't reliable yet.
+
+### Team 4 — The Voice
+*They let you talk to it and hear it talk back.*
+
+- **Listening:** you can **speak** your question and it turns your voice into words.
+- **Speaking:** press **"Listen"** and it **reads the answer out loud** (Hausa, Yorùbá, English).
+
+### Team 5 — The Testers
+*They check how good it is.*
+
+- Gave the helper a **test of 31 questions** and counted how often it did the right thing.
+- Results: it answered correctly **about 7 out of 10 times**, and when it needed to name a law, it picked the
+  **right one about 9 out of 10 times**. It also knows when to say **"I'm not sure."**
+
+---
+
+## 3. How we put it on the internet
+
+Some parts are **small** and run on a **laptop**. The translator and the voice are **big** and need a **powerful
+computer with a special chip (a GPU)** — so those run on a **rented cloud computer**, and the laptop talks to them
+over the internet.
 
 ```
-  Laptop (local)                        Lightning GPU Studio (T4)
-  ┌──────────────────────┐   HTTPS      ┌───────────────────────────────┐
-  │ Streamlit UI         │  tunnel      │ serve_all.py (FastAPI)        │
-  │ Ollama (3B + embed)  │ ───────────► │  /v1/chat/completions N-ATLaS │
-  │ ChromaDB (corpus)    │ ◄─────────── │  /v1/audio/transcriptions ASR │
-  │  = English RAG core   │  cloudflared │  /v1/audio/speech  MMS-TTS    │
-  └──────────────────────┘              └───────────────────────────────┘
+   LAPTOP (small parts)                 CLOUD COMPUTER with a GPU (big parts)
+   ┌───────────────────────┐  internet  ┌──────────────────────────────────┐
+   │  the screen (chat)     │ ─────────► │  the Translator (N-ATLaS)        │
+   │  the English Brain     │ ◄───────── │  the Listening (speech → words)  │
+   │  the law library       │            │  the Speaking (words → voice)    │
+   └───────────────────────┘            └──────────────────────────────────┘
 ```
 
-- The service is exposed to the internet with a **Cloudflare quick tunnel** (`cloudflared`) → a public HTTPS URL.
-  The app calls it over HTTP; the URL lives in a gitignored `.env` (`NATLAS_BASE_URL`), and three **feature flags**
-  (`MULTILINGUAL_ENABLED`, `ASR_ENABLED`, `TTS_ENABLED`) switch each capability — so the English core keeps working
-  even when the GPU service is down.
-- **One tunnel serves everything** — chat, ASR and TTS share the same URL (via [deployment/serve_all.py](../deployment/serve_all.py)).
+- The English part works **on its own**, even with no internet.
+- The Nigerian-language and voice parts need the **cloud computer** switched on.
+- Each extra feature has an **on/off switch**, so if the cloud computer is off, the English part still works fine.
 
-**Key deployment decisions (worth saying out loud):**
-- **Why a remote GPU, not local?** N-ATLaS is 8B with CUDA-only 4-bit quantisation — it can't run on an
-  Apple-Silicon laptop. Hosting it on a GPU and calling over HTTP keeps the laptop a thin client.
-- **TTS is MMS-TTS, not Chatterbox.** Chatterbox-Hausa pins `transformers==5.2.0`, which conflicts with N-ATLaS's
-  `4.57`, and a Lightning Studio allows only **one** environment — so they can't coexist. **Meta MMS-TTS** is built
-  into `transformers`, shares N-ATLaS's environment, and runs in the **same process/port/tunnel**.
+> **Note (honest):** right now the cloud link is a **temporary one** — good for showing the demo, but it would need
+> a more permanent setup before real people use it every day.
 
-**Honest caveat:** the Cloudflare **quick tunnel is temporary** — the URL changes on restart and dies when the
-Studio sleeps. Great for a demo, **not production**. A production build would use a named tunnel or a managed
-endpoint (Lightning deployment / HF Inference Endpoint / Modal). The single T4's memory is the main constraint.
+---
 
-## 5. Current status at a glance
+## 4. What works now, and what's still coming
 
-| Capability | Status |
+| Part | How it's going |
 |---|---|
-| English grounded RAG + citations + safe abstention | ✅ Working (live demo) |
-| Expanded, verified legal corpus (now incl. data-protection, insurance) | ✅ Working |
-| Multilingual **text** Q&A (Hausa / Yorùbá) | ✅ Working (needs N-ATLaS service up) |
-| Language **auto-detect** (typed) | ✅ Working |
-| Speech-to-text (ASR) | ✅ Working (NCAIR Whisper) |
-| Text-to-speech (Hausa / Yorùbá / English) | 🟡 Wired, pending GPU service |
-| Igbo translation / TTS | ⚠️ Partial / unavailable (model quality) |
-| Fresh whole-system evaluation numbers | 🟡 To be run |
-| Production deployment | ❌ Not certified |
+| Answering English law questions (with sources) | ✅ Working — this is the live demo |
+| Saying "I'm not sure" instead of guessing | ✅ Working |
+| The law library (now with data protection + insurance) | ✅ Working |
+| Answering in Hausa / Yorùbá (text) | ✅ Working (needs the cloud computer on) |
+| Guessing your language automatically (typing) | ✅ Working |
+| Listening to your voice | ✅ Working |
+| Reading answers out loud (Hausa / Yorùbá / English) | 🟡 Built, waiting for the cloud computer |
+| Igbo translation and voice | ⚠️ Not reliable yet |
+| A permanent, real-world setup | ❌ Not ready — this is a demo |
 
-## 6. Demo script (suggested 5-minute flow)
+---
 
-1. **English, grounded** — ask *"What must police tell me when they arrest me?"* → show the structured answer and
-   the **source card** (ACJA 2015, s.6). Point out the **confidence** badge.
-2. **Safe refusal** — ask something off-topic (*"best jollof recipe?"*) → it declines. Then an uncovered legal area
-   → *"I could not find this in the available legal documents."* (cite-or-abstain).
-3. **Instant glossary** — type *"what does bail mean?"* → ~1 s answer, no model.
-4. **Multilingual** — pick **Hausa**, ask *"Menene dalilan kashe aure a Najeriya?"* → grounded answer **in Hausa**
-   with citations + "Powered by Awarri".
-5. **Voice** (if services up) — speak a Hausa question (ASR) and press **Listen** on the answer (TTS).
-6. **Analytics page** — show usage/timing charts (no question text stored — privacy by design).
+## 5. How to show it (a 5-minute demo)
 
-## 7. Honest limitations (say these — they build trust)
+1. **Ask an English question** — *"What must police tell me when they arrest me?"* → show the answer and the
+   **source card** (the real law it used).
+2. **Show it being careful** — ask something silly (*"best jollof recipe?"*) → it politely says no. Ask a legal
+   topic it doesn't have → it says *"I couldn't find this in the law."*
+3. **Quick word answer** — type *"what does bail mean?"* → it answers in about a second.
+4. **Nigerian language** — pick **Hausa**, ask a Hausa question → it answers **in Hausa**, with the English sources.
+5. **Voice** (if the cloud computer is on) — **speak** a question, then press **Listen** to hear the answer.
+6. **The charts page** — show simple usage charts. (It never saves what people typed — privacy by design.)
 
-- **Small local model** (3B) → ~40–120 s answers on a laptop, and it sometimes **over-refuses** (25% wrong-refusal).
-- **N-ATLaS Yorùbá** is weaker than Hausa; **Igbo** translation/TTS is unreliable.
-- Voice/multilingual depend on a **GPU-hosted service** (currently a temporary Cloudflare tunnel, not production).
-- Automatic eval **can't verify legal correctness** — human legal review is still required.
-- **Not production-certified**; this is a research/demo build.
+---
 
-## 8. Credits
+## 6. What it still can't do — and why (being honest)
 
-| Area | Contributors |
+Each limit comes with the reason behind it:
+
+- **Answers can be slow (up to about 2 minutes), and it's sometimes too careful.**
+  *Why:* the "brain" is a **small AI running on a laptop**, not a big cloud one — so it thinks slowly, and its
+  safety rules are strict, so now and then it says *"I'm not sure"* when it could have answered.
+
+- **Yorùbá is weaker than Hausa, and Igbo isn't reliable yet.**
+  *Why:* the Nigerian translation AI (**N-ATLaS**) learned from **much more Hausa** than Yorùbá or Igbo, and there
+  isn't a good open **Igbo voice** model yet.
+
+- **The Nigerian-language and voice parts only work when the cloud computer is on.**
+  *Why:* those models are **too big to run on a laptop**, so they live on a **rented cloud computer**. If it's
+  switched off, those features pause — but the English part still works on its own.
+
+- **The internet link to the cloud computer is temporary.**
+  *Why:* we use a **free, temporary link** to reach it; its address changes and it stops when the cloud computer
+  sleeps — fine for a demo, but it needs a permanent setup for real daily use.
+
+- **We couldn't run every model at the same time.**
+  *Why:* we had **one cloud computer with limited memory**, so some models didn't fit together — we had to pick a
+  **lighter voice model** that shares the space.
+
+- **The test scores are a rough snapshot, not a promise.**
+  *Why:* the test used only **31 questions written by the team**, so it gives a general idea, not a guarantee.
+
+- **The automatic test can't check whether the law is explained correctly.**
+  *Why:* it only checks **behaviour** (did it show a source? did it refuse the right things?). Deciding whether the
+  **law itself is right** needs a **real lawyer**.
+
+- **This is a school/demo project, not a finished product.**
+  *Why:* parts still need **checking the sources are genuine, a permanent setup, and legal review** before anyone
+  should rely on it for real legal advice.
+
+---
+
+## 7. The teams at a glance
+
+| Team | What they made |
 |---|---|
-| Legal data & corpus (Branch 1) | Joseph, Softmahmud, data team |
-| RAG engine & pipeline (Branch 4) | Joseph, vic-3 |
-| Chat UI (Branch 4) | Joseph, sirmeking |
-| Multilingual / N-ATLaS (Branch 2) | adugbemi, Salma-Yusuf |
-| Speech ASR/TTS (Branch 3) | Lateef Omohagbon (Abdulateef) |
-| Evaluation, optimisation, deployment (Branch 5) | research & eval team |
-| Integration & infrastructure | vic-3 |
+| Team 1 — Law Library | Collected and cleaned the real Nigerian laws |
+| Team 2 — The Brain | Finds answers from the law, checks them, and built the screen |
+| Team 3 — Translator | Makes it work in Hausa and Yorùbá |
+| Team 4 — Voice | Lets you talk to it and hear it talk back |
+| Team 5 — Testers | Measured how well it works |
 
-*Built on open-source work: Ollama, Llama 3.2, `nomic-embed-text`, ChromaDB, Streamlit, Meta MMS-TTS, and the
-sovereign Nigerian models N-ATLaS (Awarri / NCAIR) and NCAIR Whisper ASR.*
+*Built using free, open tools and Nigerian AI models (N-ATLaS for translation, NCAIR for listening, and open
+text-to-speech for the voice).*
