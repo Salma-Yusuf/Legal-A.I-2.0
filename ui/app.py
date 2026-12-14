@@ -18,6 +18,7 @@ The backend is only touched in two places: `ask(...)` in section 6, and the valu
 read from assistant/config.py (topics, sample questions, disclaimer).
 """
 import html
+import json
 import re
 import sys
 import time
@@ -80,23 +81,73 @@ theme.inject(chat_css + "\n" + dynamic_css)
 #    st.session_state.chats   all chats, e.g. {"a1b2c3d4": {"title": ..., "messages": [...]}}
 #    st.session_state.order   chat ids, newest first
 #    st.session_state.current id of the chat being shown
-#    History lasts for the browser session only (a refresh starts empty).
+#    History is persisted to data/chat_history.json so it survives a page refresh/restart.
+HISTORY_PATH = Path(__file__).resolve().parent.parent / "data" / "chat_history.json"
+
+
+def _save_history() -> None:
+    """Persist chats to disk. Best-effort: never break the app over it."""
+    try:
+        HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
+        HISTORY_PATH.write_text(json.dumps({
+            "chats": st.session_state.chats,
+            "order": st.session_state.order,
+            "current": st.session_state.current,
+        }), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _load_history():
+    """Load persisted chats as (chats, order, current), or None if absent/corrupt."""
+    try:
+        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        chats, order = data["chats"], data["order"]
+        if not isinstance(chats, dict) or not isinstance(order, list):
+            return None
+        order = [cid for cid in order if cid in chats]       # drop any dangling ids
+        if not order:
+            return None
+        current = data.get("current")
+        return chats, order, (current if current in chats else order[0])
+    except Exception:
+        return None
+
+
 def start_new_chat() -> None:
     """Switch to an empty chat, creating one only if there is no empty chat already."""
     chats = st.session_state.chats
     for chat_id in st.session_state.order:
         if not chats[chat_id]["messages"]:
             st.session_state.current = chat_id
+            _save_history()
             return
     chat_id = uuid.uuid4().hex[:8]
     chats[chat_id] = {"title": "New chat", "messages": []}
     st.session_state.order.insert(0, chat_id)
     st.session_state.current = chat_id
+    _save_history()
 
 
-if "chats" not in st.session_state:        # very first run of this browser session
-    st.session_state.chats, st.session_state.order = {}, []
-    start_new_chat()
+def delete_chat(chat_id: str) -> None:
+    """Remove a chat; if it was the open one, fall back to another (or a fresh chat)."""
+    st.session_state.chats.pop(chat_id, None)
+    st.session_state.order = [c for c in st.session_state.order if c != chat_id]
+    if st.session_state.current == chat_id:
+        if st.session_state.order:
+            st.session_state.current = st.session_state.order[0]
+        else:
+            start_new_chat()
+    _save_history()
+
+
+if "chats" not in st.session_state:        # first run of this browser session
+    loaded = _load_history()
+    if loaded:
+        st.session_state.chats, st.session_state.order, st.session_state.current = loaded
+    else:
+        st.session_state.chats, st.session_state.order = {}, []
+        start_new_chat()
 
 chat = st.session_state.chats[st.session_state.current]
 messages = chat["messages"]                # [{"role": "user" | "assistant", "content": ...}, ...]
@@ -137,6 +188,18 @@ def show_answer(m: dict, stream: bool = False) -> None:
     for warning in m.get("warnings", []):
         show_notice(warning, "warn")
 
+    # If the typed language didn't match the selection, offer to re-ask in the detected language.
+    _mismatch = m.get("lang_mismatch")
+    if _mismatch and m.get("source_question") and _mismatch in config.LANGUAGES.values():
+        import hashlib
+        _labels = {code: label for label, code in config.LANGUAGES.items()}
+        _rk = "relang_" + hashlib.md5((m.get("content", "")[:40] + m["source_question"] + _mismatch)
+                                      .encode("utf-8")).hexdigest()[:10]
+        if st.button(f"Answer in {_labels.get(_mismatch, _mismatch)} instead", key=_rk):
+            st.session_state["langpills"] = _labels.get(_mismatch, "English")   # switch the language pill
+            st.session_state["pending"] = m["source_question"]                  # re-ask the same question
+            st.rerun()
+
     conf = m.get("confidence")
     if conf is not None:
         level, kind = ("Strong", "info") if conf >= 0.75 else (("Moderate", "info") if conf >= 0.62 else ("Weak", "warn"))
@@ -159,19 +222,56 @@ def show_answer(m: dict, stream: bool = False) -> None:
     elif not m.get("grounded", True):
         show_notice("No matching source was found, so no answer was generated from the law.", "info")
 
-    # Read the answer aloud (Chatterbox Hausa voice). Only when TTS is enabled.
+    # Verify the translation: reveal the English this answer was translated from.
+    _lang = (m.get("language") or "english").lower()
+    if config.MULTILINGUAL_ENABLED and _lang != "english" and (m.get("content") or "").strip():
+        import hashlib
+        _tkey = "eng_" + hashlib.md5(m["content"].encode("utf-8")).hexdigest()[:10]
+        if st.button("Show English", key=_tkey + "_btn",
+                     help="See the English behind this exchange — to check both translations"):
+            eng = m.get("english_answer")
+            if not eng:                                  # not stored (older message): translate live
+                from assistant import translate
+                try:
+                    with st.spinner("Translating…"):
+                        eng = translate.translate_to_english(m["content"], _lang)
+                except translate.NatlasUnavailable as exc:
+                    show_notice(f"Translation is unavailable right now ({exc}).", "warn")
+            st.session_state[_tkey] = eng or ""
+        if st.session_state.get(_tkey):
+            with st.container(border=True):
+                if m.get("english_question"):
+                    st.caption("Your question in English (what the engine searched on)")
+                    st.markdown(f"*{m['english_question']}*")
+                st.caption("Answer in English — compare with the translated answer above")
+                st.markdown(st.session_state[_tkey])
+
+    # Read the answer aloud. A brand-new answer (stream=True) is synthesised automatically;
+    # older answers keep a Listen button so we don't regenerate all history. For a translated
+    # answer we also produce the English audio, so the English version can be heard too.
     if config.TTS_ENABLED and m.get("grounded") and (m.get("content") or "").strip():
         import hashlib
-        _akey = "tts_" + hashlib.md5(m["content"].encode("utf-8")).hexdigest()[:10]
-        if st.button("Listen", key=_akey + "_btn", help="Read the answer aloud"):
-            from assistant import tts
-            try:
-                with st.spinner("Reading it aloud…"):
-                    st.session_state[_akey] = tts.synthesize(m["content"], m.get("language") or "english")
-            except tts.TtsUnavailable as exc:
-                show_notice(f"Audio is unavailable right now ({exc}).", "warn")
-        if st.session_state.get(_akey):
-            st.audio(st.session_state[_akey], format="audio/wav")
+
+        def _audio_player(text, lang, tag, autoplay, button_label, caption=None):
+            key = f"tts_{tag}_" + hashlib.md5(text.encode("utf-8")).hexdigest()[:10]
+            if key not in st.session_state:
+                if stream or st.button(button_label, key=key + "_btn", help="Read aloud"):
+                    from assistant import tts
+                    try:
+                        with st.spinner("Preparing audio…"):
+                            st.session_state[key] = tts.synthesize(text, lang)
+                    except tts.TtsUnavailable as exc:
+                        show_notice(f"Audio is unavailable right now ({exc}).", "warn")
+            if st.session_state.get(key):
+                if caption:
+                    st.caption(caption)
+                st.audio(st.session_state[key], format="audio/wav", autoplay=autoplay)
+
+        _lang = (m.get("language") or "english").lower()
+        _audio_player(m["content"], _lang, "main", autoplay=False, button_label="Listen")
+        if m.get("english_answer") and _lang != "english":          # translated answer -> English audio too
+            _audio_player(m["english_answer"], "english", "en", autoplay=False,
+                          button_label="Listen (English)", caption="English audio")
 
 
 # 5. SIDEBAR (TOP PART)
@@ -223,9 +323,27 @@ def answer_question(question: str) -> None:
             "urgent": result.get("urgent", False),
             "confidence": result.get("confidence"),
             "language": result.get("language"),
+            "english_answer": result.get("english_answer"),       # English source, for the Show English button
+            "english_question": result.get("english_question"),   # the question as the RAG engine saw it
         }
+
+        # Language check: run the typed text through GlotLID and warn if it doesn't
+        # match the selected language (detect() returns None when it can't tell).
+        from assistant import language_detect
+        detected = language_detect.detect(question)
+        if detected and detected != language_code:
+            labels = {code: label for label, code in config.LANGUAGES.items()}
+            answer["warnings"] = list(answer["warnings"]) + [
+                f"You selected {labels.get(language_code, language_code)}, but your question looks like "
+                f"{labels.get(detected, detected)}. Answering in "
+                f"{labels.get(language_code, language_code)} as selected — switch the language if that's wrong."
+            ]
+            answer["lang_mismatch"] = detected        # offer a one-click re-ask in this language
+            answer["source_question"] = question
+
         show_answer(answer, stream=True)
     messages.append(answer)
+    _save_history()                          # keep history across refreshes
 
 
 # 7. MAIN AREA
@@ -304,37 +422,54 @@ if _show_mic and audio is not None:
         st.session_state["last_audio"] = _fp
         from assistant import asr
         try:
-            if language_code == "auto":
-                show_notice("Auto-detect works for typed questions. For voice, pick a language.", "warn")
+            with st.spinner("Transcribing your speech..."):
+                _tr = asr.transcribe(_bytes, language_code)
+            if _tr:
+                st.session_state["pending"] = _tr
+                st.rerun()
             else:
-                with st.spinner("Transcribing your speech..."):
-                    _tr = asr.transcribe(_bytes, language_code)
-                if _tr:
-                    st.session_state["pending"] = _tr
-                    st.rerun()
-                else:
-                    show_notice("I couldn't make out any speech — please try again.", "warn")
+                show_notice("I couldn't make out any speech — please try again.", "warn")
         except asr.AsrUnavailable as exc:
             show_notice(f"Voice transcription is unavailable right now ({exc}).", "warn")
 
 
 # 8. SIDEBAR (BOTTOM PART)
 #    Runs after the answer so it always shows the latest chat.
+RECENT_LIMIT = 5
 with history_slot:
     chats_with_messages = [cid for cid in st.session_state.order if st.session_state.chats[cid]["messages"]]
     if chats_with_messages:
         st.markdown("<div class='side-title'>Recent</div>", unsafe_allow_html=True)
-        for chat_id in chats_with_messages:
-            title = st.session_state.chats[chat_id]["title"]
-            if chat_id == st.session_state.current:
-                st.markdown(f"<div class='hist-active'>{html.escape(title)}</div>", unsafe_allow_html=True)
-            elif st.button(re.sub(r"[*_`#\[\]]", "", title), key=f"chat_{chat_id}", use_container_width=True):
-                st.session_state.current = chat_id
+        show_all = st.session_state.get("show_all_chats", False)
+        visible = chats_with_messages if show_all else chats_with_messages[:RECENT_LIMIT]
+        if st.session_state.current in chats_with_messages and st.session_state.current not in visible:
+            visible = [st.session_state.current] + visible          # keep the open chat visible
+        for chat_id in visible:
+            title = re.sub(r"[*_`#\[\]]", "", st.session_state.chats[chat_id]["title"])
+            row, delcol = st.columns([5, 1])
+            with row:
+                if chat_id == st.session_state.current:
+                    st.markdown(f"<div class='hist-active'>{html.escape(title)}</div>", unsafe_allow_html=True)
+                elif st.button(title, key=f"chat_{chat_id}", use_container_width=True):
+                    st.session_state.current = chat_id
+                    _save_history()
+                    st.rerun()
+            with delcol:
+                if st.button("✕", key=f"del_{chat_id}", help="Delete this chat"):
+                    delete_chat(chat_id)
+                    st.rerun()
+        if len(chats_with_messages) > RECENT_LIMIT:
+            if show_all and st.button("Show fewer", key="recent_fewer", use_container_width=True):
+                st.session_state.show_all_chats = False
+                st.rerun()
+            elif not show_all and st.button(f"Show all ({len(chats_with_messages)})",
+                                            key="recent_all", use_container_width=True):
+                st.session_state.show_all_chats = True
                 st.rerun()
 
 with links_slot:
     st.markdown("<div class='side-title' style='margin-top:1.2rem'>More</div>", unsafe_allow_html=True)
-    theme.nav_links(skip="home")           # links to Explain a document and Analytics
+    theme.nav_links(skip="home")           # links to Analytics
 
     st.markdown(
         "<div class='side-note' style='margin-top:1.2rem'>Please do not enter ID numbers, bank details or "

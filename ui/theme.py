@@ -85,7 +85,6 @@ def inject(extra_css: str = "") -> None:
 # Pages shown in the sidebar: (key, file path relative to ui/app.py, label shown)
 NAV = [
     ("home", "app.py", "Home"),
-    ("doc", "pages/1_Explain_a_document.py", "Explain a document"),
     ("analytics", "pages/2_Analytics.py", "Analytics"),
 ]
 

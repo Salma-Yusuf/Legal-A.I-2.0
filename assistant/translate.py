@@ -69,6 +69,22 @@ def translate_to_english(text: str, source_language: str) -> str:
     return _chat(prompt)
 
 
+def normalize_to_english(text: str) -> str:
+    """Return the question in clear English, whatever language(s) it is in.
+
+    Source-language-agnostic: non-English (or mixed / code-switched) text is translated,
+    and text already in English comes back essentially unchanged. Because we don't assert
+    a source language, N-ATLaS can't mis-translate English as another language (the bug we
+    hit when the selected pill didn't match the typed language)."""
+    prompt = (
+        "Rewrite the following legal question in clear English. If it contains any "
+        "non-English words, translate them. If it is already entirely in English, return "
+        "it unchanged. Output only the English question, nothing else.\n\n"
+        "Question: " + (text or "").strip()
+    )
+    return _chat(prompt)
+
+
 def translate_from_english(text: str, target_language: str) -> str:
     """Translate the English answer back, keeping legal references intact."""
     if target_language.strip().lower() == "english":

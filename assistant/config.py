@@ -89,9 +89,8 @@ NATLAS_ATTRIBUTION = "Powered by Awarri"   # required by the N-ATLaS terms where
 # (serve_all.py exposes TTS on the same port), or set TTS_BASE_URL for a separate service.
 TTS_ENABLED = os.getenv("TTS_ENABLED", "false").strip().lower() in ("1", "true", "yes")
 TTS_BASE_URL = os.getenv("TTS_BASE_URL", "").rstrip("/")
-# UI label -> language code sent to N-ATLaS ("auto" = detect from the question)
+# UI label -> language code sent to N-ATLaS
 LANGUAGES = {
-    "Auto-detect": "auto",
     "English": "english",
     "Yorùbá": "yoruba",
     "Hausa": "hausa",
