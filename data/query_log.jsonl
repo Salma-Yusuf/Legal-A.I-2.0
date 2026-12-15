@@ -108,3 +108,7 @@
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-14T15:15:49+00:00"}
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-14T15:24:10+00:00"}
 {"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-14T15:24:32+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-14T20:48:09+00:00"}
+{"topic": "all", "retrieval_ms": 663, "generation_ms": 56957, "grounded": true, "refused": false, "ts": "2026-12-14T20:53:46+00:00"}
+{"topic": "all", "retrieval_ms": 0, "generation_ms": 0, "grounded": true, "refused": false, "ts": "2026-12-14T21:24:55+00:00"}
+{"topic": "all", "retrieval_ms": 2479, "generation_ms": 48576, "grounded": true, "refused": false, "ts": "2026-12-14T21:29:20+00:00"}

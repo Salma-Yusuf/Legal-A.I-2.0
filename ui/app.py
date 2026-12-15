@@ -403,7 +403,8 @@ with st.container(key="inputbar"):
     _row = st.columns([6, 1, 1] if _show_mic else [7, 1], vertical_alignment="center")
     _row[0].text_input("Ask", key=_qkey, label_visibility="collapsed", on_change=_flag_submit,
                        placeholder="Ask anything about your legal situation")
-    audio = _row[1].audio_input("Record", key="mic", label_visibility="collapsed") if _show_mic else None
+    _mnonce = st.session_state.get("micnonce", 0)
+    audio = _row[1].audio_input("Record", key=f"mic_{_mnonce}", label_visibility="collapsed") if _show_mic else None
     _send = _row[-1].button("", key="sendbtn")   # arrow drawn via CSS (font-independent)
 
 # Typed or clicked-send question -> stash in "pending" and rerun (clears the box via a new key).
@@ -426,6 +427,7 @@ if _show_mic and audio is not None:
                 _tr = asr.transcribe(_bytes, language_code)
             if _tr:
                 st.session_state["pending"] = _tr
+                st.session_state["micnonce"] = _mnonce + 1   # reset the mic to a fresh button
                 st.rerun()
             else:
                 show_notice("I couldn't make out any speech — please try again.", "warn")
